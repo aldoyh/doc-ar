@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <sect1 xml:id="migration84.constants">
- <title>New Global Constants</title>
+ <title>ثوابت عامة جديدة</title>
 
  <sect2 xml:id="migration84.constants.core">
-  <title>Core</title>
+  <title>النواة</title>
 
   <simplelist>
    <member>
@@ -112,10 +112,10 @@
    </member>
    <member>
     <constant>LIBXML_NO_XXE</constant>.
-     This is used together with <constant>LIBXML_NOENT</constant>
-     when entity substitution should be performed,
-     while disallowing external entity loading.
-     This constant is available as of libxml2 2.13.
+     يُستخدم هذا مع <constant>LIBXML_NOENT</constant>
+     عندما يجب إجراء استبدال الكيانات،
+     مع عدم السماح بتحميل الكيانات الخارجية.
+     هذا الثابت متاح اعتبارًا من libxml2 2.13.
    </member>
   </simplelist>
  </sect2>
@@ -144,10 +144,10 @@
 
   <simplelist>
    <member>
-    <constant>SIGCKPT</constant> (DragonFlyBSD only)
+    <constant>SIGCKPT</constant> (DragonFlyBSD فقط)
    </member>
    <member>
-    <constant>SIGCKPTEXIT</constant> (DragonFlyBSD only)
+    <constant>SIGCKPTEXIT</constant> (DragonFlyBSD فقط)
    </member>
    <member>
     <constant>WEXITED</constant>
@@ -168,19 +168,19 @@
     <constant>P_PGID</constant>
    </member>
    <member>
-    <constant>P_PIDFD</constant> (Linux only)
+    <constant>P_PIDFD</constant> (Linux فقط)
    </member>
    <member>
-    <constant>P_UID</constant> (NetBSD/FreeBSD only)
+    <constant>P_UID</constant> (NetBSD/FreeBSD فقط)
    </member>
    <member>
-    <constant>P_GID</constant> (NetBSD/FreeBSD only)
+    <constant>P_GID</constant> (NetBSD/FreeBSD فقط)
    </member>
    <member>
-    <constant>P_SID</constant> (NetBSD/FreeBSD only)
+    <constant>P_SID</constant> (NetBSD/FreeBSD فقط)
    </member>
    <member>
-    <constant>P_JAILID</constant> (FreeBSD only)
+    <constant>P_JAILID</constant> (FreeBSD فقط)
    </member>
   </simplelist>
  </sect2>
@@ -203,45 +203,45 @@
  </sect2>
 
  <sect2 xml:id="migration84.constants.sockets">
-  <title>Sockets</title>
+  <title>المقابس (Sockets)</title>
 
   <simpara>
-   The following socket options are now defined if they are supported:
+   يتم الآن تعريف خيارات المقابس التالية إذا كانت مدعومة:
   </simpara>
 
   <simplelist>
    <member>
-    <constant>SO_EXCLUSIVEADDRUSE</constant> (Windows only)
+    <constant>SO_EXCLUSIVEADDRUSE</constant> (Windows فقط)
    </member>
    <member>
-    <constant>SOCK_CONN_DGRAM</constant> (NetBSD only)
+    <constant>SOCK_CONN_DGRAM</constant> (NetBSD فقط)
    </member>
    <member>
-    <constant>SOCK_DCCP</constant> (NetBSD only)
+    <constant>SOCK_DCCP</constant> (NetBSD فقط)
    </member>
    <member>
-    <constant>TCP_SYNCNT</constant> (Linux only)
+    <constant>TCP_SYNCNT</constant> (Linux فقط)
    </member>
    <member>
-    <constant>SO_EXCLBIND</constant> (Solaris/Illumos only)
+    <constant>SO_EXCLBIND</constant> (Solaris/Illumos فقط)
    </member>
    <member>
-    <constant>SO_NOSIGPIPE</constant> (macOS and FreeBSD)
+    <constant>SO_NOSIGPIPE</constant> (macOS و FreeBSD)
    </member>
    <member>
-    <constant>SO_LINGER_SEC</constant> (macOS only)
+    <constant>SO_LINGER_SEC</constant> (macOS فقط)
    </member>
    <member>
-    <constant>IP_PORTRANGE</constant> (FreeBSD/NetBSD/OpenBSD only)
+    <constant>IP_PORTRANGE</constant> (FreeBSD/NetBSD/OpenBSD فقط)
    </member>
    <member>
-    <constant>IP_PORTRANGE_DEFAULT</constant> (FreeBSD/NetBSD/OpenBSD only)
+    <constant>IP_PORTRANGE_DEFAULT</constant> (FreeBSD/NetBSD/OpenBSD فقط)
    </member>
    <member>
-    <constant>IP_PORTRANGE_HIGH</constant> (FreeBSD/NetBSD/OpenBSD only)
+    <constant>IP_PORTRANGE_HIGH</constant> (FreeBSD/NetBSD/OpenBSD فقط)
    </member>
    <member>
-    <constant>IP_PORTRANGE_LOW</constant> (FreeBSD/NetBSD/OpenBSD only)
+    <constant>IP_PORTRANGE_LOW</constant> (FreeBSD/NetBSD/OpenBSD فقط)
    </member>
    <member>
     <constant>SOCK_NONBLOCK</constant>
@@ -307,8 +307,8 @@
   <simplelist>
    <member>
     <constant>XML_OPTION_PARSE_HUGE</constant>
-     which allows parsing large inputs with
-     <function>xml_parse</function> and
+     والذي يسمح بتحليل المدخلات الكبيرة باستخدام
+     <function>xml_parse</function> و
      <function>xml_parse_into_struct</function>.
    </member>
   </simplelist>

@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <appendix xml:id="examples" xmlns="http://docbook.org/ns/docbook">
- <title>About manual examples</title>
+ <title>حول أمثلة الدليل</title>
  <simpara>
-  It should be noted that many examples in the PHP documentation omit error
-  and exception handling for clarity and brevity.
+  تجدر الإشارة إلى أن العديد من الأمثلة في وثائق PHP تتجاهل معالجة الأخطاء
+  والاستثناءات من أجل الوضوح والإيجاز.
  </simpara>
  <simpara>
-  This does not mean that error handling should be omitted for production code
-  as it can lead to <exceptionname>TypeError</exceptionname>s being thrown,
-  failure values being coerces, such as &false; into an empty string,
-  or assumptions being violated which might cause difficult to track bugs.
-  Some extensions provide complete examples where error handling is included
-  to demonstrate correct usage of the various functions and methods provided
-  by the extension.
+  هذا لا يعني أنه يجب حذف معالجة الأخطاء في شيفرة الإنتاج
+  لأن ذلك قد يؤدي إلى إطلاق <exceptionname>TypeError</exceptionname>s،
+  أو إجبار قيم الفشل، مثل &false; إلى سلسلة فارغة،
+  أو انتهاك الافتراضات مما قد يسبب أخطاء يصعب تتبعها.
+  توفر بعض الامتدادات أمثلة كاملة حيث يتم تضمين معالجة الأخطاء
+  لإظهار الاستخدام الصحيح لمختلف الدوال والأساليب التي يوفرها
+  الامتداد.
  </simpara>
 </appendix>
 <!-- Keep this comment at the end of the file

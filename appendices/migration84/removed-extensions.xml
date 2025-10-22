@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <sect1 xml:id="migration84.removed-extensions">
- <title>Removed Extensions</title>
+ <title>الإضافات المحذوفة</title>
 
  <simpara>
-  These extensions have been moved to PECL and are no longer part of the PHP
-  distribution. New releases for the PECL packages will be published on an
-  ad-hoc basis according to user demand.
+  تم نقل هذه الإضافات إلى PECL ولم تعد جزءًا من توزيع PHP.
+  سيتم نشر إصدارات جديدة لحزم PECL على أساس مخصص
+  وفقًا لطلب المستخدم.
  </simpara>
 
  <simplelist>

@@ -2,14 +2,13 @@
 <!-- $Revision$ -->
 
 <sect1 xml:id="migration56.extensions">
- <title>Other changes to extensions</title>
+ <title>تغييرات أخرى على الإضافات</title>
 
  <sect2 xml:id="migration56.extensions.curl">
   <title><link linkend="book.curl">cURL</link></title>
 
   <para>
-   A number of constants marked obsolete in the cURL library have now been
-   removed:
+   تم الآن إزالة عدد من الثوابت التي تم تمييزها على أنها مهملة في مكتبة cURL:
   </para>
 
   <itemizedlist>
@@ -52,31 +51,27 @@
   <itemizedlist>
    <listitem>
     <simpara>
-     Support for implicit result sets for Oracle Database 12c has been added
-     via the new <function>oci_get_implicit_resultset</function> function.
+     تمت إضافة دعم لمجموعات النتائج الضمنية لقاعدة بيانات Oracle 12c عبر الدالة الجديدة <function>oci_get_implicit_resultset</function>.
     </simpara>
    </listitem>
    <listitem>
     <simpara>
-     Using <literal>oci_execute($s, OCI_NO_AUTO_COMMIT)</literal> for a
-     SELECT no longer unnecessarily initiates an internal ROLLBACK during
-     connection close.
+     لم يعد استخدام <literal>oci_execute($s, OCI_NO_AUTO_COMMIT)</literal> لتحديد SELECT يبدأ بشكل غير ضروري عملية ROLLBACK داخلية أثناء إغلاق الاتصال.
     </simpara>
    </listitem>
    <listitem>
     <simpara>
-     Added DTrace probes controlled by the <literal>--enable-dtrace</literal>
-     configure option.
+     تمت إضافة مسابير DTrace التي يتم التحكم فيها بواسطة خيار التكوين <literal>--enable-dtrace</literal>.
     </simpara>
    </listitem>
    <listitem>
     <simpara>
-     <function>oci_internal_debug</function> is now a no-op.
+     الدالة <function>oci_internal_debug</function> هي الآن عملية لا تفعل شيئًا.
     </simpara>
    </listitem>
    <listitem>
     <simpara>
-     The <function>phpinfo</function> output format for OCI8 has changed.
+     تغير تنسيق إخراج <function>phpinfo</function> لـ OCI8.
     </simpara>
    </listitem>
   </itemizedlist>
@@ -86,17 +81,14 @@
   <title><link linkend="book.zip">Zip</link></title>
 
   <para>
-   A <literal>--with-libzip</literal> configure option has been added to use
-   a system libzip installation. libzip version 0.11 is required, with 0.11.2
-   or later recommended.
+   تمت إضافة خيار التكوين <literal>--with-libzip</literal> لاستخدام تثبيت libzip للنظام. يتطلب الإصدار 0.11 من libzip، ويوصى بالإصدار 0.11.2 أو أحدث.
   </para>
  </sect2>
 
  <sect2 xml:id="migration56.extensions.mysqli">
   <title><link linkend="book.mysqli">MySQLi</link></title>
   <para>
-   A new <link linkend="ini.mysqli.rollback-on-cached-plink">mysqli.rollback_on_cached_plink</link>
-   option was added, which controls the rollback behavior of persistent connections.
+   تمت إضافة خيار جديد <link linkend="ini.mysqli.rollback-on-cached-plink">mysqli.rollback_on_cached_plink</link>، والذي يتحكم في سلوك التراجع للاتصالات المستمرة.
   </para>
  </sect2>
 

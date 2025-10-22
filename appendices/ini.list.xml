@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- $Revision$ -->
  <section xml:id="ini.list" xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xi="http://www.w3.org/2001/XInclude">
-  <title>List of &php.ini; directives</title>
+  <title>قائمة توجيهات &php.ini;</title>
   <para>
-   This list includes the &php.ini; directives that can be used to configure PHP.
+   تتضمن هذه القائمة توجيهات &php.ini; التي يمكن استخدامها لتكوين PHP.
   </para>
   <para>
-   The "&Changeable;" column shows the modes determining when and where a directive may be set.
-   See the <link linkend="configuration.changes.modes">Changeable mode values</link> section for their definitions.
+   يعرض عمود "&Changeable;" الأوضاع التي تحدد متى وأين يمكن تعيين توجيه.
+   راجع قسم <link linkend="configuration.changes.modes">قيم وضع قابلية التغيير</link> لتعريفاتها.
   </para>
   <para>
    <table>
-    <title>Configuration options</title>
+    <title>خيارات التكوين</title>
     <tgroup cols="4">
      <thead>
       <row>
@@ -32,7 +32,7 @@
        <entry><link linkend="ini.allow-url-include">allow_url_include</link></entry>
        <entry><literal>"0"</literal></entry>
        <entry><constant>INI_SYSTEM</constant></entry>
-       <entry>Deprecated as of PHP 7.4.0.</entry>
+       <entry>مهمل اعتبارًا من PHP 7.4.0.</entry>
       </row>
       <row>
        <entry><link linkend="ini.arg-separator.input">arg_separator.input</link></entry>
@@ -74,7 +74,7 @@
        <entry><link linkend="ini.assert.quiet-eval">assert.quiet_eval</link></entry>
        <entry><literal>"0"</literal></entry>
        <entry><constant>INI_ALL</constant></entry>
-       <entry>Removed as of PHP 8.0.0</entry>
+       <entry>تمت الإزالة اعتبارًا من PHP 8.0.0</entry>
       </row>
       <row>
        <entry><link linkend="ini.assert.warning">assert.warning</link></entry>
@@ -206,13 +206,13 @@
       <row>
        <entry><link linkend="ini.disable-classes">disable_classes</link></entry>
        <entry><literal>""</literal></entry>
-       <entry>&php.ini; only</entry>
+       <entry>&php.ini; فقط</entry>
        <entry></entry>
       </row>
       <row>
        <entry><link linkend="ini.disable-functions">disable_functions</link></entry>
        <entry><literal>""</literal></entry>
-       <entry>&php.ini; only</entry>
+       <entry>&php.ini; فقط</entry>
        <entry></entry>
       </row>
       <row>
@@ -226,7 +226,7 @@
        <entry><literal>"1"</literal></entry>
        <entry><constant>INI_ALL</constant></entry>
        <entry>
-        Prior to PHP 8.0.0, the default value was <literal>"0"</literal>.
+        قبل PHP 8.0.0، كانت القيمة الافتراضية <literal>"0"</literal>.
        </entry>
       </row>
       <row>
@@ -281,7 +281,7 @@
        <entry><link linkend="ini.error-log-mode">error_log_mode</link></entry>
        <entry><literal>0o644</literal></entry>
        <entry><constant>INI_ALL</constant></entry>
-       <entry>Available as of PHP 8.2.0</entry>
+       <entry>متاح اعتبارًا من PHP 8.2.0</entry>
       </row>
       <row>
        <entry><link linkend="ini.error-prepend-string">error_prepend_string</link></entry>
@@ -306,13 +306,13 @@
       <row>
        <entry><link linkend="ini.expose-php">expose_php</link></entry>
        <entry><literal>"1"</literal></entry>
-       <entry>&php.ini; only</entry>
+       <entry>&php.ini; فقط</entry>
        <entry></entry>
       </row>
       <row>
        <entry><link linkend="ini.extension">extension</link></entry>
        <entry>&null;</entry>
-       <entry>&php.ini; only</entry>
+       <entry>&php.ini; فقط</entry>
        <entry></entry>
       </row>
       <row>
@@ -352,7 +352,7 @@
        <entry>hard_timeout</entry>
        <entry><literal>"2"</literal></entry>
        <entry><constant>INI_SYSTEM</constant></entry>
-       <entry>Available as of PHP 7.1.0.</entry>
+       <entry>متاح اعتبارًا من PHP 7.1.0.</entry>
       </row>
       <row>
        <entry><link linkend="ini.syntax-highlighting">highlight.comment</link></entry>
@@ -589,7 +589,7 @@
        <entry><literal>"-1"</literal></entry>
        <entry><constant>INI_ALL</constant></entry>
        <entry>
-        Prior to PHP 7.1.0, the default value was <literal>17</literal>.
+        قبل PHP 7.1.0، كانت القيمة الافتراضية <literal>17</literal>.
        </entry>
       </row>
       <xi:include xpointer="xmlns(db=http://docbook.org/ns/docbook) xpointer(id('session.configuration.list')/*)"><xi:fallback/></xi:include>
@@ -616,26 +616,26 @@
        <entry><link linkend="ini.sql.safe-mode">sql.safe_mode</link></entry>
        <entry><literal>"0"</literal></entry>
        <entry><constant>INI_SYSTEM</constant></entry>
-       <entry>Removed as of PHP 7.2.0</entry>
+       <entry>تمت الإزالة اعتبارًا من PHP 7.2.0</entry>
       </row>
       <xi:include xpointer="xmlns(db=http://docbook.org/ns/docbook) xpointer(id('sqlite3.configuration.list')/*)"><xi:fallback/></xi:include>
       <row>
        <entry><link linkend="ini.syslog.facility">syslog.facility</link></entry>
        <entry><literal>"LOG_USER"</literal></entry>
        <entry><constant>INI_SYSTEM</constant></entry>
-       <entry>Available as of PHP 7.3.0.</entry>
+       <entry>متاح اعتبارًا من PHP 7.3.0.</entry>
       </row>
       <row>
        <entry><link linkend="ini.syslog.filter">syslog.filter</link></entry>
        <entry><literal>"no-ctrl"</literal></entry>
        <entry><constant>INI_ALL</constant></entry>
-       <entry>Available as of PHP 7.3.0.</entry>
+       <entry>متاح اعتبارًا من PHP 7.3.0.</entry>
       </row>
       <row>
        <entry><link linkend="ini.syslog.ident">syslog.ident</link></entry>
        <entry><literal>"php"</literal></entry>
        <entry><constant>INI_SYSTEM</constant></entry>
-       <entry>Available as of PHP 7.3.0.</entry>
+       <entry>متاح اعتبارًا من PHP 7.3.0.</entry>
       </row>
       <row>
        <entry>sys_temp_dir</entry>
@@ -649,7 +649,7 @@
        <entry><link linkend="ini.track-errors">track_errors</link></entry>
        <entry><literal>"0"</literal></entry>
        <entry><constant>INI_ALL</constant></entry>
-       <entry>Deprecated as of PHP 7.2.0, removed as of PHP 8.0.0</entry>
+       <entry>مهمل اعتبارًا من PHP 7.2.0، تمت الإزالة اعتبارًا من PHP 8.0.0</entry>
       </row>
       <xi:include xpointer="xmlns(db=http://docbook.org/ns/docbook) xpointer(id('unserialize.configuration.list')/*)"><xi:fallback/></xi:include>
       <row>
@@ -680,14 +680,14 @@
        <entry><link linkend="ini.url-rewriter.hosts">url_rewriter.hosts</link></entry>
        <entry><literal>""</literal></entry>
        <entry><constant>INI_ALL</constant></entry>
-       <entry>Available as of PHP 7.1.0.</entry>
+       <entry>متاح اعتبارًا من PHP 7.1.0.</entry>
       </row>
       <row>
        <entry><link linkend="ini.url-rewriter.tags">url_rewriter.tags</link></entry>
        <entry><literal>"form="</literal></entry>
        <entry><constant>INI_ALL</constant></entry>
        <entry>
-        Prior to PHP 7.1.0, the default value was
+        قبل PHP 7.1.0، كانت القيمة الافتراضية
         <literal>"a=href,area=href,frame=src,form=,fieldset="</literal>.
        </entry>
       </row>
@@ -756,7 +756,7 @@
        <entry>yaz.log_mask</entry>
        <entry>&null;</entry>
        <entry><constant>INI_ALL</constant></entry>
-       <entry>Available as of yaz 1.0.3.</entry>
+       <entry>متاح اعتبارًا من yaz 1.0.3.</entry>
       </row>
       <row>
        <entry><link linkend="ini.zend.assertions">zend.assertions</link></entry>
@@ -780,13 +780,13 @@
       <entry><link linkend="ini.zend.max-allowed-stack-size">zend.max_allowed_stack_size</link></entry>
        <entry><literal>"0"</literal></entry>
        <entry><constant>INI_SYSTEM</constant></entry>
-       <entry>Available as of PHP 8.3.0</entry>
+       <entry>متاح اعتبارًا من PHP 8.3.0</entry>
       </row>
       <row>
       <entry><link linkend="ini.fiber.stack-size">fiber.stack_size</link></entry>
        <entry></entry>
        <entry><constant>INI_ALL</constant></entry>
-       <entry>Available as of PHP 8.1.0</entry>
+       <entry>متاح اعتبارًا من PHP 8.1.0</entry>
       </row>
       <row>
        <entry><link linkend="ini.zend.multibyte">zend.multibyte</link></entry>
@@ -798,7 +798,7 @@
        <entry><link linkend="ini.zend.reserved-stack-size">zend.reserved_stack_size</link></entry>
        <entry><literal>"0"</literal></entry>
        <entry><constant>INI_SYSTEM</constant></entry>
-       <entry>Available as of PHP 8.3.0</entry>
+       <entry>متاح اعتبارًا من PHP 8.3.0</entry>
       </row>
       <row>
        <entry><link linkend="ini.zend.script-encoding">zend.script_encoding</link></entry>
@@ -815,7 +815,7 @@
       <row>
        <entry><link linkend="ini.zend-extension">zend_extension</link></entry>
        <entry>&null;</entry>
-       <entry>&php.ini; only</entry>
+       <entry>&php.ini; فقط</entry>
        <entry></entry>
       </row>
       <xi:include xpointer="xmlns(db=http://docbook.org/ns/docbook) xpointer(id('zlib.configuration.list')/*)"><xi:fallback/></xi:include>

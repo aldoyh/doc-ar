@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <sect1 xml:id="migration84.new-classes">
- <title>New Classes, Enums, and Interfaces</title>
+ <title>الأصناف والتعدادات والواجهات الجديدة</title>
 
  <sect2 xml:id="migration84.new-classes.core">
-  <title>Core</title>
+  <title>النواة</title>
   <simplelist>
    <member><classname>Deprecated</classname></member>
    <member><classname>RequestParseBodyException</classname></member>
@@ -70,7 +70,7 @@
   <title>PCNTL</title>
   <simplelist>
    <!-- Should this use <enumname> ? -->
-   <member><classname>Pcntl\QosClass</classname> (macOS only)</member>
+   <member><classname>Pcntl\QosClass</classname> (macOS فقط)</member>
   </simplelist>
  </sect2>
 

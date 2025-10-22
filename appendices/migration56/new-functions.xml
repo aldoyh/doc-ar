@@ -2,10 +2,10 @@
 <!-- $Revision$ -->
 
 <sect1 xml:id="migration56.new-functions">
- <title>New functions</title>
+ <title>دوال جديدة</title>
 
  <sect2 xml:id="migration56.new-functions.datetime">
-  <title><link linkend="book.datetime">Date and Time</link></title>
+  <title><link linkend="book.datetime">التاريخ والوقت</link></title>
 
   <itemizedlist>
    <listitem>
@@ -34,7 +34,7 @@
  </sect2>
 
  <sect2 xml:id="migration56.new-functions.hash">
-  <title><link linkend="book.hash">Hash</link></title>
+  <title><link linkend="book.hash">التجزئة (Hash)</link></title>
 
   <itemizedlist>
    <listitem>
@@ -168,7 +168,7 @@
  </sect2>
 
  <sect2 xml:id="migration56.new-functions.session">
-  <title><link linkend="book.session">Session</link></title>
+  <title><link linkend="book.session">الجلسة (Session)</link></title>
 
   <itemizedlist>
    <listitem>

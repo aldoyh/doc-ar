@@ -1,99 +1,96 @@
 <?xml version="1.0" encoding="utf-8"?>
 <sect1 xml:id="migration84.incompatible" xmlns:xlink="http://www.w3.org/1999/xlink">
- <title>Backward Incompatible Changes</title>
+ <title>تغييرات غير متوافقة مع الإصدارات السابقة</title>
 
  <simpara>
-  Although not explicitly stated in this section,
-  every new <link linkend="migration84.new-functions">function</link>,
-  <link linkend="migration84.new-classes">class, interface, enum</link>,
-  or <link linkend="migration84.constants">constant</link>
-  may cause a redeclaration <exceptionname>Error</exceptionname> to be thrown.
+  على الرغم من عدم ذكر ذلك صراحة في هذا القسم،
+  كل <link linkend="migration84.new-functions">دالة</link> جديدة،
+  أو <link linkend="migration84.new-classes">صنف، أو واجهة، أو تعداد</link>،
+  أو <link linkend="migration84.constants">ثابت</link>
+  قد يتسبب في طرح استثناء <exceptionname>Error</exceptionname> لإعادة التعريف.
  </simpara>
 
  <sect2 xml:id="migration84.incompatible.core">
-  <title>PHP Core</title>
+  <title>نواة PHP</title>
 
   <!-- RFC: https://wiki.php.net/rfc/exit-as-function -->
   <sect3 xml:id="migration84.incompatible.core.exit">
-   <title><function>exit</function> behavioral change</title>
+   <title>تغيير سلوك <function>exit</function></title>
 
    <simpara>
-    The <function>exit</function> (and <function>die</function>) language
-    constructs now behave more like a function.
-    This means that they can now be passed like <type>callable</type>s,
-    <!-- TODO: Link to declare documentation/type juggling documentation -->
-    are affected by the <literal>strict_types</literal> declare statement,
-    and now perform the usual type coercions instead of casting any non-integer
-    value to a string.
+    تتصرف الآن بنيات اللغة <function>exit</function> (و <function>die</function>)
+    بشكل أشبه بالدالة.
+    هذا يعني أنه يمكن الآن تمريرها مثل <type>callable</type>،
+    وتتأثر بعبارة التصريح <literal>strict_types</literal>،
+    وتقوم الآن بالإكراهات النوعية المعتادة بدلاً من تحويل أي قيمة غير عددية
+    إلى سلسلة نصية.
    </simpara>
 
    <simpara>
-    As such, passing invalid types to <function>exit</function> and
-    <function>die</function> now consistently result in a
-    <exceptionname>TypeError</exceptionname> being thrown.
+    على هذا النحو، يؤدي تمرير أنواع غير صالحة إلى <function>exit</function> و
+    <function>die</function> الآن باستمرار إلى طرح
+    استثناء <exceptionname>TypeError</exceptionname>.
    </simpara>
   </sect3>
 
   <sect3 xml:id="migration84.incompatible.core.recursion-comparison">
-   <title>Recursion during comparison</title>
+   <title>العودية أثناء المقارنة</title>
 
    <simpara>
-    Encountering recursion during comparison now results in an
-    <exceptionname>Error</exceptionname> exception instead of a
-    <constant>E_ERROR</constant> fatal error.
+    يؤدي الآن مواجهة العودية أثناء المقارنة إلى
+    استثناء <exceptionname>Error</exceptionname> بدلاً من
+    خطأ فادح <constant>E_ERROR</constant>.
    </simpara>
   </sect3>
 
   <sect3 xml:id="migration84.incompatible.core.readonly-indirect-modification">
-   <title>Indirect Modification of readonly Properties</title>
+   <title>التعديل غير المباشر للخصائص للقراءة فقط</title>
 
-   <!-- TODO Link to clone magic method, and explain this better as UPGRADING is... -->
    <simpara>
-    Indirect modification of readonly properties within <code>__clone()</code>
-    is no longer allowed, e.g. <code>$ref = &amp;$this->readonly</code>.
-    This was already forbidden for readonly initialization, and was an
-    oversight in the "readonly reinitialization during cloning" implementation.
+    لم يعد يُسمح بالتعديل غير المباشر للخصائص للقراءة فقط داخل <code>__clone()</code>،
+    على سبيل المثال <code>$ref = &amp;$this->readonly</code>.
+    كان هذا محظورًا بالفعل للتهيئة للقراءة فقط، وكان
+    سهوًا في تنفيذ "إعادة تهيئة للقراءة فقط أثناء الاستنساخ".
    </simpara>
   </sect3>
 
   <sect3 xml:id="migration84.incompatible.core.constant-type-change">
-   <title>Type Change of Constants</title>
+   <title>تغيير نوع الثوابت</title>
 
    <simpara>
-    The <constant>PHP_DEBUG</constant> and <constant>PHP_ZTS</constant>
-    constants are now of type <type>bool</type>.
-    Previously they were of type <type>int</type>.
+    أصبحت الثوابت <constant>PHP_DEBUG</constant> و <constant>PHP_ZTS</constant>
+    الآن من النوع <type>bool</type>.
+    سابقًا كانت من النوع <type>int</type>.
    </simpara>
   </sect3>
 
   <sect3 xml:id="migration84.incompatible.core.tempnam-length">
-   <title>Temporary Filename Length</title>
+   <title>طول اسم الملف المؤقت</title>
 
    <simpara>
-    The name of uploaded files and files created by the
-    <function>tempnam</function> function are now 13 bytes longer.
-    The total length is still platform-dependent.
+    أصبح الآن اسم الملفات المرفوعة والملفات التي تم إنشاؤها بواسطة
+    الدالة <function>tempnam</function> أطول بـ 13 بايت.
+    لا يزال الطول الإجمالي يعتمد على النظام الأساسي.
    </simpara>
   </sect3>
 
   <!-- RFC: https://wiki.php.net/rfc/deprecations_php_8_4#remove_e_strict_error_level_and_deprecate_e_strict_constant -->
   <sect3 xml:id="migration84.incompatible.core.e-strict">
-   <title>Removal of <constant>E_STRICT</constant> error level</title>
+   <title>إزالة مستوى الخطأ <constant>E_STRICT</constant></title>
 
    <simpara>
-    The <constant>E_STRICT</constant> error level has been removed,
-    as it was no longer in use within the PHP engine.
-    The <constant>E_STRICT</constant> constant has been deprecated.
+    تمت إزالة مستوى الخطأ <constant>E_STRICT</constant>،
+    حيث لم يعد قيد الاستخدام داخل محرك PHP.
+    تم إهمال الثابت <constant>E_STRICT</constant>.
    </simpara>
   </sect3>
  </sect2>
 
  <sect2 xml:id="migration84.incompatible.typed-constants">
-  <title>Extension Class Constants which are now Typed</title>
+  <title>ثوابت أصناف الإضافات التي أصبحت الآن محددة النوع</title>
 
   <para>
-   The following extension class constants now declare a type on their
-   constants:
+   تعلن الآن ثوابت أصناف الإضافات التالية عن نوع على ثوابتها:
    <simplelist>
     <member><link linkend="book.datetime">Date</link></member>
     <member><link linkend="book.intl">Intl</link></member>
@@ -106,23 +103,22 @@
   </para>
  </sect2>
 
- <!-- TODO: Check resource names -->
  <sect2 xml:id="migration84.incompatible.resource2object">
-  <title>Resource to Object Migration</title>
+  <title>ترحيل من مورد إلى كائن</title>
 
   <simpara>
-   Several &resource;s have been migrated to &object;s.
-   Return value checks using <function>is_resource</function> should be
-   replaced with checks for &false;, unless specified otherwise.
+   تم ترحيل العديد من &resource;s إلى &object;s.
+   يجب استبدال عمليات التحقق من القيمة المرجعة باستخدام <function>is_resource</function>
+   بعمليات تحقق من &false;، ما لم يُنص على خلاف ذلك.
   </simpara>
 
   <sect3 xml:id="migration84.incompatible.resource2object.dba">
    <title>DBA</title>
 
    <simpara>
-    The <link linkend="book.dba">DBA</link> functions now accept and return
-    <classname>Dba\Connection</classname> objects instead of
-    <literal>dba_connection</literal> &resource;s.
+    تقبل الآن دوال <link linkend="book.dba">DBA</link> وتُرجع
+    كائنات <classname>Dba\Connection</classname> بدلاً من
+    &resource;s <literal>dba_connection</literal>.
    </simpara>
   </sect3>
 
@@ -130,15 +126,15 @@
    <title>ODBC</title>
 
    <simpara>
-    The <link linkend="book.uodbc">ODBC</link> functions now accept and return
-    <classname>Odbc\Result</classname> objects instead of
-    <literal>odbc_result</literal> &resource;s.
+    تقبل الآن دوال <link linkend="book.uodbc">ODBC</link> وتُرجع
+    كائنات <classname>Odbc\Result</classname> بدلاً من
+    &resource;s <literal>odbc_result</literal>.
    </simpara>
 
    <simpara>
-    The <link linkend="book.uodbc">ODBC</link> functions now accept and return
-    <classname>Odbc\Connection</classname> objects instead of
-    <literal>odbc_connection</literal> &resource;s.
+    تقبل الآن دوال <link linkend="book.uodbc">ODBC</link> وتُرجع
+    كائنات <classname>Odbc\Connection</classname> بدلاً من
+    &resource;s <literal>odbc_connection</literal>.
    </simpara>
   </sect3>
 
@@ -146,40 +142,40 @@
    <title>SOAP</title>
 
    <simpara>
-    The <property>SoapClient::$httpurl</property> property is now a
-    <classname>Soap\Url</classname> object rather than a
-    <literal>soap_url</literal> &resource;.
-    Checks using <function>is_resource</function> (i.e.
-    <code>is_resource($client->httpurl)</code>) should be  replaced with checks
-    for &null; (i.e. <code>$client->httpurl !== null</code>).
+    أصبحت الآن الخاصية <property>SoapClient::$httpurl</property>
+    كائن <classname>Soap\Url</classname> بدلاً من
+    &resource; <literal>soap_url</literal>.
+    يجب استبدال عمليات التحقق باستخدام <function>is_resource</function> (أي
+    <code>is_resource($client->httpurl)</code>) بعمليات تحقق
+    من &null; (أي <code>$client->httpurl !== null</code>).
    </simpara>
    <simpara>
-    The <property>SoapClient::$sdl</property> property is now a
-    <classname>Soap\Sdl</classname> object rather than a
-    <literal>soap_sdl</literal> &resource;.
-    Checks using <function>is_resource</function> (i.e.
-    <code>is_resource($client->sdl)</code>) should be  replaced with checks
-    for &null; (i.e. <code>$client->sdl !== null</code>).
+    أصبحت الآن الخاصية <property>SoapClient::$sdl</property>
+    كائن <classname>Soap\Sdl</classname> بدلاً من
+    &resource; <literal>soap_sdl</literal>.
+    يجب استبدال عمليات التحقق باستخدام <function>is_resource</function> (أي
+    <code>is_resource($client->sdl)</code>) بعمليات تحقق
+    من &null; (أي <code>$client->sdl !== null</code>).
    </simpara>
   </sect3>
  </sect2>
 
  <sect2 xml:id="migration84.incompatible.new-warnings-exceptions">
-  <title>New warnings and exceptions</title>
+  <title>تحذيرات واستثناءات جديدة</title>
 
   <simpara>
-   New warnings and exceptions have been added which are triggered on
-   programming errors, i.e. invalid values provided as arguments.
+   تمت إضافة تحذيرات واستثناءات جديدة يتم تشغيلها عند
+   أخطاء البرمجة، أي القيم غير الصالحة المقدمة كوسائط.
   </simpara>
 
   <sect3 xml:id="migration84.incompatible.new-warnings-exceptions.curl">
    <title>Curl</title>
 
    <simpara>
-    <function>curl_multi_select</function> now throws a
-    <exceptionname>ValueError</exceptionname> if the
-    <parameter>timeout</parameter> parameter is less than
-    <literal>0</literal> or greater than <constant>PHP_INT_MAX</constant>.
+    تطرح الآن <function>curl_multi_select</function>
+    استثناء <exceptionname>ValueError</exceptionname> إذا كان
+    المعامل <parameter>timeout</parameter> أقل من
+    <literal>0</literal> أو أكبر من <constant>PHP_INT_MAX</constant>.
    </simpara>
   </sect3>
 
@@ -193,35 +189,35 @@
      <member><function>imagepng</function></member>
      <member><function>imageavif</function></member>
     </simplelist>
-    now throw a <exceptionname>ValueError</exceptionname> when an invalid
-    <parameter>quality</parameter> is passed.
+    تطرح الآن استثناء <exceptionname>ValueError</exceptionname> عند تمرير
+    <parameter>quality</parameter> غير صالح.
    </para>
 
    <simpara>
-    <function>imageavif</function> will now throw a
-    <exceptionname>ValueError</exceptionname> if an invalid
-    <parameter>speed</parameter> parameter value is passed.
+    ستطرح الآن <function>imageavif</function>
+    استثناء <exceptionname>ValueError</exceptionname> إذا تم تمرير قيمة
+    معامل <parameter>speed</parameter> غير صالحة.
    </simpara>
 
    <simpara>
-    <function>imagescale</function> will now throw a
-    <exceptionname>ValueError</exceptionname> if the
-    <parameter>width</parameter> or <parameter>height</parameter>
-    parameters underflows/overflows.
+    ستطرح الآن <function>imagescale</function>
+    استثناء <exceptionname>ValueError</exceptionname> إذا كان
+    المعاملان <parameter>width</parameter> أو <parameter>height</parameter>
+    أقل من اللازم/أكبر من اللازم.
    </simpara>
 
    <simpara>
-    <function>imagescale</function> will now throw a
-    <exceptionname>ValueError</exceptionname> if an invalid
-    <parameter>mode</parameter> parameter value is passed.
+    ستطرح الآن <function>imagescale</function>
+    استثناء <exceptionname>ValueError</exceptionname> إذا تم تمرير قيمة
+    معامل <parameter>mode</parameter> غير صالحة.
    </simpara>
 
    <simpara>
-    <function>imagefilter</function> will now throw a
-    <exceptionname>ValueError</exceptionname> with the
-    <constant>IMG_FILTER_SCATTER</constant> filter
-    if the <parameter>sub</parameter> or <parameter>plus</parameter>
-    parameters underflows/overflows.
+    ستطرح الآن <function>imagefilter</function>
+    استثناء <exceptionname>ValueError</exceptionname> مع
+    مرشح <constant>IMG_FILTER_SCATTER</constant>
+    إذا كان المعاملان <parameter>sub</parameter> أو <parameter>plus</parameter>
+    أقل من اللازم/أكبر من اللازم.
    </simpara>
   </sect3>
 
@@ -234,8 +230,8 @@
      <member><function>textdomain</function></member>
      <member><function>d<replaceable>*</replaceable>gettext</function></member>
     </simplelist>
-    now throw a <exceptionname>ValueError</exceptionname> if
-    <parameter>domain</parameter> is the empty string.
+    تطرح الآن استثناء <exceptionname>ValueError</exceptionname> إذا
+    كان <parameter>domain</parameter> هو السلسلة الفارغة.
    </para>
   </sect3>
 
@@ -243,33 +239,33 @@
    <title>Intl</title>
 
    <para>
-    <function>resourcebundle_get</function>,
-    <methodname>ResourceBundle::get</methodname>, and accessing offsets on
-    a <classname>ResourceBundle</classname> object now throw:
+    <function>resourcebundle_get</function>،
+    <methodname>ResourceBundle::get</methodname>، والوصول إلى الإزاحات على
+    كائن <classname>ResourceBundle</classname> تطرح الآن:
     <simplelist>
      <member>
-      <exceptionname>TypeError</exceptionname> for invalid offset types
+      <exceptionname>TypeError</exceptionname> لأنواع الإزاحة غير الصالحة
      </member>
      <member>
-      <exceptionname>ValueError</exceptionname> for an empty &string;
+      <exceptionname>ValueError</exceptionname> لسلسلة فارغة &string;
      </member>
      <member>
-      <exceptionname>ValueError</exceptionname> if the integer index does
-      not fit in a signed 32 bit integer
+      <exceptionname>ValueError</exceptionname> إذا لم يكن الفهرس الصحيح
+      يناسب عددًا صحيحًا ذا إشارة 32 بت
      </member>
     </simplelist>
    </para>
 
    <simpara>
-    <methodname>IntlDateFormatter::__construct</methodname> throws a
-    <exceptionname>ValueError</exceptionname> if the
-    <parameter>locale</parameter> is invalid.
+    تطرح <methodname>IntlDateFormatter::__construct</methodname>
+    استثناء <exceptionname>ValueError</exceptionname> إذا كان
+    <parameter>locale</parameter> غير صالح.
    </simpara>
 
    <simpara>
-    <methodname>NumberFormatter::__construct</methodname> throws a
-    <exceptionname>ValueError</exceptionname> if the
-    <parameter>locale</parameter> is invalid.
+    تطرح <methodname>NumberFormatter::__construct</methodname>
+    استثناء <exceptionname>ValueError</exceptionname> إذا كان
+    <parameter>locale</parameter> غير صالح.
    </simpara>
   </sect3>
 
@@ -277,22 +273,22 @@
    <title>MBString</title>
 
    <simpara>
-    <function>mb_encode_numericentity</function> and
-    <function>mb_decode_numericentity</function> now check that the
-    <parameter>map</parameter> is only composed of &integer;s,
-    if not a <exceptionname>ValueError</exceptionname> is now thrown.
+    تتحقق الآن <function>mb_encode_numericentity</function> و
+    <function>mb_decode_numericentity</function> من أن
+    <parameter>map</parameter> يتكون فقط من &integer;s،
+    وإلا فسيتم الآن طرح <exceptionname>ValueError</exceptionname>.
    </simpara>
 
    <simpara>
-    <function>mb_http_input</function> now always throw a
-    <exceptionname>ValueError</exceptionname> if <parameter>type</parameter>
-    is invalid.
+    تطرح الآن <function>mb_http_input</function> دائمًا
+    استثناء <exceptionname>ValueError</exceptionname> إذا كان <parameter>type</parameter>
+    غير صالح.
    </simpara>
 
    <simpara>
-    <function>mb_http_output</function> now check that the
-    <parameter>encoding</parameter> does not contain any null bytes,
-    if it does a <exceptionname>ValueError</exceptionname> is now thrown.
+    تتحقق الآن <function>mb_http_output</function> من أن
+    <parameter>encoding</parameter> لا يحتوي على أي بايتات فارغة،
+    وإذا كان كذلك، فسيتم الآن طرح <exceptionname>ValueError</exceptionname>.
    </simpara>
   </sect3>
 
@@ -300,9 +296,9 @@
    <title>ODBC</title>
 
    <simpara>
-    <function>odbc_fetch_row</function> returns &false; when
-    <parameter>row</parameter> is less than or equal to <literal>0</literal>.
-    A warning is now emitted in this case.
+    تُرجع <function>odbc_fetch_row</function> القيمة &false; عندما
+    يكون <parameter>row</parameter> أقل من أو يساوي <literal>0</literal>.
+    يتم الآن إصدار تحذير في هذه الحالة.
    </simpara>
   </sect3>
 
@@ -310,50 +306,50 @@
    <title>PCNTL</title>
 
    <para>
-    The <function>pcntl_sigprocmask</function>,
-    <function>pcntl_sigwaitinfo</function>, and
-    <function>pcntl_sigtimedwait</function> functions now throw:
+    تطرح الآن الدوال <function>pcntl_sigprocmask</function> و
+    <function>pcntl_sigwaitinfo</function> و
+    <function>pcntl_sigtimedwait</function>:
     <simplelist>
      <member>
-      A <exceptionname>ValueError</exceptionname> if the
-      <parameter>signals</parameter> array is empty
-      (except for <function>pcntl_sigprocmask</function> if the
-      <parameter>mode</parameter> <constant>SIG_SETMASK</constant>)
+      استثناء <exceptionname>ValueError</exceptionname> إذا كانت
+      مصفوفة <parameter>signals</parameter> فارغة
+      (باستثناء <function>pcntl_sigprocmask</function> إذا كان
+      <parameter>mode</parameter> هو <constant>SIG_SETMASK</constant>)
      </member>
      <member>
-      A <exceptionname>TypeError</exceptionname> if a value of the
-      <parameter>signals</parameter> array is not an &integer;
+      استثناء <exceptionname>TypeError</exceptionname> إذا كانت قيمة من
+      مصفوفة <parameter>signals</parameter> ليست &integer;
      </member>
      <member>
-      A <exceptionname>ValueError</exceptionname> if a value of the
-      <parameter>signals</parameter> array is not a valid signal number
+      استثناء <exceptionname>ValueError</exceptionname> إذا كانت قيمة من
+      مصفوفة <parameter>signals</parameter> ليست رقم إشارة صالح
      </member>
     </simplelist>
    </para>
 
    <simpara>
-    The <function>pcntl_sigprocmask</function> function now throws a
-    <exceptionname>ValueError</exceptionname> if the
-    <parameter>mode</parameter> is not one of <constant>SIG_BLOCK</constant>,
-    <constant>SIG_UNBLOCK</constant>, or <constant>SIG_SETMASK</constant>.
+    تطرح الآن الدالة <function>pcntl_sigprocmask</function>
+    استثناء <exceptionname>ValueError</exceptionname> إذا لم يكن
+    <parameter>mode</parameter> واحدًا من <constant>SIG_BLOCK</constant> أو
+    <constant>SIG_UNBLOCK</constant> أو <constant>SIG_SETMASK</constant>.
    </simpara>
 
    <para>
-    The <function>pcntl_sigtimedwait</function> function now throw:
+    تطرح الآن الدالة <function>pcntl_sigtimedwait</function>:
     <simplelist>
      <member>
-      A <exceptionname>ValueError</exceptionname> if
-      <parameter>seconds</parameter> is less than <literal>0</literal>
+      استثناء <exceptionname>ValueError</exceptionname> إذا
+      كان <parameter>seconds</parameter> أقل من <literal>0</literal>
      </member>
      <member>
-      A <exceptionname>ValueError</exceptionname> if
-      <parameter>nanoseconds</parameter> is less than <literal>0</literal>
-      or greater than <literal>1e9</literal>
+      استثناء <exceptionname>ValueError</exceptionname> إذا
+      كان <parameter>nanoseconds</parameter> أقل من <literal>0</literal>
+      أو أكبر من <literal>1e9</literal>
      </member>
      <member>
-      A <exceptionname>ValueError</exceptionname> if both
-      <parameter>seconds</parameter> and <parameter>nanoseconds</parameter>
-      are <literal>0</literal>
+      استثناء <exceptionname>ValueError</exceptionname> إذا كان كلا
+      من <parameter>seconds</parameter> و <parameter>nanoseconds</parameter>
+      هما <literal>0</literal>
      </member>
     </simplelist>
    </para>
@@ -363,9 +359,9 @@
    <title>Session</title>
 
    <simpara>
-    Setting a non-positive value for <link linkend="ini.session.gc-divisor">session.gc_divisor</link>
-    or a negative value for <link linkend="ini.session.gc-probability">session.gc_probability</link>
-    now emits a warning.
+    يؤدي الآن تعيين قيمة غير موجبة لـ <link linkend="ini.session.gc-divisor">session.gc_divisor</link>
+    أو قيمة سالبة لـ <link linkend="ini.session.gc-probability">session.gc_probability</link>
+    إلى إصدار تحذير.
    </simpara>
   </sect3>
 
@@ -373,8 +369,8 @@
    <title>SimpleXML</title>
 
    <simpara>
-    Calling <function>simplexml_import_dom</function> with a non-XML object
-    now throws a <exceptionname>TypeError</exceptionname> instead of a
+    يؤدي الآن استدعاء <function>simplexml_import_dom</function> مع كائن غير XML
+    إلى طرح <exceptionname>TypeError</exceptionname> بدلاً من
     <exceptionname>ValueError</exceptionname>.
    </simpara>
   </sect3>
@@ -383,35 +379,35 @@
    <title>Standard</title>
 
    <simpara>
-    The <function>round</function> function now validates the value of the
-    <parameter>mode</parameter> and throw a
-    <exceptionname>ValueError</exceptionname> for invalid modes.
-    Previously, invalid modes would have been interpreted as
+    تتحقق الآن الدالة <function>round</function> من قيمة
+    <parameter>mode</parameter> وتطرح
+    <exceptionname>ValueError</exceptionname> للأوضاع غير الصالحة.
+    سابقًا، كان سيتم تفسير الأوضاع غير الصالحة على أنها
     <constant>PHP_ROUND_HALF_UP</constant>.
    </simpara>
 
    <simpara>
-    The <function>str_getcsv</function> now throws
-    <exceptionname>ValueError</exceptionname>s when the
-    <parameter>separator</parameter> and <parameter>enclosure</parameter>
-    arguments are not one byte long, or if the <parameter>escape</parameter>
-    argument is not one byte long nor the empty string.
-    This aligns the behaviour to be identical to the one of
-    <function>fputcsv</function> and <function>fgetcsv</function>.
+    تطرح الآن الدالة <function>str_getcsv</function>
+    <exceptionname>ValueError</exceptionname>s عندما
+    لا يكون طول الوسيطين <parameter>separator</parameter> و <parameter>enclosure</parameter>
+    بايتًا واحدًا، أو إذا لم يكن طول الوسيط <parameter>escape</parameter>
+    بايتًا واحدًا أو السلسلة الفارغة.
+    يؤدي هذا إلى محاذاة السلوك ليكون مطابقًا لسلوك
+    <function>fputcsv</function> و <function>fgetcsv</function>.
    </simpara>
 
    <simpara>
-    The <function>php_uname</function> function now throws a
-    <exceptionname>ValueError</exceptionname> if the
-    <parameter>mode</parameter> is invalid.
+    تطرح الآن الدالة <function>php_uname</function>
+    استثناء <exceptionname>ValueError</exceptionname> إذا كان
+    <parameter>mode</parameter> غير صالح.
    </simpara>
 
    <simpara>
-    The <literal>"allowed_classes"</literal> option for
-    <function>unserialize</function> now throws
-    <exceptionname>TypeError</exceptionname>s and
-    <exceptionname>ValueError</exceptionname>s if it is not an
-    <type>array</type> of class names.
+    يطرح الآن خيار <literal>"allowed_classes"</literal> لـ
+    <function>unserialize</function>
+    <exceptionname>TypeError</exceptionname>s و
+    <exceptionname>ValueError</exceptionname>s إذا لم يكن
+    <type>array</type> من أسماء الأصناف.
    </simpara>
   </sect3>
 
@@ -419,15 +415,15 @@
    <title>XMLReader</title>
 
    <simpara>
-    Passing an invalid character encoding to
-    <methodname>XMLReader::open</methodname> or
-    <methodname>XMLReader::XML</methodname> now throws a
+    يؤدي الآن تمرير ترميز أحرف غير صالح إلى
+    <methodname>XMLReader::open</methodname> أو
+    <methodname>XMLReader::XML</methodname> إلى طرح
     <exceptionname>ValueError</exceptionname>.
    </simpara>
 
    <simpara>
-    Passing a &string; containing null bytes previously emitted a
-    warning and now throws a <exceptionname>ValueError</exceptionname>.
+    كان تمرير &string; يحتوي على بايتات فارغة يصدر سابقًا تحذيرًا
+    ويطرح الآن <exceptionname>ValueError</exceptionname>.
    </simpara>
   </sect3>
 
@@ -435,8 +431,8 @@
    <title>XMLWriter</title>
 
    <simpara>
-    Passing a &string; containing null bytes previously emitted a
-    warning and now throws a <exceptionname>ValueError</exceptionname>.
+    كان تمرير &string; يحتوي على بايتات فارغة يصدر سابقًا تحذيرًا
+    ويطرح الآن <exceptionname>ValueError</exceptionname>.
    </simpara>
   </sect3>
 
@@ -444,22 +440,21 @@
    <title>XSL</title>
 
    <simpara>
-    <methodname>XSLTProcessor::setParameter</methodname> will now throw a
-    <exceptionname>ValueError</exceptionname> when its arguments contain null
-    bytes. This never actually worked correctly in the first place,
-    which is why it throws an exception now.
+    ستطرح الآن <methodname>XSLTProcessor::setParameter</methodname>
+    استثناء <exceptionname>ValueError</exceptionname> عندما تحتوي وسائطها على بايتات
+    فارغة. لم يعمل هذا بشكل صحيح في المقام الأول،
+    وهذا هو سبب طرحه لاستثناء الآن.
    </simpara>
 
    <simpara>
-    Calling <methodname>XSLTProcessor::importStyleSheet</methodname> with a
-    non-XML object now throws a <exceptionname>TypeError</exceptionname>
-    instead of a <exceptionname>ValueError</exceptionname>.
+    يؤدي الآن استدعاء <methodname>XSLTProcessor::importStyleSheet</methodname> مع كائن
+    غير XML إلى طرح <exceptionname>TypeError</exceptionname>
+    بدلاً من <exceptionname>ValueError</exceptionname>.
    </simpara>
 
-   <!-- RFC: https://wiki.php.net/rfc/improve_callbacks_dom_and_xsl -->
    <simpara>
-    Failure to call a PHP function callback during evaluation now throws
-    instead of emitting a warning.
+    يؤدي الآن الفشل في استدعاء دالة رد نداء PHP أثناء التقييم إلى طرح
+    استثناء بدلاً من إصدار تحذير.
    </simpara>
   </sect3>
  </sect2>
@@ -468,8 +463,8 @@
   <title>Date</title>
 
   <para>
-   <literal>number</literal> symbols in <link linkend="datetime.formats.relative">relative formats</link>
-   once again accept multiple signs, e.g. <literal>+-2</literal>.
+   تقبل الآن رموز <literal>number</literal> في <link linkend="datetime.formats.relative">التنسيقات النسبية</link>
+   علامات متعددة مرة أخرى، على سبيل المثال <literal>+-2</literal>.
   </para>
  </sect2>
 
@@ -477,39 +472,36 @@
   <title>DOM</title>
 
   <simpara>
-   Some DOM methods previously returned &false; or a
-   <exceptionname>DOMException</exceptionname> with code
-   <constant>DOM_PHP_ERR</constant> if a new node could not be allocated.
-   They now consistently throw a <exceptionname>DOMException</exceptionname>
-   with code <constant>DOM_INVALID_STATE_ERR</constant>.
-   This situation is extremely unlikely and the probability of being affected
-   is low.
-   As a result <methodname>DOMImplementation::createDocument</methodname>
-   now has a tentative return type of <classname>DOMDocument</classname>
-   <!-- TODO: Use a proper union type for linkage -->
-   instead of <code>DOMDocument|false</code>.
+   كانت بعض دوال DOM تُرجع سابقًا &false; أو
+   <exceptionname>DOMException</exceptionname> مع الرمز
+   <constant>DOM_PHP_ERR</constant> إذا تعذر تخصيص عقدة جديدة.
+   تطرح الآن باستمرار <exceptionname>DOMException</exceptionname>
+   مع الرمز <constant>DOM_INVALID_STATE_ERR</constant>.
+   هذا الموقف غير محتمل للغاية واحتمال التأثر به
+   منخفض.
+   نتيجة لذلك، أصبح لدى <methodname>DOMImplementation::createDocument</methodname>
+   الآن نوع إرجاع مبدئي هو <classname>DOMDocument</classname>
+   بدلاً من <code>DOMDocument|false</code>.
   </simpara>
 
   <simpara>
-   Previously, <classname>DOMXPath</classname> objects could be cloned,
-   but resulted in an unusable object.
-   This is no longer possible, and cloning a <classname>DOMXPath</classname>
-   object now throws an <exceptionname>Error</exceptionname>.
+   سابقًا، كان يمكن استنساخ كائنات <classname>DOMXPath</classname>،
+   ولكن كان ينتج عن ذلك كائن غير قابل للاستخدام.
+   لم يعد هذا ممكنًا، ويؤدي الآن استنساخ كائن <classname>DOMXPath</classname>
+   إلى طرح <exceptionname>Error</exceptionname>.
   </simpara>
 
-  <!-- RFC: https://wiki.php.net/rfc/deprecations_php_8_4#remove_domimplementationgetfeature_feature_version -->
   <simpara>
-   The <methodname>DOMImplementation::getFeature</methodname> method has been removed.
+   تمت إزالة الدالة <methodname>DOMImplementation::getFeature</methodname>.
   </simpara>
  </sect2>
 
  <sect2 xml:id="migration84.incompatible.gmp">
   <title>GMP</title>
 
-  <!-- RFC: https://wiki.php.net/rfc/gmp-final -->
   <simpara>
-   The <classname>GMP</classname> class is now final and cannot be extended
-   anymore.
+   أصبح الآن الصنف <classname>GMP</classname> نهائيًا ولا يمكن تمديده
+   بعد الآن.
   </simpara>
  </sect2>
 
@@ -517,19 +509,19 @@
   <title>MBString</title>
 
   <simpara>
-   On invalid strings (those with encoding errors),
-   <function>mb_substr</function> now interprets character indices in the same
-   manner as most other mbstring functions.
-   This means that character indices returned by <function>mb_strpos</function>
-   can be passed to <function>mb_substr</function>.
+   في السلاسل غير الصالحة (تلك التي بها أخطاء ترميز)،
+   تفسر الآن <function>mb_substr</function> فهارس الأحرف بنفس
+   الطريقة التي تفسرها بها معظم دوال mbstring الأخرى.
+   هذا يعني أنه يمكن تمرير فهارس الأحرف التي تم إرجاعها بواسطة <function>mb_strpos</function>
+   إلى <function>mb_substr</function>.
   </simpara>
 
   <simpara>
-   For SJIS-Mac (MacJapanese) strings, character indices passed to
-   <function>mb_substr</function> now refer to the indices of the Unicode
-   codepoints which are produced when the string is converted to Unicode.
-   This is significant because around 40 SJIS-Mac characters convert to a
-   sequence of multiple Unicode codepoints.
+   بالنسبة لسلاسل SJIS-Mac (MacJapanese)، تشير الآن فهارس الأحرف التي تم تمريرها إلى
+   <function>mb_substr</function> إلى فهارس نقاط ترميز Unicode
+   التي يتم إنتاجها عند تحويل السلسلة إلى Unicode.
+   هذا مهم لأن حوالي 40 حرفًا من SJIS-Mac تتحول إلى
+   تسلسل من نقاط ترميز Unicode متعددة.
   </simpara>
  </sect2>
 
@@ -537,29 +529,23 @@
   <title>MySQLi</title>
 
   <simpara>
-   The unused and undocumented constant
-   <constant>MYSQLI_SET_CHARSET_DIR</constant> has been removed.
+   تمت إزالة الثابت غير المستخدم وغير الموثق
+   <constant>MYSQLI_SET_CHARSET_DIR</constant>.
   </simpara>
 
   <simpara>
-   The <constant>MYSQLI_STMT_ATTR_PREFETCH_ROWS</constant> constant has been
-   removed. The feature is unavailable with mysqlnd.
+   تمت إزالة الثابت <constant>MYSQLI_STMT_ATTR_PREFETCH_ROWS</constant>. الميزة غير متاحة مع mysqlnd.
   </simpara>
 
   <simpara>
-   The <constant>MYSQLI_CURSOR_TYPE_FOR_UPDATE</constant> and
-   <constant>MYSQLI_CURSOR_TYPE_SCROLLABLE</constant> constants have been
-   removed. This functionality was never implemented,
-   neither with mysqlnd nor with libmysql.
+   تمت إزالة الثابتين <constant>MYSQLI_CURSOR_TYPE_FOR_UPDATE</constant> و
+   <constant>MYSQLI_CURSOR_TYPE_SCROLLABLE</constant>. لم يتم تنفيذ هذه الوظيفة أبدًا،
+   لا مع mysqlnd ولا مع libmysql.
   </simpara>
 
   <simpara>
-   The unused <constant>MYSQLI_TYPE_INTERVAL</constant> constant, which is
-   currently a stub and an alias for <constant>MYSQLI_TYPE_ENUM</constant>,
-   has been removed.
-   <!-- There are no
-  plans to add such data type to MySQL yet, so it's unclear what its value
-  would finally be. -->
+   تمت إزالة الثابت غير المستخدم <constant>MYSQLI_TYPE_INTERVAL</constant>، والذي هو
+   حاليًا مجرد عنصر نائب واسم مستعار لـ <constant>MYSQLI_TYPE_ENUM</constant>.
   </simpara>
  </sect2>
 
@@ -567,9 +553,9 @@
   <title>MySQLnd</title>
 
   <simpara>
-   The error code reported for MySQL server wait timeouts has been changed from
-   <literal>2006</literal> to <literal>4031</literal> for MySQL server
-   versions 8.0.24 and above.
+   تم تغيير رمز الخطأ الذي تم الإبلاغ عنه لمهلات انتظار خادم MySQL من
+   <literal>2006</literal> إلى <literal>4031</literal> لإصدارات خادم MySQL
+   8.0.24 وما فوق.
   </simpara>
  </sect2>
 
@@ -577,41 +563,41 @@
   <title>Opcache</title>
 
   <simpara>
-   The maximum value of the
+   أصبحت الآن القيمة القصوى لإعداد
    <link linkend="ini.opcache.interned-strings-buffer">opcache.interned_strings_buffer</link>
-   setting on 64bit architectures is now <literal>32767</literal>.
-   Previously it was <literal>4095</literal>.
+   على معماريات 64 بت هي <literal>32767</literal>.
+   سابقًا كانت <literal>4095</literal>.
   </simpara>
 
   <sect3>
    <title>JIT</title>
 
    <simpara>
-    The default configuration values for the JIT changed from
+    تغيرت قيم التكوين الافتراضية لـ JIT من
     <link linkend="ini.opcache.jit"><literal>opcache.jit=tracing</literal></link>
-    and <link linkend="ini.opcache.jit-buffer-size"><literal>opcache.jit_buffer_size=0</literal></link>
-    to <link linkend="ini.opcache.jit"><literal>opcache.jit=disable</literal></link>
-    and <link linkend="ini.opcache.jit-buffer-size"><literal>opcache.jit_buffer_size=64M</literal></link>, respectively.
+    و <link linkend="ini.opcache.jit-buffer-size"><literal>opcache.jit_buffer_size=0</literal></link>
+    إلى <link linkend="ini.opcache.jit"><literal>opcache.jit=disable</literal></link>
+    و <link linkend="ini.opcache.jit-buffer-size"><literal>opcache.jit_buffer_size=64M</literal></link>، على التوالي.
    </simpara>
 
    <simpara>
-    This does not affect the default observable behavior,
-    as the JIT is still disabled by default.
-    However, it is now disabled through the
-    <link linkend="ini.opcache.jit">opcache.jit</link> setting,
-    rather than
+    لا يؤثر هذا على السلوك الافتراضي الملحوظ،
+    حيث لا يزال JIT معطلاً افتراضيًا.
+    ومع ذلك، يتم الآن تعطيله من خلال إعداد
+    <link linkend="ini.opcache.jit">opcache.jit</link>،
+    بدلاً من
     <link linkend="ini.opcache.jit-buffer-size">opcache.jit_buffer_size</link>.
-    This may affect users who previously enabled JIT through
+    قد يؤثر هذا على المستخدمين الذين قاموا سابقًا بتمكين JIT من خلال
     <link linkend="ini.opcache.jit-buffer-size">opcache.jit_buffer_size</link>
-    exclusively, without also specifying a JIT mode using
+    حصريًا، دون تحديد وضع JIT أيضًا باستخدام
     <link linkend="ini.opcache.jit">opcache.jit</link>.
-    To enable JIT compilation, set the
-    <link linkend="ini.opcache.jit">opcache.jit</link> config value accordingly.
+    لتمكين تجميع JIT، قم بتعيين قيمة تكوين
+    <link linkend="ini.opcache.jit">opcache.jit</link> وفقًا لذلك.
    </simpara>
 
    <simpara>
-    If <acronym>JIT</acronym> compilation is enabled, <acronym>PHP</acronym> will now exit with a fatal error on
-    startup if the initialization of the <acronym>JIT</acronym> compiler failed for any reason.
+    إذا تم تمكين تجميع <acronym>JIT</acronym>، فستخرج <acronym>PHP</acronym> الآن بخطأ فادح عند
+    بدء التشغيل إذا فشلت تهيئة مترجم <acronym>JIT</acronym> لأي سبب.
    </simpara>
   </sect3>
  </sect2>
@@ -620,11 +606,11 @@
   <title>PCNTL</title>
 
   <simpara>
-   The <function>pcntl_sigprocmask</function>,
-   <function>pcntl_sigwaitinfo</function>, and
-   <function>pcntl_sigtimedwait</function> functions now always
-   return &false; on failure.
-   In some case previously it could return the value <literal>-1</literal>.
+   تُرجع الآن الدوال <function>pcntl_sigprocmask</function> و
+   <function>pcntl_sigwaitinfo</function> و
+   <function>pcntl_sigtimedwait</function> دائمًا
+   &false; عند الفشل.
+   في بعض الحالات سابقًا كان يمكن أن تُرجع القيمة <literal>-1</literal>.
   </simpara>
  </sect2>
 
@@ -632,12 +618,12 @@
   <title>PCRE</title>
 
   <simpara>
-   The bundled pcre2lib has been updated to version 10.44.
-   As a consequence, this means <literal>{,3}</literal> is now recognized
-   as a quantifier instead of as text.
-   Furthermore, the meaning of some character classes in UCP mode has changed.
-   Consult the <link xlink:href="&url.pcre2.changelog;">PCRE2 Changelog</link>
-   for a full changelog.
+   تم تحديث pcre2lib المضمن إلى الإصدار 10.44.
+   نتيجة لذلك، هذا يعني أنه يتم الآن التعرف على <literal>{,3}</literal>
+   كمحدد كمية بدلاً من نص.
+   علاوة على ذلك، تغير معنى بعض فئات الأحرف في وضع UCP.
+   راجع <link xlink:href="&url.pcre2.changelog;">سجل تغييرات PCRE2</link>
+   للحصول على سجل تغييرات كامل.
   </simpara>
  </sect2>
 
@@ -645,12 +631,12 @@
   <title>PDO_DBLIB</title>
 
   <simpara>
-   The <constant>Pdo\Dblib::ATTR_STRINGIFY_UNIQUEIDENTIFIER</constant> and
-   <constant>Pdo\Dblib::ATTR_DATETIME_CONVERT</constant> attributes now act as
-   boolean attributes instead of integer attributes.
-   Thus setting the attribute via <methodname>PDO::setAttribute</methodname>
-   and retrieving it via <methodname>PDO::getAttribute</methodname> expects
-   and or return a <type>bool</type>.
+   تعمل الآن سمتا <constant>Pdo\Dblib::ATTR_STRINGIFY_UNIQUEIDENTIFIER</constant> و
+   <constant>Pdo\Dblib::ATTR_DATETIME_CONVERT</constant> كسمات
+   منطقية بدلاً من سمات عددية.
+   وبالتالي فإن تعيين السمة عبر <methodname>PDO::setAttribute</methodname>
+   واستردادها عبر <methodname>PDO::getAttribute</methodname> يتوقع
+   و/أو يُرجع <type>bool</type>.
   </simpara>
  </sect2>
 
@@ -658,17 +644,17 @@
   <title>PDO_FIREBIRD</title>
 
   <simpara>
-   The <constant>PDO::ATTR_AUTOCOMMIT</constant> attribute now act as
-   boolean attributes instead of integer attributes.
-   Thus setting the attribute via <methodname>PDO::setAttribute</methodname>
-   and retrieving it via <methodname>PDO::getAttribute</methodname> expects
-   and or return a <type>bool</type>.
+   تعمل الآن السمة <constant>PDO::ATTR_AUTOCOMMIT</constant> كسمات
+   منطقية بدلاً من سمات عددية.
+   وبالتالي فإن تعيين السمة عبر <methodname>PDO::setAttribute</methodname>
+   واستردادها عبر <methodname>PDO::getAttribute</methodname> يتوقع
+   و/أو يُرجع <type>bool</type>.
   </simpara>
 
   <simpara>
-   The extension now exposes some Firebird C++ APIs,
-   therefore building this extension now requires a C++ compiler.
-   Moreover, the extension must now be compiled against fbclient 3.0 or higher.
+   تكشف الإضافة الآن عن بعض واجهات برمجة تطبيقات Firebird C++،
+   لذلك يتطلب الآن بناء هذه الإضافة مترجم C++.
+   علاوة على ذلك، يجب الآن تجميع الإضافة مقابل fbclient 3.0 أو أعلى.
   </simpara>
  </sect2>
 
@@ -676,13 +662,13 @@
   <title>PDO_MYSQL</title>
 
   <simpara>
-   The <constant>PDO::ATTR_AUTOCOMMIT</constant>,
-   <constant>PDO::ATTR_EMULATE_PREPARES</constant>, and
-   <constant>PDO::MYSQL_ATTR_DIRECT_QUERY</constant> attributes now act as
-   boolean attributes instead of integer attributes.
-   Thus setting the attribute via <methodname>PDO::setAttribute</methodname>
-   and retrieving it via <methodname>PDO::getAttribute</methodname> expects
-   and or return a <type>bool</type>.
+   تعمل الآن السمات <constant>PDO::ATTR_AUTOCOMMIT</constant> و
+   <constant>PDO::ATTR_EMULATE_PREPARES</constant> و
+   <constant>PDO::MYSQL_ATTR_DIRECT_QUERY</constant> كسمات
+   منطقية بدلاً من سمات عددية.
+   وبالتالي فإن تعيين السمة عبر <methodname>PDO::setAttribute</methodname>
+   واستردادها عبر <methodname>PDO::getAttribute</methodname> يتوقع
+   و/أو يُرجع <type>bool</type>.
   </simpara>
  </sect2>
 
@@ -690,8 +676,8 @@
   <title>PDO_PGSQL</title>
 
   <simpara>
-   The DSN's credentials, when set, are given priority over their PDO
-   constructor counterparts, being closer to the documentation states.
+   تُعطى الآن بيانات اعتماد DSN، عند تعيينها، الأولوية على
+   نظيراتها في مُنشئ PDO، كونها أقرب إلى ما تنص عليه الوثائق.
   </simpara>
  </sect2>
 
@@ -699,16 +685,16 @@
   <title>SimpleXML</title>
 
   <simpara>
-   <classname>SimpleXMLElement</classname> is not only a representation of an
-   XML element, but it is also a <classname>RecursiveIterator</classname>.
-   Prior to PHP 8.4.0, some of its methods (e.g.
-   <methodname>SimpleXMLElement::asXML</methodname> or
-   <methodname>SimpleXMLElement::getName</methodname>) and casting such
-   instances to &string; would implicitly reset the iterator.
+   <classname>SimpleXMLElement</classname> ليس فقط تمثيلاً لعنصر
+   XML، ولكنه أيضًا <classname>RecursiveIterator</classname>.
+   قبل PHP 8.4.0، كانت بعض دوالها (مثل
+   <methodname>SimpleXMLElement::asXML</methodname> أو
+   <methodname>SimpleXMLElement::getName</methodname>) وتحويل هذه
+   المثيلات إلى &string; تعيد تعيين المكرر ضمنيًا.
   </simpara>
   <para>
-   This could cause unexpected infinite loops as the iterator was rewound.
-   For example:
+   كان هذا يمكن أن يسبب حلقات لا نهائية غير متوقعة حيث تم إرجاع المكرر.
+   على سبيل المثال:
    <informalexample>
     <programlisting role="php">
 <![CDATA[
@@ -727,7 +713,7 @@ foreach ($nodes as $nodeData) {
 ]]>
     </programlisting>
     <simpara>
-     would result in an infinite loop.
+     سينتج عن ذلك حلقة لا نهائية.
     </simpara>
     <screen>
 <![CDATA[
@@ -742,10 +728,10 @@ nodeData: 2
 ]]>
     </screen>
     <simpara>
-     However, this behavior has now been corrected, and a
-     <classname>SimpleXMLElement</classname> will no longer implicitly reset
-     the iterator data, unless explicitly rewound.
-     Meaning the previous example would now result in:
+     ومع ذلك، تم الآن تصحيح هذا السلوك، ولن يقوم
+     <classname>SimpleXMLElement</classname> بإعادة تعيين بيانات المكرر ضمنيًا،
+     ما لم يتم إرجاعه بشكل صريح.
+     مما يعني أن المثال السابق سينتج عنه الآن:
     </simpara>
     <screen>
 <![CDATA[
@@ -756,28 +742,27 @@ nodeData: 3
     </screen>
    </informalexample>
   </para>
-  <!-- This is no longer the case as a consequence of the bugfixes for GH-12192,GH-12208, #55098. -->
  </sect2>
 
  <sect2 xml:id="migration84.incompatible.soap">
   <title>SOAP</title>
 
   <simpara>
-   <property>SoapClient::$typemap</property> is now an <type>array</type>
-   rather than a <type>resource</type>.
-   Checks using <function>is_resource</function> (i.e.
-   <code>is_resource($client->typemap)</code>) should be
-   replaced with checks for &null; (i.e. <code>$client->typemap !== null</code>).
+   أصبحت الآن <property>SoapClient::$typemap</property>
+   <type>array</type> بدلاً من <type>resource</type>.
+   يجب استبدال عمليات التحقق باستخدام <function>is_resource</function> (أي
+   <code>is_resource($client->typemap)</code>) بعمليات تحقق
+   من &null; (أي <code>$client->typemap !== null</code>).
   </simpara>
 
   <simpara>
-   The SOAP extension gained an optional dependency on the
-   <link linkend="book.session">session</link> extension.
-   If PHP is built without the session extension and with the
-   <option>--enable-rtld-now</option> configure flag enabled,
-   startup errors will now occur if the <link linkend="book.soap">SOAP</link>
-   extension is also used.
-   To solve this either don't use rtld-now or load the session extension.
+   اكتسبت إضافة SOAP تبعية اختيارية على إضافة
+   <link linkend="book.session">session</link>.
+   إذا تم بناء PHP بدون إضافة الجلسة ومع تمكين
+   علامة التكوين <option>--enable-rtld-now</option>،
+   ستحدث الآن أخطاء بدء التشغيل إذا تم استخدام إضافة <link linkend="book.soap">SOAP</link>
+   أيضًا.
+   لحل هذه المشكلة، إما لا تستخدم rtld-now أو قم بتحميل إضافة الجلسة.
   </simpara>
  </sect2>
 
@@ -785,22 +770,20 @@ nodeData: 3
   <title>Standard</title>
 
   <simpara>
-   When using <function>strcspn</function> with
-   <parameter>characters</parameter> being the empty string,
-   the length of the string is now returned instead of incorrectly stopping
-   at the first null byte.
-   <!-- See GH-12592 -->
+   عند استخدام <function>strcspn</function> مع
+   <parameter>characters</parameter> كونها السلسلة الفارغة،
+   يتم الآن إرجاع طول السلسلة بدلاً من التوقف بشكل غير صحيح
+   عند أول بايت فارغ.
   </simpara>
 
   <simpara>
-   <function>http_build_query</function> now correctly handles backed enums.
+   تتعامل الآن <function>http_build_query</function> بشكل صحيح مع التعدادات المدعومة.
   </simpara>
 
-  <!-- RFC: https://wiki.php.net/rfc/dedicated_stream_bucket -->
   <simpara>
-   <function>stream_bucket_make_writeable</function> and
-   <function>stream_bucket_new</function> will now return a
-   <classname>StreamBucket</classname> instance instead of an instance of
+   ستُرجع الآن <function>stream_bucket_make_writeable</function> و
+   <function>stream_bucket_new</function> مثيلاً من
+   <classname>StreamBucket</classname> بدلاً من مثيل من
    <classname>stdClass</classname>.
   </simpara>
  </sect2>
@@ -809,8 +792,8 @@ nodeData: 3
   <title>Tidy</title>
 
   <simpara>
-   Failures in the constructor now throw exceptions rather than emitting
-   warnings and having a broken object.
+   تطرح الآن حالات الفشل في المُنشئ استثناءات بدلاً من إصدار
+   تحذيرات والحصول على كائن معطل.
   </simpara>
  </sect2>
 
@@ -818,24 +801,24 @@ nodeData: 3
   <title>XML</title>
 
   <simpara>
-   The <function>xml_set_<replaceable>*</replaceable>_handler</function>
-   functions now declare and check for an effective
-   signature of <type class="union"><type>callable</type><type>string</type><type>null</type></type> for the
-   <parameter>handler</parameter> parameters.
-   Moreover, values of type <type>string</type> that correspond to method names,
-   of object set with <function>xml_set_object</function> are now checked to
-   see if the method exists on the class of the previously passed object.
-   This means that <function>xml_set_object</function> must now always be
-   called prior to setting method names as <type>callable</type>s.
-   Passing an empty string to disable the handler is still allowed,
-   but deprecated.
+   تعلن الآن دوال <function>xml_set_<replaceable>*</replaceable>_handler</function>
+   وتتحقق من توقيع فعال لـ
+   <type class="union"><type>callable</type><type>string</type><type>null</type></type> للمعاملات
+   <parameter>handler</parameter>.
+   علاوة على ذلك، يتم الآن التحقق من قيم النوع <type>string</type> التي تتوافق مع أسماء الدوال،
+   للكائن الذي تم تعيينه باستخدام <function>xml_set_object</function>
+   لمعرفة ما إذا كانت الدالة موجودة في صنف الكائن الذي تم تمريره مسبقًا.
+   هذا يعني أنه يجب الآن دائمًا استدعاء <function>xml_set_object</function>
+   قبل تعيين أسماء الدوال كـ <type>callable</type>s.
+   لا يزال يُسمح بتمرير سلسلة فارغة لتعطيل المعالج،
+   ولكنه مهمل.
   </simpara>
 
   <simpara>
-   However, as <function>xml_set_object</function> and passing
-   non-<type>callable</type> strings is deprecated.
-   It is recommended to change such instances with a <type>callable</type>
-   referring to the method directly.
+   ومع ذلك، نظرًا لأن <function>xml_set_object</function> وتمرير
+   سلاسل غير <type>callable</type> مهملان.
+   يوصى بتغيير هذه المثيلات باستخدام <type>callable</type>
+   يشير إلى الدالة مباشرة.
   </simpara>
  </sect2>
 

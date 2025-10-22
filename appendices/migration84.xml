@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <appendix xml:id="migration84" xmlns="http://docbook.org/ns/docbook">
- <title>Migrating from PHP 8.3.x to PHP 8.4.x</title>
+ <title>الترحيل من PHP 8.3.x إلى PHP 8.4.x</title>
 
  <para>
-  This new minor version brings with it a number of
-  <link linkend="migration84.new-features">new features</link> and a
-  <link linkend="migration84.incompatible">few incompatibilities</link>
-  that should be tested for before switching PHP versions in production
-  environments.
+  يجلب هذا الإصدار الثانوي الجديد معه عددًا من
+  <link linkend="migration84.new-features">الميزات الجديدة</link> و
+  <link linkend="migration84.incompatible">بعض حالات عدم التوافق</link>
+  التي يجب اختبارها قبل تبديل إصدارات PHP في بيئات الإنتاج.
  </para>
 
  <para>

@@ -2,7 +2,7 @@
 <!-- $Revision$ -->
 
 <sect1 xml:id="migration70.deprecated">
- <title>Deprecated features in PHP 7.0.x</title>
+ <title>الميزات المهملة في PHP 7.0.x</title>
 
 <!-- password_hash() salt option, PHP4-style constructors etc -->
  
@@ -16,14 +16,10 @@
  </sect2>
 -->
  <sect2 xml:id="migration70.deprecated.php4-constructors">
-  <title>PHP 4 style constructors</title>
+  <title>منشئات PHP 4</title>
 
   <para>
-   PHP 4 style constructors (methods that have the same name as the class they
-   are defined in) are deprecated, and will be removed in the future. PHP 7
-   will emit <constant>E_DEPRECATED</constant> if a PHP 4 constructor is the
-   only constructor defined within a class. Classes that implement a
-   <function>__construct</function> method are unaffected.
+   تم إهمال منشئات PHP 4 (الدوال التي لها نفس اسم الصنف الذي تم تعريفها فيه)، وستتم إزالتها في المستقبل. ستصدر PHP 7 الخطأ <constant>E_DEPRECATED</constant> إذا كان منشئ PHP 4 هو المنشئ الوحيد المحدد داخل الصنف. لا تتأثر الأصناف التي تنفذ الدالة <function>__construct</function>.
   </para>
 
   <informalexample>
@@ -48,12 +44,10 @@ Deprecated: Methods with the same name as their class will not be constructors i
  </sect2>
 
  <sect2 xml:id="migration70.deprecated.static-calls">
-  <title>Static calls to non-static methods</title>
+  <title>الاستدعاءات الساكنة للدوال غير الساكنة</title>
 
   <para>
-   <link linkend="language.oop5.static">Static</link> calls to methods that
-   are not declared <command>static</command> are deprecated, and may be
-   removed in the future.
+   تم إهمال الاستدعاءات <link linkend="language.oop5.static">الساكنة</link> للدوال التي لم يتم الإعلان عنها كـ <command>static</command>، وقد تتم إزالتها في المستقبل.
   </para>
 
   <informalexample>
@@ -81,31 +75,25 @@ I am not static!
  </sect2>
 
  <sect2 xml:id="migration70.deprecated.pwshash-salt-option">
-  <title><function>password_hash</function> salt option</title>
+  <title>خيار الملح في الدالة <function>password_hash</function></title>
 
   <para>
-   The salt option for the <function>password_hash</function> function has been
-   deprecated to prevent developers from generating their own (usually insecure)
-   salts. The function itself generates a cryptographically secure salt when no
-   salt is provided by the developer - therefore custom salt generation should not
-   be needed.
+   تم إهمال خيار الملح لدالة <function>password_hash</function> لمنع المطورين من إنشاء أملاح خاصة بهم (والتي عادة ما تكون غير آمنة). تنشئ الدالة نفسها ملحًا آمنًا من الناحية التشفيرية عند عدم توفير ملح من قبل المطور - لذلك لا ينبغي أن تكون هناك حاجة لإنشاء ملح مخصص.
   </para>
  </sect2>
 
  <sect2 xml:id="migration70.deprecated.capture-session-meta">
-  <title><literal>capture_session_meta</literal> SSL context option</title>
+  <title>خيار سياق SSL <literal>capture_session_meta</literal></title>
 
   <para>
-   The <literal>capture_session_meta</literal> SSL context option has been
-   deprecated. SSL metadata is now available through the
-   <function>stream_get_meta_data</function> function.
+   تم إهمال خيار سياق SSL <literal>capture_session_meta</literal>. أصبحت بيانات SSL الوصفية متاحة الآن من خلال الدالة <function>stream_get_meta_data</function>.
   </para>
  </sect2>
 
  <sect2 xml:id="migration70.deprecated.ldap">
-  <title><link linkend="book.ldap">LDAP</link> deprecations</title>
+  <title>إهمالات <link linkend="book.ldap">LDAP</link></title>
    <simpara>
-    The following function has been deprecated:
+    تم إهمال الدالة التالية:
    </simpara>
 
    <itemizedlist>

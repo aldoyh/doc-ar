@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <sect1 xml:id="migration84.new-functions">
- <title>New Functions</title>
+ <title>دوال جديدة</title>
 
  <sect2 xml:id="migration84.new-functions.core">
-  <title>Core</title>
+  <title>النواة</title>
 
   <simplelist>
    <!-- RFC: https://wiki.php.net/rfc/rfc1867-non-post -->
@@ -25,7 +25,7 @@
  </sect2>
 
  <sect2 xml:id="migration84.new-functions.date">
-  <title>Date</title>
+  <title>التاريخ</title>
   <simplelist>
    <member>
     <methodname>DateTime::createFromTimestamp</methodname>
@@ -153,7 +153,7 @@
   <para>
    <!-- TODO: Link when feature is documented -->
    <!-- RFC: https://wiki.php.net/rfc/lazy-objects -->
-   The following methods relate to the new lazy object feature:
+   تتعلق الدوال التالية بميزة الكائنات الكسولة الجديدة:
    <simplelist>
     <member>
      <methodname>ReflectionClass::newLazyGhost</methodname>

@@ -2,16 +2,13 @@
 <!-- $Revision$ -->
 
 <sect1 xml:id="migration56.new-features" xmlns:xlink="http://www.w3.org/1999/xlink">
- <title>New features</title>
+ <title>ميزات جديدة</title>
 
  <sect2 xml:id="migration56.new-features.const-scalar-exprs">
-  <title>Constant expressions</title>
+  <title>تعبيرات ثابتة</title>
 
   <para>
-   It is now possible to provide a scalar expression involving numeric and
-   string literals and/or constants in contexts where PHP previously expected
-   a static value, such as constant and property declarations and default
-   function arguments.
+   أصبح من الممكن الآن توفير تعبير قياسي يتضمن قيمًا حرفية رقمية ونصية و/أو ثوابت في السياقات التي كانت تتوقع فيها PHP سابقًا قيمة ثابتة، مثل تعريفات الثوابت والخصائص وقيم المعاملات الافتراضية للدوال.
   </para>
 
   <informalexample>
@@ -46,8 +43,7 @@ The value of THREE is 3
   </informalexample>
 
   <para>
-   It is also now possible to define a constant <type>array</type> using the
-   <literal>const</literal> keyword:
+   أصبح من الممكن الآن أيضًا تعريف مصفوفة <type>array</type> ثابتة باستخدام الكلمة المفتاحية <literal>const</literal>:
   </para>
 
   <informalexample>
@@ -70,12 +66,10 @@ a
  </sect2>
 
  <sect2 xml:id="migration56.new-features.variadics">
-  <title>Variadic functions via <literal>...</literal></title>
+  <title>الدوال المتعددة الوسائط عبر <literal>...</literal></title>
 
   <para>
-   <link linkend="functions.variable-arg-list">Variadic functions</link> can
-   now be implemented using the <literal>...</literal> operator, instead of
-   relying on <function>func_get_args</function>.
+   يمكن الآن تنفيذ <link linkend="functions.variable-arg-list">الدوال المتعددة الوسائط</link> باستخدام العامل <literal>...</literal>، بدلاً من الاعتماد على <function>func_get_args</function>.
   </para>
 
   <informalexample>
@@ -110,14 +104,10 @@ $req: 1; $opt: 2; number of params: 3
  </sect2>
 
  <sect2 xml:id="migration56.new-features.splat">
-  <title>Argument unpacking via <literal>...</literal></title>
+  <title>تفكيك الوسائط عبر <literal>...</literal></title>
 
   <para>
-   <link linkend="language.types.array">Arrays</link> and
-   <interfacename>Traversable</interfacename> objects can be unpacked into
-   argument lists when calling functions by using the <literal>...</literal>
-   operator. This is also known as the splat operator in other languages,
-   including Ruby.
+   يمكن تفكيك كائنات <link linkend="language.types.array">المصفوفات</link> و <interfacename>Traversable</interfacename> إلى قوائم وسائط عند استدعاء الدوال باستخدام العامل <literal>...</literal>. يُعرف هذا أيضًا باسم عامل splat في لغات أخرى، بما في ذلك Ruby.
   </para>
 
   <informalexample>
@@ -143,12 +133,10 @@ echo add(1, ...$operators);
  </sect2>
 
  <sect2 xml:id="migration56.new-features.exponentiation">
-  <title>Exponentiation via <literal>**</literal></title>
+  <title>الأس عبر <literal>**</literal></title>
 
   <para>
-   A right associative <literal>**</literal> operator has been added to
-   support exponentiation, along with a <literal>**=</literal> shorthand
-   assignment operator.
+   تمت إضافة عامل <literal>**</literal> ترابطي يميني لدعم الأس، بالإضافة إلى عامل الإسناد المختصر <literal>**=</literal>.
   </para>
 
   <informalexample>
@@ -176,15 +164,10 @@ a ==           8
  </sect2>
 
  <sect2 xml:id="migration56.new-features.use">
-  <title><literal>use function</literal> and <literal>use const</literal></title>
+  <title><literal>use function</literal> و <literal>use const</literal></title>
 
   <para>
-   The
-   <link linkend="language.namespaces.importing"><literal>use</literal></link> 
-   operator has been extended to support importing functions and constants in
-   addition to classes. This is achieved via the
-   <literal>use function</literal> and <literal>use const</literal>
-   constructs, respectively.
+   تم توسيع العامل <link linkend="language.namespaces.importing"><literal>use</literal></link> لدعم استيراد الدوال والثوابت بالإضافة إلى الأصناف. يتم تحقيق ذلك عبر البنى <literal>use function</literal> و <literal>use const</literal> على التوالي.
   </para>
 
   <informalexample>
@@ -220,56 +203,43 @@ Name\Space\f
   <title>phpdbg</title>
 
   <para>
-   PHP now includes an interactive debugger called phpdbg implemented as a
-   SAPI module. For more information, please visit the
-   <link linkend="book.phpdbg">phpdbg documentation</link>.
+   تتضمن PHP الآن مصحح أخطاء تفاعلي يسمى phpdbg تم تنفيذه كوحدة SAPI. لمزيد من المعلومات، يرجى زيارة <link linkend="book.phpdbg">توثيق phpdbg</link>.
   </para>
  </sect2>
 
  <sect2 xml:id="migration56.new-features.default-encoding">
-  <title>Default character encoding</title>
+  <title>ترميز الأحرف الافتراضي</title>
 
   <para>
-   <link linkend="ini.default-charset">default_charset</link> is now used as
-   the default character set for the <function>htmlentities</function>,
-   <function>html_entity_decode</function> and
-   <function>htmlspecialchars</function> functions. Note that if the (now
-   deprecated) iconv and mbstring encoding settings are set, they will take
-   precedence over default_charset for iconv and mbstring functions,
-   respectively.
+   يُستخدم <link linkend="ini.default-charset">default_charset</link> الآن كمجموعة الأحرف الافتراضية للدوال <function>htmlentities</function> و <function>html_entity_decode</function> و <function>htmlspecialchars</function>. لاحظ أنه إذا تم تعيين إعدادات ترميز iconv و mbstring (المهملة الآن)، فسيكون لها الأسبقية على default_charset لدوال iconv و mbstring على التوالي.
   </para>
 
   <para>
-   The default value for this setting is <literal>UTF-8</literal>.
+   القيمة الافتراضية لهذا الإعداد هي <literal>UTF-8</literal>.
   </para>
  </sect2>
 
  <sect2 xml:id="migration56.new-features.reusable-input">
-  <title><link linkend="wrappers.php.input"><literal>php://input</literal></link> is reusable</title>
+  <title><link linkend="wrappers.php.input"><literal>php://input</literal></link> قابل لإعادة الاستخدام</title>
 
   <para>
-   <link linkend="wrappers.php.input"><literal>php://input</literal></link>
-   may now be reopened and read as many times as required. This work has also
-   resulted in a major reduction in the amount of memory required to deal
-   with POST data.
+   يمكن الآن إعادة فتح <link linkend="wrappers.php.input"><literal>php://input</literal></link> وقراءته عدة مرات حسب الحاجة. أدى هذا العمل أيضًا إلى تقليل كبير في كمية الذاكرة المطلوبة للتعامل مع بيانات POST.
   </para>
  </sect2>
 
  <sect2 xml:id="migration56.new-features.large-file">
-  <title>Large file uploads</title>
+  <title>تحميلات الملفات الكبيرة</title>
 
   <para>
-   Files larger than 2 gigabytes in size are now accepted.
+   يتم الآن قبول الملفات التي يزيد حجمها عن 2 جيجابايت.
   </para>
  </sect2>
 
  <sect2 xml:id="migration56.new-features.gmp">
-  <title><link linkend="book.gmp">GMP</link> supports operator overloading</title>
+  <title>تدعم <link linkend="book.gmp">GMP</link> التحميل الزائد للعامل</title>
 
   <para>
-   <link linkend="book.gmp">GMP</link> objects now support operator
-   overloading and casting to scalar types. This allows for more expressive
-   code using GMP:
+   تدعم كائنات <link linkend="book.gmp">GMP</link> الآن التحميل الزائد للعامل والتحويل إلى الأنواع القياسية. يسمح هذا بشيفرة أكثر تعبيرًا باستخدام GMP:
   </para>
 
   <informalexample>
@@ -303,16 +273,10 @@ if (version_compare(PHP_VERSION, '5.6', '<')) {
  </sect2>
 
  <sect2 xml:id="migration56.new-features.hash-equals">
-  <title><function>hash_equals</function> for timing attack safe string comparison</title>
+  <title><function>hash_equals</function> لمقارنة السلاسل النصية بشكل آمن ضد هجمات التوقيت</title>
 
   <para>
-   The <function>hash_equals</function> function has been added to compare
-   two strings in constant time. This should be used to mitigate timing
-   attacks; for instance, when testing <function>crypt</function> password
-   hashes (assuming that you are unable to use
-   <function>password_hash</function> and
-   <function>password_verify</function>, which aren't susceptible to timing
-   attacks).
+   تمت إضافة الدالة <function>hash_equals</function> لمقارنة سلسلتين نصيتين في وقت ثابت. يجب استخدام هذا للتخفيف من هجمات التوقيت؛ على سبيل المثال، عند اختبار تجزئات كلمة مرور <function>crypt</function> (بافتراض أنك غير قادر على استخدام <function>password_hash</function> و <function>password_verify</function>، اللتين ليستا عرضة لهجمات التوقيت).
   </para>
 
   <informalexample>
@@ -342,10 +306,7 @@ bool(false)
   <title><literal>__debugInfo()</literal></title>
 
   <para>
-   The <link linkend="language.oop5.magic.debuginfo">__debugInfo()</link>
-   magic method has been added to allow objects to change the properties and
-   values that are shown when the object is output using
-   <function>var_dump</function>.
+   تمت إضافة الدالة السحرية <link linkend="language.oop5.magic.debuginfo">__debugInfo()</link> للسماح للكائنات بتغيير الخصائص والقيم التي تظهر عند إخراج الكائن باستخدام <function>var_dump</function>.
   </para>
 
   <informalexample>
@@ -383,49 +344,30 @@ object(C)#1 (1) {
  </sect2>
 
  <sect2 xml:id="migration56.new-features.gost">
-  <title>gost-crypto hash algorithm</title>
+  <title>خوارزمية التجزئة gost-crypto</title>
 
   <para>
-   The <literal>gost-crypto</literal> hash algorithm has been added. This
-   implements the GOST hash function using the CryptoPro S-box tables as
-   specified by
-   <link xlink:href="&url.rfc;4357">RFC 4357, section 11.2</link>.
+   تمت إضافة خوارزمية التجزئة <literal>gost-crypto</literal>. تنفذ هذه الخوارزمية دالة التجزئة GOST باستخدام جداول S-box الخاصة بـ CryptoPro كما هو محدد في <link xlink:href="&url.rfc;4357">RFC 4357، القسم 11.2</link>.
   </para>
  </sect2>
 
  <sect2 xml:id="migration56.new-features.openssl">
-  <title>SSL/TLS improvements</title>
+  <title>تحسينات SSL/TLS</title>
 
   <para>
-   A wide range of improvements have been made to the SSL/TLS support in PHP
-   5.6. These include
-   <link linkend="migration56.incompatible.peer-verification">enabling peer verification by default</link>,
-   supporting certificate fingerprint matching, mitigating against TLS
-   renegotiation attacks, and many new
-   <link linkend="context.ssl">SSL context options</link> to allow more fine
-   grained control over protocol and verification settings when using
-   encrypted streams.
+   تم إجراء مجموعة واسعة من التحسينات على دعم SSL/TLS في PHP 5.6. وتشمل هذه <link linkend="migration56.incompatible.peer-verification">تمكين التحقق من النظير افتراضيًا</link>، ودعم مطابقة بصمات الشهادات، والتخفيف من هجمات إعادة تفاوض TLS، والعديد من <link linkend="context.ssl">خيارات سياق SSL</link> الجديدة للسماح بمزيد من التحكم الدقيق في إعدادات البروتوكول والتحقق عند استخدام التدفقات المشفرة.
   </para>
 
   <para>
-   These changes are described in more detail in the
-   <link linkend="migration56.openssl">OpenSSL changes in PHP 5.6.x</link>
-   section of this migration guide.
+   تم وصف هذه التغييرات بمزيد من التفصيل في قسم <link linkend="migration56.openssl">تغييرات OpenSSL في PHP 5.6.x</link> من دليل الترحيل هذا.
   </para>
  </sect2>
 
  <sect2 xml:id="migration56.new-features.postgresql">
-  <title><link linkend="book.pgsql">pgsql</link> async support</title>
+  <title>دعم غير متزامن لـ <link linkend="book.pgsql">pgsql</link></title>
 
   <para>
-   The <link linkend="book.pgsql">pgsql</link> extension now supports
-   asynchronous connections and queries, thereby enabling non-blocking
-   behaviour when interacting with PostgreSQL databases. Asynchronous
-   connections may be established via the
-   <constant>PGSQL_CONNECT_ASYNC</constant> constant, and the new
-   <function>pg_connect_poll</function>, <function>pg_socket</function>,
-   <function>pg_consume_input</function> and <function>pg_flush</function>
-   functions may be used to handle asynchronous connections and queries.
+   تدعم إضافة <link linkend="book.pgsql">pgsql</link> الآن الاتصالات والاستعلامات غير المتزامنة، مما يتيح السلوك غير المحظور عند التفاعل مع قواعد بيانات PostgreSQL. يمكن إنشاء الاتصالات غير المتزامنة عبر الثابت <constant>PGSQL_CONNECT_ASYNC</constant>، ويمكن استخدام الدوال الجديدة <function>pg_connect_poll</function> و <function>pg_socket</function> و <function>pg_consume_input</function> و <function>pg_flush</function> للتعامل مع الاتصالات والاستعلامات غير المتزامنة.
   </para>
  </sect2>
 </sect1>

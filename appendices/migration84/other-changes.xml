@@ -1,72 +1,71 @@
 <?xml version="1.0" encoding="utf-8"?>
 <sect1 xml:id="migration84.other-changes">
- <title>Other Changes</title>
+ <title>تغييرات أخرى</title>
 
  <sect2 xml:id="migration84.other-changes.core">
-  <title>Core changes</title>
+  <title>تغييرات النواة</title>
 
   <sect3 xml:id="migration84.other-changes.core.closures">
-   <title>Closures</title>
+   <title>الإغلاقات (Closures)</title>
 
    <simpara>
-    Closure names have been adjusted to include the parent function's name
-    and the line of definition to make them easier to distinguish, for example
-    within stack traces.
+    تم تعديل أسماء الإغلاقات لتشمل اسم الدالة الأصلية
+    وسطر التعريف لتسهيل تمييزها، على سبيل المثال
+    داخل تتبعات المكدس.
    </simpara>
   </sect3>
 
   <sect3 xml:id="migration84.other-changes.core.fibers">
-   <title>Fibers</title>
+   <title>الألياف (Fibers)</title>
 
    <simpara>
-    Fiber switching during destructor execution is now allowed. It was previously
-    blocked due to conflicts with garbage collection.
+    يُسمح الآن بالتبديل بين الألياف أثناء تنفيذ المدمر. كان محظورًا في السابق
+    بسبب التعارض مع جمع القمامة.
    </simpara>
 
    <simpara>
-    Destructors may now be executed in a separate Fiber:
+    يمكن الآن تنفيذ المدمرات في ليف منفصل:
    </simpara>
 
    <simpara>
-    When garbage collection is triggered in a Fiber,
-    destructors called by the GC are executed in a separate Fiber:
-    the gc_destructor_fiber.
-    If this Fiber suspends, a new one is created to execute the remaining
-    destructors.
-    The previous gc_destructor_fiber is not referenced anymore by the GC
-    and may be collected if it's not referenced anywhere else.
-    Objects whose destructor is suspended will not be collected until the
-    destructor returns or the <classname>Fiber</classname> is collected.
+    عند تشغيل جمع القمامة في ليف،
+    يتم تنفيذ المدمرات التي يستدعيها GC في ليف منفصل:
+    gc_destructor_fiber.
+    إذا تم تعليق هذا الليف، يتم إنشاء واحد جديد لتنفيذ المدمرات المتبقية.
+    لم يعد يتم الإشارة إلى gc_destructor_fiber السابق بواسطة GC
+    وقد يتم جمعه إذا لم يتم الإشارة إليه في أي مكان آخر.
+    لن يتم جمع الكائنات التي تم تعليق مدمرها حتى
+    يعود المدمر أو يتم جمع <classname>Fiber</classname>.
    </simpara>
   </sect3>
 
   <sect3 xml:id="migration84.other-changes.core.output">
-   <title>Output Handlers</title>
+   <title>معالجات الإخراج</title>
 
    <simpara>
-    Output handler status flags passed to the <parameter>flags</parameter>
-    parameter of <function>ob_start</function> are now cleared.
+    يتم الآن مسح علامات حالة معالج الإخراج التي تم تمريرها إلى المعامل
+    <parameter>flags</parameter> لـ <function>ob_start</function>.
    </simpara>
 
    <simpara>
-    <function>output_add_rewrite_var</function> now uses
+    تستخدم الآن <function>output_add_rewrite_var</function>
     <link linkend="ini.url-rewriter.hosts"><literal>url_rewriter.hosts</literal></link>
-    instead of
+    بدلاً من
     <link linkend="ini.session.trans-sid-hosts"><literal>session.trans_sid_hosts</literal></link>
-    for selecting hosts that will be rewritten.
+    لاختيار المضيفات التي سيتم إعادة كتابتها.
    </simpara>
   </sect3>
  </sect2>
 
  <sect2 xml:id="migration84.other-changes.sapi">
-  <title>Changes in SAPI Modules</title>
+  <title>التغييرات في وحدات SAPI</title>
 
   <sect3 xml:id="migration84.other-changes.sapi.apache">
    <title>apache2handler</title>
 
    <simpara>
-    Support for EOL Apache 2.0 and 2.2 has been removed.
-    Minimum required Apache version is now 2.4.
+    تمت إزالة دعم Apache 2.0 و 2.2 المنتهية الصلاحية.
+    الحد الأدنى المطلوب لإصدار Apache هو الآن 2.4.
    </simpara>
   </sect3>
 
@@ -74,12 +73,12 @@
    <title>CLI</title>
 
    <simpara>
-    The builtin server looks for an index file recursively by traversing parent
-    directories in case the specified file cannot be located.
-    This process was previously skipped if the path looked like it was
-    referring to a file, i.e. if the last path component contained a period.
-    In that case, a 404 error was returned.
-    The behavior has been changed to look for an index file in all cases.
+    يبحث الخادم المدمج عن ملف فهرس بشكل متكرر عن طريق اجتياز
+    الدلائل الأصل في حالة عدم العثور على الملف المحدد.
+    تم تخطي هذه العملية سابقًا إذا كان المسار يبدو وكأنه
+    يشير إلى ملف، أي إذا كان مكون المسار الأخير يحتوي على نقطة.
+    في هذه الحالة، تم إرجاع خطأ 404.
+    تم تغيير السلوك للبحث عن ملف فهرس في جميع الحالات.
    </simpara>
   </sect3>
 
@@ -87,31 +86,29 @@
    <title>FPM</title>
 
    <simpara>
-    Flushing headers without a body will now succeed.
-    <!-- See GH-12785. -->
+    سينجح الآن مسح الترويسات بدون نص.
    </simpara>
 
    <simpara>
-    Status page has a new field to display a memory peak.
+    تحتوي صفحة الحالة على حقل جديد لعرض ذروة الذاكرة.
    </simpara>
 
    <simpara>
-    <!-- TODO Does this need a link? -->
-    The <filename>/dev/poll</filename> <literal>events.mechanism</literal>
-    setting for Solaris/Illumos had been retired.
+    تم إيقاف إعداد <filename>/dev/poll</filename> <literal>events.mechanism</literal>
+    لـ Solaris/Illumos.
    </simpara>
   </sect3>
  </sect2>
 
  <sect2 xml:id="migration84.other-changes.functions">
-  <title>Changed Functions</title>
+  <title>الدوال المتغيرة</title>
 
   <sect3 xml:id="migration84.other-changes.functions.core">
-   <title>Core</title>
+   <title>النواة</title>
 
    <simpara>
-    <function>trigger_error</function> and <function>user_error</function>
-    now have a return type of <type>true</type> instead of <type>bool</type>.
+    أصبح لدى <function>trigger_error</function> و <function>user_error</function>
+    الآن نوع إرجاع <type>true</type> بدلاً من <type>bool</type>.
    </simpara>
   </sect3>
 
@@ -119,10 +116,10 @@
    <title>DOM</title>
 
    <simpara>
-    <methodname>DOMDocument::registerNodeClass</methodname>
-    now has a tentative return type of <type>true</type> instead of
+    أصبح لدى <methodname>DOMDocument::registerNodeClass</methodname>
+    الآن نوع إرجاع مبدئي هو <type>true</type> بدلاً من
     <type>bool</type>.
-    It could only ever return &true; in practice.
+    كان يمكن أن تُرجع &true; فقط في الممارسة العملية.
    </simpara>
   </sect3>
 
@@ -130,10 +127,10 @@
    <title>Hash</title>
 
    <simpara>
-    <function>hash_update</function>
-    now has a tentative return type of <type>true</type> instead of
+    أصبح لدى <function>hash_update</function>
+    الآن نوع إرجاع مبدئي هو <type>true</type> بدلاً من
     <type>bool</type>.
-    It could only ever return &true; in practice.
+    كان يمكن أن تُرجع &true; فقط في الممارسة العملية.
    </simpara>
   </sect3>
 
@@ -141,31 +138,30 @@
    <title>Intl</title>
 
    <simpara>
-    <constant>NumberFormatter::ROUND_TOWARD_ZERO</constant> and
+    تمت إضافة <constant>NumberFormatter::ROUND_TOWARD_ZERO</constant> و
     <constant>NumberFormatter::ROUND_AWAY_FROM_ZERO</constant>
-    have been added as aliases for
-    <constant>NumberFormatter::ROUND_DOWN</constant> and
+    كأسماء مستعارة لـ
+    <constant>NumberFormatter::ROUND_DOWN</constant> و
     <constant>NumberFormatter::ROUND_UP</constant>
-    to be consistent with the new
-    <constant>PHP_ROUND_<replaceable>*</replaceable></constant> modes.
+    لتكون متسقة مع أوضاع
+    <constant>PHP_ROUND_<replaceable>*</replaceable></constant> الجديدة.
    </simpara>
 
    <simpara>
-    <methodname>ResourceBundle::get</methodname>
-    <!-- TODO Use a proper union type for the return type -->
-    now has a tentative return type of <literal>ResourceBundle|array|string|int|null</literal>.
+    أصبح لدى <methodname>ResourceBundle::get</methodname>
+    الآن نوع إرجاع مبدئي هو <literal>ResourceBundle|array|string|int|null</literal>.
    </simpara>
 
    <simpara>
-    The <function>idn_to_ascii</function> and <function>idn_to_utf8</function>
-    functions now always throw <exceptionname>ValueError</exceptionname>s
-    if the <parameter>domain</parameter> name is empty or too long.
+    تطرح الآن الدالتان <function>idn_to_ascii</function> و <function>idn_to_utf8</function>
+    دائمًا <exceptionname>ValueError</exceptionname>s
+    إذا كان اسم <parameter>domain</parameter> فارغًا أو طويلاً جدًا.
    </simpara>
 
    <simpara>
-    The <function>idn_to_ascii</function> and <function>idn_to_utf8</function>
-    functions now always throw <exceptionname>ValueError</exceptionname>
-    if the <parameter>variant</parameter> parameter is not
+    تطرح الآن الدالتان <function>idn_to_ascii</function> و <function>idn_to_utf8</function>
+    دائمًا <exceptionname>ValueError</exceptionname>
+    إذا لم يكن المعامل <parameter>variant</parameter> هو
     <constant>INTL_IDNA_VARIANT_UTS46</constant>.
    </simpara>
   </sect3>
@@ -174,10 +170,10 @@
    <title>LibXML</title>
 
    <simpara>
-    <function>libxml_set_streams_context</function> now immediately throws a
-    <exceptionname>TypeError</exceptionname> when a non-stream-context
-    resource is passed to the function,
-    instead of throwing later when the stream context is used.
+    تطرح الآن <function>libxml_set_streams_context</function> فورًا
+    <exceptionname>TypeError</exceptionname> عند تمرير مورد غير سياق دفق
+    إلى الدالة،
+    بدلاً من الطرح لاحقًا عند استخدام سياق الدفق.
    </simpara>
   </sect3>
 
@@ -185,9 +181,9 @@
    <title>MBString</title>
 
    <simpara>
-    The behavior of <function>mb_strcut</function> is more consistent
-    now on invalid UTF-8 and UTF-16 strings.
-    There is no behavioural change for valid UTF-8 and UTF-16 strings.
+    أصبح سلوك <function>mb_strcut</function> أكثر اتساقًا
+    الآن على سلاسل UTF-8 و UTF-16 غير الصالحة.
+    لا يوجد تغيير سلوكي لسلاسل UTF-8 و UTF-16 الصالحة.
    </simpara>
   </sect3>
 
@@ -195,16 +191,15 @@
    <title>ODBC</title>
 
    <simpara>
-    The <parameter>row</parameter> of
-    <function>odbc_fetch_object</function>,
-    <function>odbc_fetch_array</function>, and
-    <function>odbc_fetch_into</function> now have a default value of &null;,
-    consistent with <function>odbc_fetch_row</function>.
-    Previously, the default values were
-    <literal>-1</literal>,
-    <literal>-1</literal>,
-    and <literal>0</literal>,
-    respectively.
+    أصبح لدى <parameter>row</parameter> لـ
+    <function>odbc_fetch_object</function> و
+    <function>odbc_fetch_array</function> و
+    <function>odbc_fetch_into</function> الآن قيمة افتراضية هي &null;،
+    بما يتفق مع <function>odbc_fetch_row</function>.
+    سابقًا، كانت القيم الافتراضية هي
+    <literal>-1</literal> و
+    <literal>-1</literal> و
+    <literal>0</literal> على التوالي.
    </simpara>
   </sect3>
 
@@ -212,28 +207,28 @@
    <title>OpenSSL</title>
 
    <simpara>
-    The <parameter>extra_attributes</parameter> in
-    <function>openssl_csr_new</function> sets the <acronym>CSR</acronym>
-    attributes instead of subject DN, which incorrectly done previously.
+    يقوم المعامل <parameter>extra_attributes</parameter> في
+    <function>openssl_csr_new</function> بتعيين سمات <acronym>CSR</acronym>
+    بدلاً من DN للموضوع، وهو ما تم بشكل غير صحيح سابقًا.
    </simpara>
 
    <simpara>
-    The <parameter>dn</parameter> in
-    <function>openssl_csr_new</function> allows setting an <type>array</type>
-    of values for a single entry.
+    يسمح المعامل <parameter>dn</parameter> في
+    <function>openssl_csr_new</function> بتعيين <type>array</type>
+    من القيم لإدخال واحد.
    </simpara>
 
    <simpara>
-    New <parameter>serial_hex</parameter> added to
-    <function>openssl_csr_sign</function> to allow setting serial numbers
-    in the hexadecimal format.
+    تمت إضافة <parameter>serial_hex</parameter> جديد إلى
+    <function>openssl_csr_sign</function> للسماح بتعيين أرقام تسلسلية
+    بالتنسيق السداسي عشري.
    </simpara>
 
    <simpara>
-    Parsing ASN.1 UTCTime with <function>openssl_x509_parse</function>
-    fails if seconds are omitted for OpenSSL version below 3.2
-    (<literal>-1</literal> is returned for such fields).
-    OpenSSL version above 3.3 did not load such certificates already.
+    يفشل تحليل ASN.1 UTCTime باستخدام <function>openssl_x509_parse</function>
+    إذا تم حذف الثواني لإصدار OpenSSL أقل من 3.2
+    (يتم إرجاع <literal>-1</literal> لهذه الحقول).
+    لم يقم إصدار OpenSSL أعلى من 3.3 بتحميل مثل هذه الشهادات بالفعل.
    </simpara>
   </sect3>
 
@@ -241,15 +236,15 @@
    <title>PDO</title>
 
    <simpara>
-    It is now possible to fetch the value of the
-    <constant>PDO::ATTR_STRINGIFY_FETCHES</constant> attribute with
+    أصبح من الممكن الآن جلب قيمة السمة
+    <constant>PDO::ATTR_STRINGIFY_FETCHES</constant> باستخدام
     <methodname>PDO::getAttribute</methodname>.
    </simpara>
 
    <simpara>
-    A new <constant>PDO::PGSQL_ATTR_RESULT_MEMORY_SIZE</constant>
-    has been added to retrieve the memory usage of query results with
-    <methodname>PDO::getAttribute</methodname> for drivers that support it.
+    تمت إضافة <constant>PDO::PGSQL_ATTR_RESULT_MEMORY_SIZE</constant> جديد
+    لاسترداد استخدام الذاكرة لنتائج الاستعلام باستخدام
+    <methodname>PDO::getAttribute</methodname> للمشغلات التي تدعمه.
    </simpara>
   </sect3>
 
@@ -257,19 +252,17 @@
    <title>PDO_FIREBIRD</title>
 
    <simpara>
-    It is now possible to fetch the value of the
-    <!-- TODO Is this a class constant of the driver class? -->
-    <constant>FB_ATTR_DATE_FORMAT</constant>,
-    <constant>FB_ATTR_TIME_FORMAT</constant>,
-    <constant>FB_ATTR_TIMESTAMP_FORMAT</constant>,
-    attributes with
-    <!-- TODO Only for the specific driver class? -->
+    أصبح من الممكن الآن جلب قيمة السمات
+    <constant>FB_ATTR_DATE_FORMAT</constant> و
+    <constant>FB_ATTR_TIME_FORMAT</constant> و
+    <constant>FB_ATTR_TIMESTAMP_FORMAT</constant>
+    باستخدام
     <methodname>PDO::getAttribute</methodname>.
    </simpara>
 
    <para>
-    Added new attributes to specify transaction isolation level and access mode.
-    Five constants relating to this functionality have been added:
+    تمت إضافة سمات جديدة لتحديد مستوى عزل المعاملة ووضع الوصول.
+    تمت إضافة خمسة ثوابت تتعلق بهذه الوظيفة:
 
     <simplelist>
      <member><constant>Pdo\Firebird::TRANSACTION_ISOLATION_LEVEL</constant></member>
@@ -281,21 +274,21 @@
    </para>
 
    <simpara>
-    When using persistent connections, there is now a liveliness check in the
-    constructor.
+    عند استخدام الاتصالات المستمرة، يوجد الآن فحص للحيوية في
+    المُنشئ.
    </simpara>
 
    <simpara>
-    The content that is built changes depending on the value of
-    <constant>FB_API_VER</constant> in
+    يتغير المحتوى الذي يتم بناؤه اعتمادًا على قيمة
+    <constant>FB_API_VER</constant> في
     <filename class="headerfile">ibase.h</filename>.
-    A new static method <methodname>Pdo\Firebird::getApiVersion</methodname>
-    can be used to obtain this information.
-    This information is also now referenced in <function>phpinfo</function>.
+    يمكن استخدام دالة ثابتة جديدة <methodname>Pdo\Firebird::getApiVersion</methodname>
+    للحصول على هذه المعلومات.
+    يتم الآن الإشارة إلى هذه المعلومات أيضًا في <function>phpinfo</function>.
    </simpara>
 
    <para>
-    Five new data types are now available:
+    تتوفر الآن خمسة أنواع بيانات جديدة:
     <simplelist type="inline">
      <member><literal>INT128</literal></member>
      <member><literal>DEC16</literal></member>
@@ -304,7 +297,7 @@
      <member><literal>TIME_TZ</literal></member>
     </simplelist>
     .
-    These are available starting with Firebird 4.0.
+    هذه متاحة بدءًا من Firebird 4.0.
    </para>
   </sect3>
 
@@ -312,9 +305,8 @@
    <title>PDO_MYSQL</title>
 
    <simpara>
-    It is now possible to fetch the value of the
-    <constant>PDO::ATTR_FETCH_TABLE_NAMES</constant> attribute with
-    <!-- TODO Only for the specific driver class? -->
+    أصبح من الممكن الآن جلب قيمة السمة
+    <constant>PDO::ATTR_FETCH_TABLE_NAMES</constant> باستخدام
     <methodname>PDO::getAttribute</methodname>.
    </simpara>
   </sect3>
@@ -323,14 +315,14 @@
    <title>PDO_PGSQL</title>
 
    <simpara>
-    Support retrieving the memory usage of queries for
+    دعم استرداد استخدام الذاكرة للاستعلامات لـ
     <constant>PDO::PGSQL_ATTR_RESULT_MEMORY_SIZE</constant>.
    </simpara>
 
    <simpara>
-    If the column is of type <literal>FLOAT4OID</literal> or
-    <literal>FLOAT8OID</literal> the value will now be returned as a
-    <type>float</type> instead of a <type>string</type>.
+    إذا كان العمود من النوع <literal>FLOAT4OID</literal> أو
+    <literal>FLOAT8OID</literal>، فسيتم الآن إرجاع القيمة كـ
+    <type>float</type> بدلاً من <type>string</type>.
    </simpara>
   </sect3>
 
@@ -338,8 +330,8 @@
    <title>PGSQL</title>
 
    <simpara>
-    The <parameter>conditions</parameter> parameter of
-    <function>pg_select</function> is now optional and accepts an empty array.
+    أصبح الآن المعامل <parameter>conditions</parameter> لـ
+    <function>pg_select</function> اختياريًا ويقبل مصفوفة فارغة.
    </simpara>
   </sect3>
 
@@ -347,13 +339,13 @@
    <title>Phar</title>
 
    <para>
-    The
+    أصبح لدى
     <simplelist type="inline">
      <member><methodname>Phar::setAlias</methodname></member>
      <member><methodname>Phar::setDefaultStub</methodname></member>
     </simplelist>
-    methods now have a tentative return type of <type>true</type>
-    instead of <type>bool</type>.
+    الآن نوع إرجاع مبدئي هو <type>true</type>
+    بدلاً من <type>bool</type>.
    </para>
   </sect3>
 
@@ -361,8 +353,8 @@
    <title>POSIX</title>
 
    <simpara>
-    <function>posix_isatty</function> now sets the error number when the
-    file descriptor/stream argument is invalid.
+    تقوم الآن <function>posix_isatty</function> بتعيين رقم الخطأ عندما يكون
+    وسيط واصف الملف/الدفق غير صالح.
    </simpara>
   </sect3>
 
@@ -370,8 +362,8 @@
    <title>Reflection</title>
 
    <simpara>
-    <methodname>ReflectionGenerator::getFunction</methodname>
-    may now be called after the generator finished executing.
+    يمكن الآن استدعاء <methodname>ReflectionGenerator::getFunction</methodname>
+    بعد انتهاء تنفيذ المولد.
    </simpara>
   </sect3>
 
@@ -379,10 +371,10 @@
    <title>Sockets</title>
 
    <simpara>
-    The <parameter>backlog</parameter> parameter of
-    <function>socket_create_listen</function> now has a default value of
+    أصبح لدى المعامل <parameter>backlog</parameter> لـ
+    <function>socket_create_listen</function> الآن قيمة افتراضية هي
     <constant>SOMAXCONN</constant>.
-    Previously, it was <literal>128</literal>.
+    سابقًا، كانت <literal>128</literal>.
    </simpara>
   </sect3>
 
@@ -390,9 +382,8 @@
    <title>Sodium</title>
 
    <simpara>
-    The <function>sodium_crypto_aead_aes256gcm_<replaceable>*</replaceable></function>
-    functions are now available on aarch64 CPUs with the ARM cryptographic
-    extensions.
+    أصبحت الآن دوال <function>sodium_crypto_aead_aes256gcm_<replaceable>*</replaceable></function>
+    متاحة على وحدات المعالجة المركزية aarch64 مع ملحقات ARM المشفرة.
    </simpara>
   </sect3>
 
@@ -400,19 +391,19 @@
    <title>SPL</title>
 
    <para>
-    The
+    أصبح لدى
     <simplelist type="inline">
      <member><methodname>SplPriorityQueue::insert</methodname></member>
      <member><methodname>SplPriorityQueue::recoverFromCorruption</methodname></member>
      <member><methodname>SplHeap::insert</methodname></member>
      <member><methodname>SplHeap::recoverFromCorruption</methodname></member>
     </simplelist>
-    methods now have a tentative return type of <type>true</type>
-    instead of <type>bool</type>.
+    الآن نوع إرجاع مبدئي هو <type>true</type>
+    بدلاً من <type>bool</type>.
    </para>
 
    <simpara>
-    <classname>SplObjectStorage</classname> now implements
+    تنفذ الآن <classname>SplObjectStorage</classname>
     <interfacename>SeekableIterator</interfacename>.
    </simpara>
   </sect3>
@@ -421,87 +412,77 @@
    <title>Standard</title>
 
    <simpara>
-
-    The default <literal>'cost'</literal> value for the <constant>PASSWORD_BCRYPT</constant>
-    hashing algorithm for <function>password_hash</function> has been increased from
-    <literal>10</literal> to <literal>12</literal>.
-    <!-- RFC: https://wiki.php.net/rfc/bcrypt_cost_2023 -->
+    تمت زيادة قيمة <literal>'cost'</literal> الافتراضية لخوارزمية التجزئة <constant>PASSWORD_BCRYPT</constant>
+    لـ <function>password_hash</function> من
+    <literal>10</literal> إلى <literal>12</literal>.
    </simpara>
 
    <simpara>
-    <function>debug_zval_dump</function> now indicates whether an array is packed.
+    تشير الآن <function>debug_zval_dump</function> إلى ما إذا كانت المصفوفة مكدسة.
    </simpara>
 
    <simpara>
-    <function>long2ip</function> now has a return type of <type>string</type>
-    <!-- TODO Proper union type -->
-    instead of <literal>string|false</literal>.
+    أصبح لدى <function>long2ip</function> الآن نوع إرجاع <type>string</type>
+    بدلاً من <literal>string|false</literal>.
    </simpara>
 
    <simpara>
-    <!-- TODO Proper union type -->
-    <function>highlight_string</function> now has a return type of
-    <type>string|true</type> instead of <literal>string|bool</literal>.
+    أصبح لدى <function>highlight_string</function> الآن نوع إرجاع
+    <type>string|true</type> بدلاً من <literal>string|bool</literal>.
    </simpara>
 
    <simpara>
-    <!-- TODO Proper union type -->
-    <function>print_r</function> now has a return type of
-    <type>string|true</type> instead of <literal>string|bool</literal>.
+    أصبح لدى <function>print_r</function> الآن نوع إرجاع
+    <type>string|true</type> بدلاً من <literal>string|bool</literal>.
    </simpara>
 
-   <!-- TODO: Someone else take care of this - Girgias -->
    <sect4>
-    <title>Rounding with <function>round</function></title>
+    <title>التقريب باستخدام <function>round</function></title>
 
     <simpara>
-     The <parameter>mode</parameter> parameter of the
-     <function>round</function> function has been widened to
-     <!-- TODO Proper union type -->
-     <literal>RoundingMode|int</literal>,
-     <!-- TODO should be <enumname> ? -->
-     accepting instances of a new <classname>RoundingMode</classname> enum.
-     <!-- RFC: https://wiki.php.net/rfc/correctly_name_the_rounding_mode_and_make_it_an_enum -->
+     تم توسيع المعامل <parameter>mode</parameter> للدالة
+     <function>round</function> إلى
+     <literal>RoundingMode|int</literal>،
+     حيث يقبل مثيلات من تعداد <classname>RoundingMode</classname> الجديد.
     </simpara>
 
     <para>
-     Four new modes have been added to the <function>round</function> function:
+     تمت إضافة أربعة أوضاع جديدة إلى الدالة <function>round</function>:
      <simplelist type="inline">
-      <member><!-- <enumidentifier> -->RoundingMode::PositiveInfinity<!-- </enumidentifier> --></member>
-      <member><!-- <enumidentifier> -->RoundingMode::NegativeInfinity<!-- </enumidentifier> --></member>
-      <member><!-- <enumidentifier> -->RoundingMode::TowardsZero<!-- </enumidentifier> --></member>
-      <member><!-- <enumidentifier> -->RoundingMode::AwayFromZero<!-- </enumidentifier> --></member>
+      <member>RoundingMode::PositiveInfinity</member>
+      <member>RoundingMode::NegativeInfinity</member>
+      <member>RoundingMode::TowardsZero</member>
+      <member>RoundingMode::AwayFromZero</member>
      </simplelist>
-     <!-- RFC: https://wiki.php.net/rfc/new_rounding_modes_to_round_function -->
     </para>
 
     <simpara>
-     The internal implementation for rounding to integers has been rewritten
-     to be easier to verify for correctness and to be easier to maintain.
-     Some rounding bugs have been fixed as a result of the rewrite.
-     For example previously rounding <literal>0.49999999999999994</literal>
-     to the nearest integer would have resulted in <literal>1.0</literal>
-     instead of the correct result <literal>0.0</literal>.
-     Additional inputs might also be affected and result in different outputs
-     compared to earlier PHP versions.
+     أعيدت كتابة التنفيذ الداخلي للتقريب إلى أعداد صحيحة
+     ليكون أسهل في التحقق من صحته وأسهل في الصيانة.
+     تم إصلاح بعض أخطاء التقريب نتيجة لإعادة الكتابة.
+     على سبيل المثال، كان تقريب <literal>0.49999999999999994</literal> سابقًا
+     إلى أقرب عدد صحيح ينتج عنه <literal>1.0</literal>
+     بدلاً من النتيجة الصحيحة <literal>0.0</literal>.
+     قد تتأثر أيضًا مدخلات إضافية وتؤدي إلى مخرجات مختلفة
+     مقارنة بإصدارات PHP السابقة.
     </simpara>
 
     <simpara>
-     Fixed a bug caused by "pre-rounding" of the <function>round</function> function.
-     Previously, using "pre-rounding" to treat a value like <literal>0.285</literal>
-     (actually <literal>0.28499999999999998</literal>) as a decimal number
-     and round it to <literal>0.29</literal>.
-     However, "pre-rounding" incorrectly rounds certain numbers,
-     so this fix removes "pre-rounding" and changes the way numbers are compared,
-     so that the values are correctly rounded as decimal numbers.
+     تم إصلاح خطأ ناتج عن "التقريب المسبق" للدالة <function>round</function>.
+     سابقًا، كان استخدام "التقريب المسبق" لمعاملة قيمة مثل <literal>0.285</literal>
+     (في الواقع <literal>0.28499999999999998</literal>) كعدد عشري
+     وتقريبها إلى <literal>0.29</literal>.
+     ومع ذلك، فإن "التقريب المسبق" يقرب بشكل غير صحيح أرقامًا معينة،
+     لذلك يزيل هذا الإصلاح "التقريب المسبق" ويغير طريقة مقارنة الأرقام،
+     بحيث يتم تقريب القيم بشكل صحيح كأرقام عشرية.
     </simpara>
 
     <simpara>
-     The maximum precision that can be handled by <function>round</function>
-     has been extended by one digit.
-     For example, <code>round(4503599627370495.5)</code> returned in
-     <literal>4503599627370495.5</literal>,
-     but now returns <literal>4503599627370496</literal>.
+     تم تمديد أقصى دقة يمكن التعامل معها بواسطة <function>round</function>
+     برقم واحد.
+     على سبيل المثال، أعادت <code>round(4503599627370495.5)</code>
+     <literal>4503599627370495.5</literal>،
+     لكنها تُرجع الآن <literal>4503599627370496</literal>.
     </simpara>
 
    </sect4>
@@ -510,32 +491,31 @@
  </sect2>
 
  <sect2 xml:id="migration84.other-changes.extensions">
-  <title>Other Changes to Extensions</title>
+  <title>تغييرات أخرى على الإضافات</title>
 
   <sect3 xml:id="migration84.other-changes.extensions.curl">
    <title>cURL</title>
 
    <simpara>
-    The minimum libcurl version required is now 7.61.0.
+    الحد الأدنى المطلوب لإصدار libcurl هو الآن 7.61.0.
    </simpara>
 
    <simpara>
-    The <constant>CURLOPT_DNS_USE_GLOBAL_CACHE</constant> option no longer
-    has any effect, and is silently ignored.
-    This underlying feature was deprecated in libcurl 7.11.1,
-    and removed in libcurl 7.62.0.
+    لم يعد لخيار <constant>CURLOPT_DNS_USE_GLOBAL_CACHE</constant>
+    أي تأثير، ويتم تجاهله بصمت.
+    تم إهمال هذه الميزة الأساسية في libcurl 7.11.1،
+    وتمت إزالتها في libcurl 7.62.0.
    </simpara>
   </sect3>
 
   <sect3 xml:id="migration84.other-changes.extensions.gmp">
    <title>GMP</title>
 
-   <!-- RFC: https://wiki.php.net/rfc/fix_up_bcmath_number_class -->
    <simpara>
-    Casting a <classname>GMP</classname> object to <type>bool</type> is now
-    possible instead of emitting a <constant>E_RECOVERABLE_ERROR</constant>.
-    The casting behaviour is overloaded such that a <classname>GMP</classname>
-    object representing the value <literal>0</literal> is cast to &false;.
+    أصبح الآن تحويل كائن <classname>GMP</classname> إلى <type>bool</type> ممكنًا
+    بدلاً من إصدار <constant>E_RECOVERABLE_ERROR</constant>.
+    تم перегрузка سلوك التحويل بحيث يتم تحويل كائن <classname>GMP</classname>
+    الذي يمثل القيمة <literal>0</literal> إلى &false;.
    </simpara>
   </sect3>
 
@@ -543,7 +523,7 @@
    <title>LibXML</title>
 
    <simpara>
-    The minimum libxml2 version required is now 2.9.4.
+    الحد الأدنى المطلوب لإصدار libxml2 هو الآن 2.9.4.
    </simpara>
   </sect3>
 
@@ -551,9 +531,9 @@
    <title>Intl</title>
 
    <simpara>
-    The behaviour of Intl class has been normalized to always throw
-    <exceptionname>Error</exceptionname> exceptions when attempting to use
-    a non-initialized object, or when cloning fails.
+    تم تطبيع سلوك صنف Intl لرمي
+    استثناءات <exceptionname>Error</exceptionname> دائمًا عند محاولة استخدام
+    كائن غير مهيأ، أو عند فشل الاستنساخ.
    </simpara>
   </sect3>
 
@@ -561,7 +541,7 @@
    <title>MBString</title>
 
    <simpara>
-    Unicode data tables have been updated to Unicode 16.0.
+    تم تحديث جداول بيانات Unicode إلى Unicode 16.0.
    </simpara>
   </sect3>
 
@@ -569,7 +549,7 @@
    <title>MySQLnd</title>
 
    <simpara>
-    Support for the new VECTOR data type from MySQL 9.
+    دعم نوع البيانات VECTOR الجديد من MySQL 9.
    </simpara>
   </sect3>
 
@@ -577,7 +557,7 @@
    <title>OpenSSL</title>
 
    <simpara>
-    The minimum OpenSSL version required is now 1.1.1.
+    الحد الأدنى المطلوب لإصدار OpenSSL هو الآن 1.1.1.
    </simpara>
   </sect3>
 
@@ -585,7 +565,7 @@
    <title>PDO_PGSQL</title>
 
    <simpara>
-    The minimum libpq version required is now 10.0.
+    الحد الأدنى المطلوب لإصدار libpq هو الآن 10.0.
    </simpara>
   </sect3>
 
@@ -593,7 +573,7 @@
    <title>PGSQL</title>
 
    <simpara>
-    The minimum libpq version required is now 10.0.
+    الحد الأدنى المطلوب لإصدار libpq هو الآن 10.0.
    </simpara>
   </sect3>
 
@@ -601,12 +581,12 @@
    <title>SPL</title>
 
    <simpara>
-    Out of bounds accesses in <classname>SplFixedArray</classname> now throw
-    exceptions of type <exceptionname>OutOfBoundsException</exceptionname>
-    instead of <exceptionname>RuntimeException</exceptionname>.
-    Because <exceptionname>OutOfBoundsException</exceptionname> is a child
-    class of <exceptionname>RuntimeException</exceptionname> no behavioural
-    changes are exhibited when attempting to catch those exceptions.
+    تطرح الآن عمليات الوصول خارج الحدود في <classname>SplFixedArray</classname>
+    استثناءات من النوع <exceptionname>OutOfBoundsException</exceptionname>
+    بدلاً من <exceptionname>RuntimeException</exceptionname>.
+    نظرًا لأن <exceptionname>OutOfBoundsException</exceptionname> هو صنف فرعي
+    من <exceptionname>RuntimeException</exceptionname>، لا تظهر أي
+    تغييرات سلوكية عند محاولة التقاط هذه الاستثناءات.
    </simpara>
   </sect3>
 
@@ -614,8 +594,8 @@
    <title>XSL</title>
 
    <simpara>
-    The typed properties <property>XSLTProcessor::$cloneDocument</property>
-    and <property>XSLTProcessor::$doXInclude</property> are now declared.
+    تم الآن الإعلان عن الخصائص المحددة النوع <property>XSLTProcessor::$cloneDocument</property>
+    و <property>XSLTProcessor::$doXInclude</property>.
    </simpara>
   </sect3>
 
@@ -623,30 +603,30 @@
    <title>Zlib</title>
 
    <simpara>
-    The minimum zlib version required is now 1.2.11.
+    الحد الأدنى المطلوب لإصدار zlib هو الآن 1.2.11.
    </simpara>
   </sect3>
  </sect2>
 
  <sect2 xml:id="migration84.other-changes.performance">
-  <title>Performance</title>
+  <title>الأداء</title>
 
   <sect3 xml:id="migration84.other-changes.performance.core">
-   <title>Core</title>
+   <title>النواة</title>
 
    <simpara>
-    Improved the performance of floating point number parsing and formatting in
-    ZTS builds under highly concurrent loads.
-    This affects the <function>printf</function> family of functions as well
-    as serialization functions such as <function>json_encode</function>,
-    or <function>serialize</function>.
+    تحسين أداء تحليل وتنسيق أرقام الفاصلة العائمة في
+    بنيات ZTS تحت أحمال متزامنة عالية.
+    يؤثر هذا على عائلة دوال <function>printf</function> بالإضافة إلى
+    دوال التسلسل مثل <function>json_encode</function>،
+    أو <function>serialize</function>.
    </simpara>
 
    <simpara>
-    <function>sprintf</function> using only <literal>%s</literal> and
-    <literal>%d</literal> specifiers will be compiled into the equivalent
-    string interpolation, avoiding the overhead of a function call and
-    repeatedly parsing the format string.
+    سيتم الآن تجميع <function>sprintf</function> باستخدام محددات <literal>%s</literal> و
+    <literal>%d</literal> فقط إلى استيفاء السلسلة المكافئ،
+    مما يتجنب الحمل الزائد لاستدعاء الدالة والتحليل المتكرر
+    لسلسلة التنسيق.
    </simpara>
   </sect3>
 
@@ -654,7 +634,7 @@
    <title>BCMath</title>
 
    <simpara>
-    Improved performance of number conversions and operations.
+    تحسين أداء تحويلات وعمليات الأرقام.
    </simpara>
   </sect3>
 
@@ -662,18 +642,18 @@
    <title>DOM</title>
 
    <simpara>
-    The performance of <methodname>DOMNode::C14N</methodname> is greatly
-    improved for the case without an xpath query.
-    This can give a time improvement of easily two order of
-    magnitude for documents with tens of thousands of nodes.
+    تم تحسين أداء <methodname>DOMNode::C14N</methodname> بشكل كبير
+    في حالة عدم وجود استعلام xpath.
+    يمكن أن يعطي هذا تحسينًا في الوقت بمقدار أمرين من
+    الحجم بسهولة للمستندات التي تحتوي على عشرات الآلاف من العقد.
    </simpara>
 
    <simpara>
-    Improved performance and reduce memory consumption of XML serialization.
+    تحسين الأداء وتقليل استهلاك الذاكرة لتسلسل XML.
    </simpara>
 
    <simpara>
-    Reduced memory usage of node classes.
+    تقليل استخدام الذاكرة لأصناف العقد.
    </simpara>
   </sect3>
 
@@ -681,8 +661,8 @@
    <title>FTP</title>
 
    <simpara>
-    Improved the performance of FTP uploads up to a factor of 10x for large
-    uploads.
+    تحسين أداء تحميلات FTP بما يصل إلى 10 أضعاف للتحميلات
+    الكبيرة.
    </simpara>
   </sect3>
 
@@ -690,10 +670,10 @@
    <title>Hash</title>
 
    <simpara>
-    Added SSE2 and SHA-NI implementations of SHA-256.
-    This improves the performance on supported CPUs by ~1.3x (SSE2),
-    and 3x - 5x (SHA-NI).
-    Credit to Colin Percival / Tarsnap for this optimization.
+    تمت إضافة تطبيقات SSE2 و SHA-NI لـ SHA-256.
+    يعمل هذا على تحسين الأداء على وحدات المعالجة المركزية المدعومة بمقدار 1.3x (SSE2) تقريبًا،
+    و 3x - 5x (SHA-NI).
+    يعود الفضل إلى كولين بيرسيفال / Tarsnap في هذا التحسين.
    </simpara>
   </sect3>
 
@@ -701,16 +681,16 @@
    <title>MBString</title>
 
    <simpara>
-    <function>mb_strcut</function> is much faster now for UTF-8
-    and UTF-16 strings.
+    أصبحت <function>mb_strcut</function> أسرع بكثير الآن لسلاسل UTF-8
+    و UTF-16.
    </simpara>
 
    <simpara>
-    Looking up mbstring encoding names is much faster now.
+    أصبح البحث عن أسماء ترميز mbstring أسرع بكثير الآن.
    </simpara>
 
    <simpara>
-    The performance of converting SJIS-win to Unicode is greatly improved.
+    تم تحسين أداء تحويل SJIS-win إلى Unicode بشكل كبير.
    </simpara>
   </sect3>
 
@@ -718,7 +698,7 @@
    <title>MySQLnd</title>
 
    <simpara>
-    Improved the performance of MySQLnd quoting.
+    تحسين أداء اقتباس MySQLnd.
    </simpara>
   </sect3>
 
@@ -726,7 +706,7 @@
    <title>PCRE</title>
 
    <simpara>
-    Improved the performance of named capture groups.
+    تحسين أداء مجموعات الالتقاط المسماة.
    </simpara>
   </sect3>
 
@@ -734,10 +714,10 @@
    <title>Random</title>
 
    <simpara>
-    Improved the performance of <classname>Random\Randomizer</classname>,
-    with a specific focus on the
-    <methodname>Random\Randomizer::getBytes</methodname>,
-    and <methodname>Random\Randomizer::getBytesFromString</methodname> methods.
+    تحسين أداء <classname>Random\Randomizer</classname>،
+    مع التركيز بشكل خاص على دوال
+    <methodname>Random\Randomizer::getBytes</methodname>،
+    و <methodname>Random\Randomizer::getBytesFromString</methodname>.
    </simpara>
   </sect3>
 
@@ -745,7 +725,7 @@
    <title>SimpleXML</title>
 
    <simpara>
-    Improved performance and reduce memory consumption of XML serialization.
+    تحسين الأداء وتقليل استهلاك الذاكرة لتسلسل XML.
    </simpara>
   </sect3>
 
@@ -753,18 +733,18 @@
    <title>Standard</title>
 
    <simpara>
-    The performance of <function>strspn</function> and
-    <function>strcspn</function> is greatly improved.
-    They now run in linear time instead of being bounded by quadratic time.
+    تم تحسين أداء <function>strspn</function> و
+    <function>strcspn</function> بشكل كبير.
+    تعمل الآن في وقت خطي بدلاً من أن تكون مقيدة بوقت تربيعي.
    </simpara>
 
    <simpara>
-    Improved the performance of <function>strpbrk</function>.
+    تحسين أداء <function>strpbrk</function>.
    </simpara>
 
    <simpara>
-    <function>get_browser</function> is much faster now,
-    up to 1.5x - 2.5x for some test cases.
+    أصبحت <function>get_browser</function> أسرع بكثير الآن،
+    بما يصل إلى 1.5x - 2.5x في بعض حالات الاختبار.
    </simpara>
   </sect3>
  </sect2>

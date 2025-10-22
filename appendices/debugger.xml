@@ -1,18 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- $Revision$ -->
  <appendix xml:id="debugger" xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink">
-  <title>Debugging in PHP</title>
+  <title>التنقيح في PHP</title>
 
   <sect1 xml:id="debugger-about">
-   <title>About debugging in PHP</title>
+   <title>حول التنقيح في PHP</title>
    <simpara>
-    PHP is shipped with a basic command line interactive debugger,
+    يتم شحن PHP مع مصحح أخطاء تفاعلي أساسي لسطر الأوامر،
     <link linkend="migration56.new-features.phpdbg">phpdbg</link>.
    </simpara>
    <simpara>
-    Most IDEs have support for <link xlink:href="&url.xdebug;">Xdebug</link>,
-    a free debug tool, which allows for single step debugging your PHP
-    applications.
+    تدعم معظم بيئات التطوير المتكاملة <link xlink:href="&url.xdebug;">Xdebug</link>،
+    وهي أداة تصحيح أخطاء مجانية، تسمح بالتنقيح خطوة بخطوة لتطبيقات PHP الخاصة بك.
    </simpara>
   </sect1>
 

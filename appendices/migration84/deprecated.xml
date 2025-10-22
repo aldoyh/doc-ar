@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <sect1 xml:id="migration84.deprecated">
- <title>Deprecated Features</title>
+ <title>الميزات المهملة</title>
 
  <sect2 xml:id="migration84.deprecated.core">
-  <title>PHP Core</title>
+  <title>نواة PHP</title>
 
   <sect3 xml:id="migration84.deprecated.core.implicitly-nullable-parameter">
    <!-- RFC: https://wiki.php.net/rfc/deprecate-implicitly-nullable-types -->
-   <title>Implicitly nullable parameter</title>
+   <title>المعامل القابل للإبطال ضمنيًا</title>
 
    <simpara>
-    A parameter's type is implicitly widened to accept <type>null</type>
-    if the default value for it is &null;.
+    يتم توسيع نوع المعامل ضمنيًا لقبول <type>null</type>
+    إذا كانت القيمة الافتراضية له هي &null;.
    </simpara>
 
    <para>
-    The following code:
+    الشيفرة التالية:
     <informalexample>
      <programlisting role="php">
 <![CDATA[
@@ -24,7 +24,7 @@ function foo(T1 $a = null) {}
 ]]>
      </programlisting>
     </informalexample>
-    should be converted to:
+    يجب تحويلها إلى:
     <informalexample>
      <programlisting role="php">
 <![CDATA[
@@ -33,7 +33,7 @@ function foo(T1|null $a = null) {}
 ]]>
      </programlisting>
     </informalexample>
-    or
+    أو
     <informalexample>
      <programlisting role="php">
 <![CDATA[
@@ -45,8 +45,7 @@ function foo(?T1 $a = null) {}
    </para>
 
    <para>
-    However, if such a parameter declaration is followed by a mandatory
-    parameter:
+    ومع ذلك، إذا كان تعريف المعامل هذا متبوعًا بمعامل إلزامي:
     <informalexample>
      <programlisting role="php">
 <![CDATA[
@@ -55,7 +54,7 @@ function foo(T1 $a, T2 $b = null, T3 $c) {}
 ]]>
      </programlisting>
     </informalexample>
-    It must be converted to:
+    يجب تحويله إلى:
     <informalexample>
      <programlisting role="php">
 <![CDATA[
@@ -64,7 +63,7 @@ function foo(T1 $a, T2|null $b, T3 $c) {}
 ]]>
      </programlisting>
     </informalexample>
-    or
+    أو
     <informalexample>
      <programlisting role="php">
 <![CDATA[
@@ -73,43 +72,43 @@ function foo(T1 $a, ?T2 $b, T3 $c) {}
 ]]>
      </programlisting>
     </informalexample>
-    as optional parameter before required ones are deprecated.
+    لأن المعاملات الاختيارية قبل المعاملات المطلوبة مهملة.
    </para>
   </sect3>
 
   <sect3>
    <!-- RFC: https://wiki.php.net/rfc/raising_zero_to_power_of_negative_number -->
-   <title>Raising zero to the power of negative number</title>
+   <title>رفع الصفر إلى قوة عدد سالب</title>
 
    <simpara>
-    Raising a number to the power of a negative number is equivalent to taking
-    the reciprocal of the number raised to the positive opposite of the power.
-    That is, <literal>10<superscript>-2</superscript></literal> is the same as
+    رفع عدد إلى قوة عدد سالب يعادل أخذ
+    مقلوب العدد المرفوع إلى القوة الموجبة المعاكسة.
+    أي أن <literal>10<superscript>-2</superscript></literal> هي نفسها
     <literal>1 / 10<superscript>2</superscript></literal>.
-    Therefore raising <literal>0</literal> to the power of a negative number
-    corresponds to dividing by <literal>0</literal>, i.e.
-    <literal>0<superscript>-2</superscript></literal> is the same as
-    <literal>1 / 0<superscript>2</superscript></literal>, or
-    <literal>1 / 0</literal>. Thus, this behavior has been deprecated.
+    لذلك فإن رفع <literal>0</literal> إلى قوة عدد سالب
+    يقابل القسمة على <literal>0</literal>، أي
+    <literal>0<superscript>-2</superscript></literal> هي نفسها
+    <literal>1 / 0<superscript>2</superscript></literal>، أو
+    <literal>1 / 0</literal>. وبالتالي، تم إهمال هذا السلوك.
    </simpara>
 
    <simpara>
-    This affects the exponentiation operator <literal>**</literal>
-    and the <function>pow</function> function.
+    يؤثر هذا على عامل الأس <literal>**</literal>
+    والدالة <function>pow</function>.
    </simpara>
 
    <simpara>
-    If the IEEE 754 semantics are desired one should use the new
-    <function>fpow</function> function.
+    إذا كانت دلالات IEEE 754 مطلوبة، فيجب استخدام الدالة الجديدة
+    <function>fpow</function>.
    </simpara>
   </sect3>
 
   <sect3 xml:id="migration84.deprecated.core.underscore-class-name">
    <!-- RFC: https://wiki.php.net/rfc/deprecations_php_8_4#deprecate_using_a_single_underscore_as_a_class_name -->
-   <title>Using underscore <literal>_</literal> as class name</title>
+   <title>استخدام الشرطة السفلية <literal>_</literal> كاسم للصنف</title>
 
    <para>
-    Naming a class <literal>_</literal> is now deprecated:
+    تم الآن إهمال تسمية صنف باسم <literal>_</literal>:
     <informalexample>
      <programlisting role="php">
 <![CDATA[
@@ -122,8 +121,8 @@ class _ {}
 
    <note>
     <para>
-     Classes whose names start with an underscore are <emphasis>not</emphasis>
-     deprecated:
+     الأصناف التي تبدأ أسماؤها بشرطة سفلية <emphasis>ليست</emphasis>
+     مهملة:
      <informalexample>
       <programlisting role="php">
 <![CDATA[
@@ -139,31 +138,31 @@ class _MyClass {}
   <sect3>
    <!-- RFC: https://wiki.php.net/rfc/deprecations_php_8_4#deprecate_passing_e_user_error_to_trigger_error -->
    <title>
-    Using <function>trigger_error</function> with
+    استخدام <function>trigger_error</function> مع
     <constant>E_USER_ERROR</constant>
    </title>
 
    <simpara>
-    Calling <function>trigger_error</function> with
-    <parameter>error_level</parameter> being equal to
-    <constant>E_USER_ERROR</constant> is now deprecated.
+    تم الآن إهمال استدعاء <function>trigger_error</function> مع
+    <parameter>error_level</parameter> مساوٍ لـ
+    <constant>E_USER_ERROR</constant>.
    </simpara>
 
    <simpara>
-    Such usages should be replaced by either throwing an exception,
-    or calling <function>exit</function>, whichever is more appropriate.
+    يجب استبدال هذه الاستخدامات إما بطرح استثناء،
+    أو استدعاء <function>exit</function>، أيهما أنسب.
    </simpara>
   </sect3>
 
   <sect3>
    <!-- RFC: https://wiki.php.net/rfc/deprecations_php_8_4#remove_e_strict_error_level_and_deprecate_e_strict_constant -->
    <title>
-    The <constant>E_STRICT</constant> constant
+    الثابت <constant>E_STRICT</constant>
    </title>
 
    <simpara>
-    Because the <constant>E_STRICT</constant> error level was removed,
-    this constant is now deprecated.
+    نظرًا لإزالة مستوى الخطأ <constant>E_STRICT</constant>،
+    تم الآن إهمال هذا الثابت.
    </simpara>
   </sect3>
  </sect2>
@@ -172,26 +171,25 @@ class _MyClass {}
   <title>cURL</title>
 
   <simpara>
-   The <constant>CURLOPT_BINARYTRANSFER</constant> constant is now deprecated.
+   تم الآن إهمال الثابت <constant>CURLOPT_BINARYTRANSFER</constant>.
   </simpara>
  </sect2>
 
  <sect2 xml:id="migration84.deprecated.core.date">
-  <title>Date</title>
+  <title>التاريخ</title>
 
   <simpara>
-   The <code> DatePeriod::__construct(string $isostr, int $options = 0)</code>
-   signature has been deprecated.
-   Use <methodname>DatePeriod::createFromISO8601String</methodname> instead.
+   تم إهمال التوقيع <code> DatePeriod::__construct(string $isostr, int $options = 0)</code>.
+   استخدم <methodname>DatePeriod::createFromISO8601String</methodname> بدلاً من ذلك.
   </simpara>
 
   <!-- RFC: https://wiki.php.net/rfc/deprecations_php_8_4#constants_sunfuncs_ret_string_sunfuncs_ret_double_sunfuncs_ret_timestamp -->
   <simpara>
-   The <constant>SUNFUNCS_RET_TIMESTAMP</constant>,
-   <constant>SUNFUNCS_RET_STRING</constant>,
-   and <constant>SUNFUNCS_RET_DOUBLE</constant> constants are now deprecated.
-   This follows from the deprecation of the <function>date_sunset</function> and
-   <function>date_sunrise</function> functions in PHP 8.1.0.
+   تم الآن إهمال الثوابت <constant>SUNFUNCS_RET_TIMESTAMP</constant> و
+   <constant>SUNFUNCS_RET_STRING</constant> و
+   <constant>SUNFUNCS_RET_DOUBLE</constant>.
+   يأتي هذا بعد إهمال الدالتين <function>date_sunset</function> و
+   <function>date_sunrise</function> في PHP 8.1.0.
   </simpara>
  </sect2>
 
@@ -200,9 +198,8 @@ class _MyClass {}
 
   <!-- RFC: https://wiki.php.net/rfc/deprecations_php_8_4#deprecate_passing_null_and_false_to_dba_key_split -->
   <simpara>
-   Passing &null; or &false; to <function>dba_key_split</function> is now
-   deprecated.
-   It would always return &false; in those cases.
+   تم الآن إهمال تمرير &null; أو &false; إلى <function>dba_key_split</function>.
+   كانت تُرجع دائمًا &false; في تلك الحالات.
   </simpara>
  </sect2>
 
@@ -211,12 +208,12 @@ class _MyClass {}
 
   <!-- RFC: https://wiki.php.net/rfc/deprecations_php_8_4#deprecate_dom_php_err_constant -->
   <simpara>
-   The <constant>DOM_PHP_ERR</constant> constant is now deprecated.
+   تم الآن إهمال الثابت <constant>DOM_PHP_ERR</constant>.
   </simpara>
 
   <!-- RFC: https://wiki.php.net/rfc/deprecations_php_8_4#formally_deprecate_soft-deprecated_domdocument_and_domentity_properties -->
   <para>
-   The following properties have been formally deprecated:
+   تم إهمال الخصائص التالية رسميًا:
    <simplelist>
     <member><property>DOMDocument::$actualEncoding</property></member>
     <member><property>DOMDocument::$config</property></member>
@@ -232,7 +229,7 @@ class _MyClass {}
 
   <!-- RFC: https://wiki.php.net/rfc/deprecations_php_8_4#deprecate_passing_incorrect_data_types_for_options_to_exthash_functions -->
   <simpara>
-   Passing invalid options to hash functions is now deprecated.
+   تم الآن إهمال تمرير خيارات غير صالحة إلى دوال التجزئة.
   </simpara>
  </sect2>
 
@@ -240,19 +237,19 @@ class _MyClass {}
   <title>Intl</title>
 
   <simpara>
-   Calling <function>intlcal_set</function> or
+   تم إهمال استدعاء <function>intlcal_set</function> أو
    <methodname>IntlCalendar::set</methodname>
-   with more than two arguments is deprecated.
-   Use either <methodname>IntlCalendar::setDate</methodname> or
-   <methodname>IntlCalendar::setDateTime</methodname> instead.
+   بأكثر من وسيطين.
+   استخدم إما <methodname>IntlCalendar::setDate</methodname> أو
+   <methodname>IntlCalendar::setDateTime</methodname> بدلاً من ذلك.
   </simpara>
 
   <simpara>
-   Calling <function>intlgregcal_create_instance</function> or
+   تم إهمال استدعاء <function>intlgregcal_create_instance</function> أو
    <methodname>IntlGregorianCalendar::__construct</methodname>
-   with more than two arguments is deprecated.
-   Use either <methodname>IntlGregorianCalendar::createFromDate</methodname> or
-   <methodname>IntlGregorianCalendar::createFromDateTime</methodname> instead.
+   بأكثر من وسيطين.
+   استخدم إما <methodname>IntlGregorianCalendar::createFromDate</methodname> أو
+   <methodname>IntlGregorianCalendar::createFromDateTime</methodname> بدلاً من ذلك.
   </simpara>
  </sect2>
 
@@ -260,15 +257,15 @@ class _MyClass {}
   <title>LDAP</title>
 
   <simpara>
-   Calling <function>ldap_connect</function>
-   with more than two arguments is deprecated.
-   Use <function>ldap_connect_wallet</function> instead.
+   تم إهمال استدعاء <function>ldap_connect</function>
+   بأكثر من وسيطين.
+   استخدم <function>ldap_connect_wallet</function> بدلاً من ذلك.
   </simpara>
 
   <simpara>
-   Calling <function>ldap_exop</function>
-   with more than four arguments is deprecated.
-   Use <function>ldap_exop_sync</function> instead.
+   تم إهمال استدعاء <function>ldap_exop</function>
+   بأكثر من أربعة وسائط.
+   استخدم <function>ldap_exop_sync</function> بدلاً من ذلك.
   </simpara>
  </sect2>
 
@@ -277,37 +274,35 @@ class _MyClass {}
 
   <!-- RFC: https://wiki.php.net/rfc/deprecations_php_8_4#mysqli_ping_and_mysqliping -->
   <simpara>
-   The <function>mysqli_ping</function> function and
-   <methodname>mysqli::ping</methodname> method
-   are now deprecated as the reconnect feature was removed in PHP 8.2.0.
+   تم الآن إهمال الدالة <function>mysqli_ping</function> و
+   الدالة <methodname>mysqli::ping</methodname>
+   نظرًا لإزالة ميزة إعادة الاتصال في PHP 8.2.0.
   </simpara>
 
   <!-- RFC: https://wiki.php.net/rfc/deprecations_php_8_4#deprecate_mysqli_kill -->
   <simpara>
-   The <function>mysqli_kill</function> function and
-   <methodname>mysqli::kill</methodname> method
-   are now deprecated.
-   If this functionality is needed a SQL <literal>KILL</literal> command
-   can be used instead.
+   تم الآن إهمال الدالة <function>mysqli_kill</function> و
+   الدالة <methodname>mysqli::kill</methodname>.
+   إذا كانت هذه الوظيفة مطلوبة، فيمكن استخدام أمر SQL <literal>KILL</literal>
+   بدلاً من ذلك.
   </simpara>
 
   <!-- RFC: https://wiki.php.net/rfc/deprecations_php_8_4#deprecate_mysqli_refresh -->
   <simpara>
-   The <function>mysqli_refresh</function> function and
-   <methodname>mysqli::refresh</methodname> method
-   are now deprecated.
-   If this functionality is needed a SQL <literal>FLUSH</literal> command
-   can be used instead.
-   All <constant>MYSQLI_REFRESH_<replaceable>*</replaceable></constant>
-   constants have been deprecated as well.
+   تم الآن إهمال الدالة <function>mysqli_refresh</function> و
+   الدالة <methodname>mysqli::refresh</methodname>.
+   إذا كانت هذه الوظيفة مطلوبة، فيمكن استخدام أمر SQL <literal>FLUSH</literal>
+   بدلاً من ذلك.
+   تم إهمال جميع ثوابت <constant>MYSQLI_REFRESH_<replaceable>*</replaceable></constant>
+   أيضًا.
   </simpara>
 
   <!-- RFC: https://wiki.php.net/rfc/deprecations_php_8_4#deprecate_the_second_parameter_to_mysqli_store_result -->
   <simpara>
-   Passing the <parameter>mode</parameter> parameter to
-   <function>mysqli_store_result</function> explicitly has been deprecated.
-   As the <constant>MYSQLI_STORE_RESULT_COPY_DATA</constant> constant was
-   only used in conjunction with this function it has also been deprecated.
+   تم إهمال تمرير المعامل <parameter>mode</parameter> إلى
+   <function>mysqli_store_result</function> بشكل صريح.
+   نظرًا لأن الثابت <constant>MYSQLI_STORE_RESULT_COPY_DATA</constant>
+   تم استخدامه فقط مع هذه الدالة، فقد تم إهماله أيضًا.
   </simpara>
  </sect2>
 
@@ -315,10 +310,11 @@ class _MyClass {}
   <title>PDO_PGSQL</title>
 
   <simpara>
-   Using escaped question marks (<literal>??</literal>) inside
-   dollar-quoted strings is deprecated.
-   Because PDO_PGSQL now has its own SQL parser with dollar-quoted strings
-   support, it is no longer necessary to escape question marks inside them.
+   تم إهمال استخدام علامات الاستفهام المهملة (<literal>??</literal>) داخل
+   السلاسل النصية المقتبسة بالدولار.
+   نظرًا لأن PDO_PGSQL لديها الآن محلل SQL خاص بها مع دعم
+   السلاسل النصية المقتبسة بالدولار، لم يعد من الضروري إهمال علامات الاستفهام
+   داخلها.
   </simpara>
  </sect2>
 
@@ -326,64 +322,62 @@ class _MyClass {}
   <title>PGSQL</title>
 
   <simpara>
-   The 2 arguments signature of <function>pg_fetch_result</function>,
-   <function>pg_field_prtlen</function>, and
-   <function>pg_field_is_null</function> is now deprecated.
-   Use the 3 arguments signature with <parameter>row</parameter> set to
-   &null; instead.
+   تم الآن إهمال توقيع الوسيطين للدوال <function>pg_fetch_result</function> و
+   <function>pg_field_prtlen</function> و
+   <function>pg_field_is_null</function>.
+   استخدم توقيع الوسائط الثلاثة مع تعيين <parameter>row</parameter> إلى
+   &null; بدلاً من ذلك.
   </simpara>
  </sect2>
 
  <sect2 xml:id="migration84.deprecated.random">
-  <title>Random</title>
+  <title>عشوائي</title>
 
   <!-- RFC: https://wiki.php.net/rfc/deprecations_php_8_4#deprecate_lcg_value -->
   <simpara>
-   <function>lcg_value</function> is now deprecated,
-   as the function is broken in multiple ways.
-   Use <methodname>Random\Randomizer::getFloat</methodname> instead.
+   تم الآن إهمال <function>lcg_value</function>،
+   لأن الدالة معطلة بعدة طرق.
+   استخدم <methodname>Random\Randomizer::getFloat</methodname> بدلاً من ذلك.
   </simpara>
  </sect2>
 
  <sect2 xml:id="migration84.deprecated.reflection">
-  <title>Reflection</title>
+  <title>الانعكاس (Reflection)</title>
 
   <simpara>
-   Calling <methodname>ReflectionMethod::__construct</methodname>
-   with one arguments is deprecated.
-   Use <methodname>ReflectionMethod::createFromMethodName</methodname> instead.
+   تم إهمال استدعاء <methodname>ReflectionMethod::__construct</methodname>
+   بوسيط واحد.
+   استخدم <methodname>ReflectionMethod::createFromMethodName</methodname> بدلاً من ذلك.
   </simpara>
  </sect2>
 
  <sect2 xml:id="migration84.deprecated.session">
-  <title>Session</title>
+  <title>الجلسة (Session)</title>
 
   <simpara>
-   Calling <function>session_set_save_handler</function>
-   with more than two arguments is deprecated.
-   Use the two arguments signature instead.
+   تم إهمال استدعاء <function>session_set_save_handler</function>
+   بأكثر من وسيطين.
+   استخدم توقيع الوسيطين بدلاً من ذلك.
   </simpara>
 
   <!-- RFC: https://wiki.php.net/rfc/deprecations_php_8_4#sessionsid_length_and_sessionsid_bits_per_character -->
   <simpara>
-   Changing the value of the
-   <link linkend="ini.session.sid-length"><literal>session.sid_length</literal></link> and
-   <link linkend="ini.session.sid-bits-per-character"><literal>session.sid_bits_per_character</literal></link>
-   INI settings is deprecated.
-   Update the session storage backend to accept 32 character hexadecimal
-   session IDs and stop changing these two INI settings instead.
+   تم إهمال تغيير قيمة إعدادات INI
+   <link linkend="ini.session.sid-length"><literal>session.sid_length</literal></link> و
+   <link linkend="ini.session.sid-bits-per-character"><literal>session.sid_bits_per_character</literal></link>.
+   قم بتحديث الواجهة الخلفية لتخزين الجلسة لقبول معرفات الجلسة السداسية عشرية المكونة من 32 حرفًا
+   وتوقف عن تغيير إعدادي INI هذين بدلاً من ذلك.
   </simpara>
 
   <!-- RFC: https://wiki.php.net/rfc/deprecate-get-post-sessions -->
   <simpara>
-   Changing the value of the
-   <link linkend="ini.session.use-only-cookies"><literal>session.use_only_cookies</literal></link>,
-   <link linkend="ini.session.use-trans-sid"><literal>session.use_trans_sid</literal></link>,
-   <link linkend="ini.session.trans-sid-tags"><literal>session.trans_sid_tags</literal></link>,
-   <link linkend="ini.session.trans-sid-hosts"><literal>session.trans_sid_hosts</literal></link>, and
-   <link linkend="ini.session.referer-check"><literal>session.referer_check</literal></link>
-   INI settings is deprecated.
-   The <constant>SID</constant> constant is also deprecated.
+   تم إهمال تغيير قيمة إعدادات INI
+   <link linkend="ini.session.use-only-cookies"><literal>session.use_only_cookies</literal></link> و
+   <link linkend="ini.session.use-trans-sid"><literal>session.use_trans_sid</literal></link> و
+   <link linkend="ini.session.trans-sid-tags"><literal>session.trans_sid_tags</literal></link> و
+   <link linkend="ini.session.trans-sid-hosts"><literal>session.trans_sid_hosts</literal></link> و
+   <link linkend="ini.session.referer-check"><literal>session.referer_check</literal></link>.
+   تم إهمال الثابت <constant>SID</constant> أيضًا.
   </simpara>
  </sect2>
 
@@ -392,15 +386,15 @@ class _MyClass {}
 
   <!-- RFC: https://wiki.php.net/rfc/deprecations_php_8_4#deprecate_soap_functions_all_constant_and_passing_it_to_soapserveraddfunction -->
   <simpara>
-   Passing an <type>int</type> to
-   <methodname>SoapServer::addFunction</methodname> is now deprecated.
-   If all PHP functions need to be provided flatten the array returned by
+   تم الآن إهمال تمرير <type>int</type> إلى
+   <methodname>SoapServer::addFunction</methodname>.
+   إذا كانت هناك حاجة إلى توفير جميع دوال PHP، فقم بتسطيح المصفوفة التي تم إرجاعها بواسطة
    <function>get_defined_functions</function>.
   </simpara>
 
   <!-- RFC: https://wiki.php.net/rfc/deprecations_php_8_4#deprecate_soap_functions_all_constant_and_passing_it_to_soapserveraddfunction -->
   <simpara>
-   The <constant>SOAP_FUNCTIONS_ALL</constant> constant is now deprecated.
+   تم الآن إهمال الثابت <constant>SOAP_FUNCTIONS_ALL</constant>.
   </simpara>
  </sect2>
 
@@ -408,51 +402,51 @@ class _MyClass {}
   <title>SPL</title>
 
   <simpara>
-   The <methodname>SplFixedArray::__wakeup</methodname> method is now
-   deprecated, as it implements
-   <methodname>SplFixedArray::__serialize</methodname> and
+   تم الآن إهمال الدالة <methodname>SplFixedArray::__wakeup</methodname>،
+   لأنها تنفذ
+   <methodname>SplFixedArray::__serialize</methodname> و
    <methodname>SplFixedArray::__unserialize</methodname>
-   which need to be overwritten instead.
+   التي يجب تجاوزها بدلاً من ذلك.
   </simpara>
 
   <!-- RFC: https://wiki.php.net/rfc/deprecations_php_8_4#deprecate_proprietary_csv_escaping_mechanism -->
   <simpara>
-   Using the default value for the <parameter>escape</parameter> parameter for the
-   <methodname>SplFileObject::setCsvControl</methodname>,
-   <methodname>SplFileObject::fputcsv</methodname>, and
-   <methodname>SplFileObject::fgetcsv</methodname> is now deprecated.
+   تم الآن إهمال استخدام القيمة الافتراضية للمعامل <parameter>escape</parameter> لـ
+   <methodname>SplFileObject::setCsvControl</methodname> و
+   <methodname>SplFileObject::fputcsv</methodname> و
+   <methodname>SplFileObject::fgetcsv</methodname>.
    <!-- TODO: Link to named arguments feature -->
-   It must be passed explicitly either positionally or via named arguments.
-   This does not apply to <methodname>SplFileObject::fputcsv</methodname>
-   and <methodname>SplFileObject::fgetcsv</methodname> if
-   <methodname>SplFileObject::setCsvControl</methodname> was used to set a
-   new default value.
+   يجب تمريره بشكل صريح إما موضعيًا أو عبر وسائط مسماة.
+   لا ينطبق هذا على <methodname>SplFileObject::fputcsv</methodname>
+   و <methodname>SplFileObject::fgetcsv</methodname> إذا
+   تم استخدام <methodname>SplFileObject::setCsvControl</methodname> لتعيين
+   قيمة افتراضية جديدة.
   </simpara>
  </sect2>
 
  <sect2 xml:id="migration84.deprecated.standard">
-  <title>Standard</title>
+  <title>قياسي</title>
 
   <simpara>
-   Calling <function>stream_context_set_option</function>
-   with two arguments is deprecated.
-   Use <function>stream_context_set_options</function> instead.
+   تم إهمال استدعاء <function>stream_context_set_option</function>
+   بوسيطين.
+   استخدم <function>stream_context_set_options</function> بدلاً من ذلك.
   </simpara>
 
   <!-- RFC: https://wiki.php.net/rfc/deprecations_php_8_4#unserialize_s_s_tag -->
   <simpara>
-   Unserializing strings using the uppercase <literal>S</literal> tag
-   with <function>unserialize</function> is deprecated.
+   تم إهمال إلغاء تسلسل السلاسل النصية باستخدام علامة <literal>S</literal> الكبيرة
+   مع <function>unserialize</function>.
   </simpara>
 
   <!-- RFC: https://wiki.php.net/rfc/deprecations_php_8_4#deprecate_proprietary_csv_escaping_mechanism -->
   <simpara>
-   Using the default value for the <parameter>escape</parameter> parameter for the
-   <function>fputcsv</function>,
-   <function>fgetcsv</function>, and
-   <function>str_getcsv</function>  is now deprecated.
+   تم الآن إهمال استخدام القيمة الافتراضية للمعامل <parameter>escape</parameter> لـ
+   <function>fputcsv</function> و
+   <function>fgetcsv</function> و
+   <function>str_getcsv</function>.
    <!-- TODO: Link to named arguments feature -->
-   It must be passed explicitly either positionally or via named arguments.
+   يجب تمريره بشكل صريح إما موضعيًا أو عبر وسائط مسماة.
   </simpara>
  </sect2>
 
@@ -461,14 +455,13 @@ class _MyClass {}
 
   <!-- RFC: https://wiki.php.net/rfc/deprecations_php_8_4#xml_set_object_and_xml_set_handler_with_string_method_names -->
   <simpara>
-   The <function>xml_set_object</function> function has been deprecated.
+   تم إهمال الدالة <function>xml_set_object</function>.
   </simpara>
 
   <!-- RFC: https://wiki.php.net/rfc/deprecations_php_8_4#xml_set_object_and_xml_set_handler_with_string_method_names -->
   <simpara>
-   Passing non-<type>callable</type> strings to the
-   <function>xml_set_<replaceable>*</replaceable></function>
-   functions is now deprecated.
+   تم الآن إهمال تمرير سلاسل نصية غير <type>callable</type> إلى
+   دوال <function>xml_set_<replaceable>*</replaceable></function>.
   </simpara>
  </sect2>
 

@@ -1,23 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- $Revision$ -->
-<!--
- Work in progress!
--->
-
 <appendix xml:id="migration70" xmlns="http://docbook.org/ns/docbook">
- <title>Migrating from PHP 5.6.x to PHP 7.0.x</title>
+ <title>الترحيل من PHP 5.6.x إلى PHP 7.0.x</title>
 
  <para>
-  Despite the fact that PHP 7.0 is a new major version, efforts have been
-  made to make migration as painless as possible. This release focuses
-  mainly on removing functionality deprecated in previous versions and
-  improving language consistency.
+  على الرغم من أن PHP 7.0 هو إصدار رئيسي جديد، فقد بُذلت جهود
+  لجعل الترحيل سهلاً قدر الإمكان. يركز هذا الإصدار
+  بشكل أساسي على إزالة الوظائف المهملة في الإصدارات السابقة و
+  تحسين تناسق اللغة.
  </para>
  <para>
-  There are a <link linkend="migration70.incompatible">few incompatibilities</link>
-  and <link linkend="migration70.new-features">new features</link> that should
-  be considered, and code should be tested before switching PHP versions in
-  production environments.
+  هناك <link linkend="migration70.incompatible">بعض عدم التوافق</link>
+  و <link linkend="migration70.new-features">ميزات جديدة</link> يجب
+  أخذها في الاعتبار، ويجب اختبار الشيفرة قبل تبديل إصدارات PHP في
+  بيئات الإنتاج.
  </para>
 
  &appendices.migration70.incompatible;

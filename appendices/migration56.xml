@@ -1,24 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- $Revision$ -->
-<!--
- Based on UPGRADING from PHP 5.6.0 beta 1. Work in progress!
-
- As we're still in alpha at the moment, I've only included relatively minimal
- information here, and haven't updated the rest of the manual for 5.6 features
- yet. Once we're well into betas/RCs and features are frozen, the information
- in this appendix should be expanded and the new functionality integrated into
- the rest of the manual.
--->
-
 <appendix xml:id="migration56" xmlns="http://docbook.org/ns/docbook">
- <title>Migrating from PHP 5.5.x to PHP 5.6.x</title>
+ <title>الترحيل من PHP 5.5.x إلى PHP 5.6.x</title>
 
  <para>
-  Most improvements in PHP 5.6.x have no impact on existing code. There are
-  a <link linkend="migration56.incompatible">few incompatibilities</link>
-  and <link linkend="migration56.new-features">new features</link> that should
-  be considered, and code should be tested before switching PHP
-  versions in production environments.
+  معظم التحسينات في PHP 5.6.x ليس لها أي تأثير على الشيفرة الحالية. هناك
+  <link linkend="migration56.incompatible">بعض عدم التوافق</link>
+  و <link linkend="migration56.new-features">ميزات جديدة</link> يجب
+  أخذها في الاعتبار، ويجب اختبار الشيفرة قبل تبديل إصدارات PHP
+  في بيئات الإنتاج.
  </para>
 
  &appendices.migration56.incompatible;

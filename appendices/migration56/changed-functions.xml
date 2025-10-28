@@ -2,30 +2,29 @@
 <!-- $Revision$ -->
 
 <sect1 xml:id="migration56.changed-functions">
- <title>Changed functions</title>
+ <title>الدوال المتغيرة</title>
 
  <sect2 xml:id="migration56.changed-functions.core">
-  <title>PHP Core</title>
+  <title>نواة PHP</title>
 
   <itemizedlist>
    <listitem>
     <simpara>
-     <function>crypt</function> will now raise an
-     <constant>E_NOTICE</constant> error if the <parameter>salt</parameter>
-     parameter is omitted.
+     ستُطلق الدالة <function>crypt</function> الآن خطأ <constant>E_NOTICE</constant>
+     إذا تم حذف المعامل <parameter>salt</parameter>.
     </simpara>
    </listitem>
    <listitem>
     <simpara>
-     <function>substr_compare</function> will now accept <literal>0</literal>
-     for its <parameter>length</parameter> parameter.
+     تقبل الدالة <function>substr_compare</function> الآن القيمة <literal>0</literal>
+     لمعاملها <parameter>length</parameter>.
     </simpara>
    </listitem>
    <listitem>
     <simpara>
-     <function>unserialize</function> will now fail if passed serialised data
-     that has been manipulated to attempt to instantiate an object without
-     calling its constructor.
+     ستفشل الدالة <function>unserialize</function> الآن إذا تم تمرير بيانات مسلسلة
+     تم التلاعب بها لمحاولة إنشاء كائن دون
+     استدعاء مُنشئه.
     </simpara>
    </listitem>
   </itemizedlist>
@@ -37,9 +36,9 @@
   <itemizedlist>
    <listitem>
     <simpara>
-     Uploads using the <literal>@file</literal> syntax are now only supported
-     if the <constant>CURLOPT_SAFE_UPLOAD</constant> option is set to
-     &false;. <classname>CURLFile</classname> should be used instead.
+     عمليات الرفع التي تستخدم الصيغة <literal>@file</literal> مدعومة الآن فقط
+     إذا تم تعيين الخيار <constant>CURLOPT_SAFE_UPLOAD</constant> إلى
+     &false;. يجب استخدام <classname>CURLFile</classname> بدلاً من ذلك.
     </simpara>
    </listitem>
   </itemizedlist>
@@ -51,9 +50,9 @@
   <itemizedlist>
    <listitem>
     <simpara>
-     The <parameter>source</parameter> parameter of
-     <function>mcrypt_create_iv</function> now defaults to
-     <constant>MCRYPT_DEV_URANDOM</constant> instead of
+     أصبح المعامل <parameter>source</parameter> للدالة
+     <function>mcrypt_create_iv</function> الآن افتراضيًا إلى
+     <constant>MCRYPT_DEV_URANDOM</constant> بدلاً من
      <constant>MCRYPT_DEV_RANDOM</constant>.
     </simpara>
    </listitem>
@@ -66,10 +65,9 @@
   <itemizedlist>
    <listitem>
     <simpara>
-     <function>stream_socket_enable_crypto</function> now allows the
-     <parameter>crypto_type</parameter> parameter to be optional if the
-     stream's SSL context includes the new <parameter>crypto_type</parameter>
-     option.
+     تسمح الدالة <function>stream_socket_enable_crypto</function> الآن بأن يكون
+     المعامل <parameter>crypto_type</parameter> اختياريًا إذا كان
+     سياق SSL للدفق يتضمن الخيار الجديد <parameter>crypto_type</parameter>.
     </simpara>
    </listitem>
   </itemizedlist>
@@ -81,32 +79,29 @@
   <itemizedlist>
    <listitem>
     <simpara>
-     <function>pg_insert</function>, <function>pg_select</function>,
-     <function>pg_update</function> and <function>pg_delete</function> are no
-     longer experimental.
+     لم تعد الدوال <function>pg_insert</function> و <function>pg_select</function> و
+     <function>pg_update</function> و <function>pg_delete</function> تجريبية.
     </simpara>
    </listitem>
    <listitem>
     <simpara>
-     <function>pg_send_execute</function>,
-     <function>pg_send_prepare</function>, <function>pg_send_query</function>
-     and <function>pg_send_query_params</function> will no longer block until
-     query write completion if the underlying socket stream for the database
-     connection is set to non-blocking mode.
+     لن تمنع الدوال <function>pg_send_execute</function> و
+     <function>pg_send_prepare</function> و <function>pg_send_query</function>
+     و <function>pg_send_query_params</function> التنفيذ حتى اكتمال كتابة الاستعلام
+     إذا تم تعيين دفق المقبس الأساسي لاتصال قاعدة البيانات إلى وضع عدم الحجب.
     </simpara>
    </listitem>
   </itemizedlist>
  </sect2>
 
  <sect2 xml:id="migration56.changed-functions.reflection">
-  <title><link linkend="book.reflection">Reflection</link></title>
+  <title><link linkend="book.reflection">الانعكاس (Reflection)</link></title>
 
   <itemizedlist>
    <listitem>
     <simpara>
-     <methodname>ReflectionClass::newInstanceWithoutConstructor</methodname>
-     now allows non-final internal classes to be
-     instantiated.
+     تسمح الآن الدالة <methodname>ReflectionClass::newInstanceWithoutConstructor</methodname>
+     بإنشاء كائنات من الأصناف الداخلية غير النهائية.
     </simpara>
    </listitem>
   </itemizedlist>
@@ -118,9 +113,9 @@
   <itemizedlist>
    <listitem>
     <simpara>
-     <methodname>XMLReader::getAttributeNs</methodname> and
-     <methodname>XMLReader::getAttributeNo</methodname> now return &null; if
-     the attribute could not be found, like
+     تُرجع الآن الدالتان <methodname>XMLReader::getAttributeNs</methodname> و
+     <methodname>XMLReader::getAttributeNo</methodname> القيمة &null; إذا
+     لم يتم العثور على السمة، تمامًا مثل
      <methodname>XMLReader::getAttribute</methodname>.
     </simpara>
    </listitem>

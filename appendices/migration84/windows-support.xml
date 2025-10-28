@@ -1,23 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <sect1 xml:id="migration84.windows-support">
- <title>Windows Support</title>
+ <title>دعم Windows</title>
 
  <sect2 xml:id="migration84.windows-support.core">
-  <title>Core</title>
+  <title>النواة</title>
 
   <simpara>
-   Building with Visual Studio now requires at least Visual Studio 2019.
-   However, Visual Studio 2022 is recommended.
+   يتطلب الآن البناء باستخدام Visual Studio على الأقل Visual Studio 2019.
+   ومع ذلك، يوصى باستخدام Visual Studio 2022.
   </simpara>
 
   <simpara>
-   AVX(2) CPU support is now properly detected for MSVC builds.
+   يتم الآن الكشف عن دعم وحدة المعالجة المركزية AVX(2) بشكل صحيح لبنيات MSVC.
   </simpara>
 
   <simpara>
-   Native AVX-512 builds are now supported via the
-   <option role="configure">--enable-native-intrinsics=avx512</option>
-   configure option.
+   يتم الآن دعم بنيات AVX-512 الأصلية عبر خيار التكوين
+   <option role="configure">--enable-native-intrinsics=avx512</option>.
   </simpara>
  </sect2>
 

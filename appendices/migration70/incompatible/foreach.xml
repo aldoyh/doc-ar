@@ -2,21 +2,21 @@
 <!-- $Revision$ -->
 
 <sect2 xml:id="migration70.incompatible.foreach">
- <title>Changes to &foreach;</title>
+ <title>تغييرات على &foreach;</title>
 
  <para>
-  Minor changes have been made to the behaviour of the &foreach; control
-  structure, primarily around the handling of the internal array pointer and
-  modification of the array being iterated over.
+  تم إجراء تغييرات طفيفة على سلوك بنية التحكم &foreach;،
+  بشكل أساسي حول معالجة مؤشر المصفوفة الداخلي و
+  تعديل المصفوفة التي يتم التكرار عليها.
  </para>
 
  <sect3 xml:id="migration70.incompatible.foreach.array-pointer">
-  <title>&foreach; no longer changes the internal array pointer</title>
+  <title>لم تعد &foreach; تغير مؤشر المصفوفة الداخلي</title>
 
   <para>
-   Prior to PHP 7, the internal array pointer was modified while an array was
-   being iterated over with &foreach;. This is no longer the case, as shown
-   in the following example:
+   قبل PHP 7، كان يتم تعديل مؤشر المصفوفة الداخلي أثناء
+   التكرار على مصفوفة باستخدام &foreach;. لم يعد هذا هو الحال، كما هو موضح
+   في المثال التالي:
   </para>
 
   <informalexample>
@@ -50,24 +50,24 @@ int(0)
  </sect3>
 
  <sect3 xml:id="migration70.incompatible.foreach.by-value">
-  <title>&foreach; by-value operates on a copy of the array</title>
+  <title>تعمل &foreach; حسب القيمة على نسخة من المصفوفة</title>
 
   <para>
-   When used in the default by-value mode, &foreach; will now operate on a
-   copy of the array being iterated rather than the array itself. This means
-   that changes to the array made during iteration will not affect the values
-   that are iterated.
+   عند استخدامها في الوضع الافتراضي حسب القيمة، ستعمل &foreach; الآن على
+   نسخة من المصفوفة التي يتم التكرار عليها بدلاً من المصفوفة نفسها. هذا يعني
+   أن التغييرات التي يتم إجراؤها على المصفوفة أثناء التكرار لن تؤثر على القيم
+   التي يتم التكرار عليها.
   </para>
  </sect3>
 
  <sect3 xml:id="migration70.incompatible.foreach.by-ref">
-  <title>&foreach; by-reference has improved iteration behaviour</title>
+  <title>تحسين سلوك التكرار في &foreach; حسب المرجعية</title>
 
   <para>
-   When iterating by-reference, &foreach; will now do a better job of
-   tracking changes to the array made during iteration. For example,
-   appending to an array while iterating will now result in the appended
-   values being iterated over as well:
+   عند التكرار حسب المرجعية، ستقوم &foreach; الآن بعمل أفضل في
+   تتبع التغييرات التي يتم إجراؤها على المصفوفة أثناء التكرار. على سبيل المثال،
+   سيؤدي إلحاق عنصر بمصفوفة أثناء التكرار الآن إلى التكرار على
+   القيم الملحقة أيضًا:
   </para>
 
   <informalexample>
@@ -99,15 +99,13 @@ int(1)
  </sect3>
 
  <sect3 xml:id="migration70.incompatible.foreach.object">
-  <title>Iteration of non-<classname>Traversable</classname> objects</title>
+  <title>التكرار على الكائنات غير القابلة للعبور (non-<classname>Traversable</classname>)</title>
 
   <para>
-   Iterating over a non-<classname>Traversable</classname> object will now
-   have the same behaviour as iterating over by-reference arrays. This
-   results in the
-   <link linkend="migration70.incompatible.foreach.by-ref">improved behaviour when modifying an array during iteration</link>
-   also being applied when properties are added to or removed from the
-   object.
+   سيكون للتكرار على كائن غير <classname>Traversable</classname> الآن
+   نفس سلوك التكرار على المصفوفات حسب المرجعية. يؤدي هذا
+   إلى تطبيق <link linkend="migration70.incompatible.foreach.by-ref">السلوك المحسن عند تعديل مصفوفة أثناء التكرار</link>
+   أيضًا عند إضافة خصائص إلى الكائن أو إزالتها منه.
   </para>
  </sect3>
 </sect2>

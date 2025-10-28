@@ -2,7 +2,7 @@
 <!-- $Revision$ -->
 
 <sect1 xml:id="migration70.incompatible">
- <title>Backward incompatible changes</title>
+ <title>تغييرات غير متوافقة مع الإصدارات السابقة</title>
 
  &appendices.migration70.incompatible.error-handling;
  &appendices.migration70.incompatible.variable-handling;

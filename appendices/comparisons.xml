@@ -1,57 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- $Revision$ -->
 <appendix xml:id="types.comparisons" xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink">
- <title>PHP type comparison tables</title>
+ <title>جداول مقارنة أنواع PHP</title>
  <para>
-  The following tables demonstrate behaviors of PHP 
-  <link linkend="language.types">types</link> and 
-  <link linkend="language.operators.comparison">comparison 
-  operators</link>, for both loose and strict comparisons.  This 
-  supplemental is also related to the manual section on 
-  <link linkend="language.types.type-juggling">type juggling</link>.
-  Inspiration was provided by various user comments and by the work over at
+  توضح الجداول التالية سلوكيات
+  <link linkend="language.types">أنواع</link> PHP و
+  <link linkend="language.operators.comparison">عوامل
+  المقارنة</link>، لكل من المقارنات غير الصارمة والصارمة. يرتبط هذا
+  الملحق أيضًا بقسم الدليل حول
+  <link linkend="language.types.type-juggling">التلاعب بالأنواع</link>.
+  تم استلهام هذا من تعليقات المستخدمين المختلفة ومن العمل في
   <link xlink:href="&url.blueshoes.comparisons;">BlueShoes</link>.
  </para>
  <para>
-  Before utilizing these tables, it's important to understand types and their
-  meanings.  For example, <literal>"42"</literal> is a <type>string</type> 
-  while <literal>42</literal> is an <type>int</type>.  &false; is a
-  <type>bool</type> while <literal>"false"</literal> is a
+  قبل استخدام هذه الجداول، من المهم فهم الأنواع ومعانيها.
+  على سبيل المثال، <literal>"42"</literal> هو <type>string</type>
+  بينما <literal>42</literal> هو <type>int</type>. &false; هو
+  <type>bool</type> بينما <literal>"false"</literal> هو
   <type>string</type>.
  </para>
  <note>
   <para>
-   HTML Forms do not pass integers, floats, or booleans; they pass strings.
-   To find out if a string is numeric, you may use
+   نماذج HTML لا تمرر الأعداد الصحيحة أو الأعداد العشرية أو القيم المنطقية؛ بل تمرر السلاسل النصية.
+   لمعرفة ما إذا كانت السلسلة رقمية، يمكنك استخدام
    <function>is_numeric</function>.
   </para>
  </note>
  <note>
   <para>
-   Simply doing <literal>if ($x)</literal> while <varname>$x</varname> is
-   undefined will generate an error of level <constant>E_NOTICE</constant>.
-   Instead, consider using <function>empty</function> or
-   <function>isset</function> and/or initialize your variables.
+   مجرد القيام بـ <literal>if ($x)</literal> بينما <varname>$x</varname>
+   غير معرف سيؤدي إلى إنشاء خطأ من المستوى <constant>E_NOTICE</constant>.
+   بدلاً من ذلك، فكر في استخدام <function>empty</function> أو
+   <function>isset</function> و/أو تهيئة متغيراتك.
   </para>
  </note>
  <note>
   <para>
-   Some numeric operations can result in a value represented by the constant 
-   <constant>NAN</constant>. Any loose or strict comparisons of this value 
-   against any other value, including itself, but except &true;, will have a result of &false;. 
-   (i.e. <literal>NAN != NAN</literal> and <literal>NAN !== NAN</literal>)
-   Examples of operations that produce <constant>NAN</constant> include 
-   <literal>sqrt(-1)</literal>, <literal>asin(2)</literal>, and 
+   يمكن أن تؤدي بعض العمليات الرقمية إلى قيمة ممثلة بالثابت
+   <constant>NAN</constant>. أي مقارنات غير صارمة أو صارمة لهذه القيمة
+   مع أي قيمة أخرى، بما في ذلك نفسها، باستثناء &true;، ستكون نتيجتها &false;.
+   (أي <literal>NAN != NAN</literal> و <literal>NAN !== NAN</literal>)
+   تتضمن أمثلة العمليات التي تنتج <constant>NAN</constant>
+   <literal>sqrt(-1)</literal> و <literal>asin(2)</literal> و
    <literal>acosh(0)</literal>.
   </para>
  </note>
  <para>
   <table>
-   <title>Comparisons of <varname>$x</varname> with PHP functions</title>
+   <title>مقارنات <varname>$x</varname> مع دوال PHP</title>
    <tgroup cols="6">
     <thead>
      <row>
-      <entry>Expression</entry>
+      <entry>التعبير</entry>
       <entry><function>gettype</function></entry>
       <entry><function>empty</function></entry>
       <entry><function>is_null</function></entry>
@@ -85,7 +85,7 @@
       <entry>&false;</entry>
      </row>
      <row>
-      <entry><varname>$x</varname> is undefined</entry>
+      <entry><varname>$x</varname> غير معرف</entry>
       <entry><type>NULL</type></entry>
       <entry>&true;</entry>
       <entry>&true;</entry>
@@ -211,7 +211,7 @@
 
  <para>
   <table xml:id="types.comparisions-loose">
-   <title>Loose comparisons with <literal>==</literal></title>
+   <title>مقارنات غير صارمة مع <literal>==</literal></title>
    <tgroup cols="12">
     <thead>
      <row>
@@ -414,12 +414,12 @@
     </tbody>
    </tgroup>
   </table>
-  * &true; prior to PHP 8.0.0.
+  * &true; قبل PHP 8.0.0.
  </para>
 
  <para>
   <table xml:id="type.comparisons-strict">
-   <title>Strict comparisons with <literal>===</literal></title>
+   <title>مقارنات صارمة مع <literal>===</literal></title>
    <tgroup cols="12">
     <thead>
      <row>

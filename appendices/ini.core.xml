@@ -2,24 +2,24 @@
 <!-- $Revision$ -->
 
  <section xml:id="ini.core" xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink">
-  <title>Description of core &php.ini; directives</title>
+  <title>وصف توجيهات &php.ini; الأساسية</title>
   <para>
-   This list includes the core &php.ini; directives you can set to
-   configure your PHP setup. Directives handled by extensions are listed
-   and detailed at the extension documentation pages respectively;
-   Information on the session directives for example can be found at the
-   <link linkend="session.configuration">sessions page</link>.
+   تتضمن هذه القائمة توجيهات &php.ini; الأساسية التي يمكنك تعيينها
+   لتكوين إعداد PHP الخاص بك. يتم سرد التوجيهات التي يتم التعامل معها بواسطة الامتدادات
+   وتفصيلها في صفحات وثائق الامتداد على التوالي؛
+   يمكن العثور على معلومات حول توجيهات الجلسة على سبيل المثال في
+   <link linkend="session.configuration">صفحة الجلسات</link>.
   </para>
   <note>
    <para>
-    The defaults listed here are used when &php.ini; is not loaded; the values for the production and development &php.ini; may vary.
+    يتم استخدام الإعدادات الافتراضية المدرجة هنا عند عدم تحميل &php.ini;؛ قد تختلف قيم &php.ini; للإنتاج والتطوير.
    </para>
   </note>
   <section xml:id="ini.sect.language-options">
-   <title>Language Options</title>
+   <title>خيارات اللغة</title>
    <para>
     <table>
-     <title>Language and Misc Configuration Options</title>
+     <title>خيارات تكوين اللغة والمتنوعة</title>
      <tgroup cols="4">
       <thead>
        <row>
@@ -47,7 +47,7 @@
         <entry>"-1"</entry>
         <entry><constant>INI_ALL</constant></entry>
         <entry>
-         Prior to PHP 7.1.0, the default value was 17.
+         قبل PHP 7.1.0، كانت القيمة الافتراضية 17.
         </entry>
        </row>
        <row>
@@ -59,7 +59,7 @@
        <row>
         <entry><link linkend="ini.disable-classes">disable_classes</link></entry>
         <entry>""</entry>
-        <entry>&php.ini; only</entry>
+        <entry>&php.ini; فقط</entry>
         <entry></entry>
        </row>
        <row>
@@ -71,20 +71,20 @@
        <row>
         <entry><link linkend="ini.expose-php">expose_php</link></entry>
         <entry>"1"</entry>
-        <entry>&php.ini; only</entry>
+        <entry>&php.ini; فقط</entry>
         <entry></entry>
        </row>
        <row>
         <entry><link linkend="ini.hard-timeout">hard_timeout</link></entry>
         <entry>"2"</entry>
         <entry><constant>INI_SYSTEM</constant></entry>
-        <entry>Available as of PHP 7.1.0.</entry>
+        <entry>متاح اعتبارًا من PHP 7.1.0.</entry>
        </row>
        <row>
         <entry><link linkend="ini.zend.exception-ignore-args">zend.exception_ignore_args</link></entry>
         <entry>"0"</entry>
         <entry><constant>INI_ALL</constant></entry>
-        <entry>Available as of PHP 7.4.0</entry>
+        <entry>متاح اعتبارًا من PHP 7.4.0</entry>
        </row>
        <row>
         <entry><link linkend="ini.zend.multibyte">zend.multibyte</link></entry>
@@ -113,14 +113,14 @@
        <row>
         <entry><link linkend="ini.zend.assertions">zend.assertions</link></entry>
         <entry>"1"</entry>
-        <entry><constant>INI_ALL</constant> with restrictions</entry>
+        <entry><constant>INI_ALL</constant> مع قيود</entry>
         <entry></entry>
        </row>
        <row>
         <entry><link linkend="ini.zend.exception-string-param-max-len">zend.exception_string_param_max_len</link></entry>
         <entry>"15"</entry>
         <entry><constant>INI_ALL</constant></entry>
-        <entry>Available as of PHP 8.0.0.</entry>
+        <entry>متاح اعتبارًا من PHP 8.0.0.</entry>
        </row>
       </tbody>
      </tgroup>
@@ -138,18 +138,18 @@
       </term>
       <listitem>
        <para>
-        Tells PHP whether the short form (<userinput>&lt;? ?&gt;</userinput>)
-        of PHP's open tag should be allowed.  If you want to use PHP in
-        combination with XML, you can disable this option in order to
-        use <userinput>&lt;?xml ?&gt;</userinput> inline.  Otherwise, you
-        can print it with PHP, for example: <userinput>&lt;?php echo '&lt;?xml
-        version="1.0"?&gt;'; ?&gt;</userinput>.  Also, if disabled, you must use the
-        long form of the PHP open tag (<userinput>&lt;?php ?&gt;</userinput>).
+        يخبر PHP ما إذا كان يجب السماح بالشكل القصير (<userinput>&lt;? ?&gt;</userinput>)
+        لوسم فتح PHP. إذا كنت ترغب في استخدام PHP
+        بالتزامن مع XML، فيمكنك تعطيل هذا الخيار من أجل
+        استخدام <userinput>&lt;?xml ?&gt;</userinput> مضمنًا. وإلا، يمكنك
+        طباعته باستخدام PHP، على سبيل المثال: <userinput>&lt;?php echo '&lt;?xml
+        version="1.0"?&gt;'; ?&gt;</userinput>. أيضًا، إذا تم تعطيله، فيجب عليك استخدام
+        الشكل الطويل لوسم فتح PHP (<userinput>&lt;?php ?&gt;</userinput>).
        </para>
        <note>
         <para>
-         This directive does not affect the shorthand 
-         <userinput>&lt;?=</userinput>, which is always available.
+         لا يؤثر هذا التوجيه على الاختصار
+         <userinput>&lt;?=</userinput>، الذي يكون متاحًا دائمًا.
         </para>
        </note>
       </listitem>
@@ -162,9 +162,9 @@
       </term>
       <listitem>
        <simpara>
-        The number of significant digits displayed in floating point numbers.
-        <literal>-1</literal> means that an enhanced algorithm for rounding 
-        such numbers will be used.
+        عدد الأرقام المعنوية المعروضة في أرقام الفاصلة العائمة.
+        يعني <literal>-1</literal> أنه سيتم استخدام خوارزمية محسّنة لتقريب
+        هذه الأرقام.
        </simpara>
       </listitem>
      </varlistentry>
@@ -176,9 +176,9 @@
       </term>
       <listitem>
        <simpara>
-        The number of significant digits stored while serializing floating point numbers.
-        <literal>-1</literal> means that an enhanced algorithm for rounding 
-        such numbers will be used.
+        عدد الأرقام المعنوية المخزنة أثناء تسلسل أرقام الفاصلة العائمة.
+        يعني <literal>-1</literal> أنه سيتم استخدام خوارزمية محسّنة لتقريب
+        هذه الأرقام.
       </simpara>
       </listitem>
      </varlistentry>
@@ -190,8 +190,8 @@
       </term>
       <listitem>
        <para>
-        Exposes to the world that PHP is installed on the server, which includes the
-        PHP version within the HTTP header (e.g., X-Powered-By: PHP/5.3.7).
+        يكشف للعالم أن PHP مثبت على الخادم، والذي يتضمن
+        إصدار PHP داخل رأس HTTP (على سبيل المثال، X-Powered-By: PHP/5.3.7).
        </para>
       </listitem>
      </varlistentry>
@@ -203,22 +203,20 @@
       </term>
       <listitem>
        <simpara>
-        This directive allows certain functions to be disabled.
-        It takes a comma-delimited list of function names.
-        As of PHP 8.0.0, disabling a function removes its definition,
-        allowing userland to redefine it.
-        Prior to PHP 8.0.0, disabling a function just prevented the function
-        from being invoked.
+        يسمح هذا التوجيه بتعطيل دوال معينة.
+        يأخذ قائمة مفصولة بفواصل من أسماء الدوال.
+        اعتبارًا من PHP 8.0.0، يؤدي تعطيل دالة إلى إزالة تعريفها،
+        مما يسمح لمساحة المستخدم بإعادة تعريفها.
+        قبل PHP 8.0.0، كان تعطيل دالة يمنع فقط استدعاء الدالة.
        </simpara>
        <simpara>
-        Only <link linkend="functions.internal">internal functions</link> can
-        be disabled using this directive.
-        <link linkend="functions.user-defined">User-defined functions</link>
-        are unaffected.
+        يمكن تعطيل <link linkend="functions.internal">الدوال الداخلية</link> فقط
+        باستخدام هذا التوجيه.
+        لا تتأثر <link linkend="functions.user-defined">الدوال المعرفة من قبل المستخدم</link>.
        </simpara>
        <simpara>
-        This directive must be set in &php.ini;.
-        It cannot be set in &httpd.conf;.
+        يجب تعيين هذا التوجيه في &php.ini;.
+        لا يمكن تعيينه في &httpd.conf;.
        </simpara>
       </listitem>
      </varlistentry>
@@ -230,17 +228,17 @@
       </term>
       <listitem>
        <para>
-        This directive allows certain classes to be disabled.
-        It takes a comma-delimited list of class names.
-        Disabling a class just prevents the class's instantiation.
+        يسمح هذا التوجيه بتعطيل فئات معينة.
+        يأخذ قائمة مفصولة بفواصل من أسماء الفئات.
+        يمنع تعطيل فئة فقط إنشاء مثيل للفئة.
        </para>
        <para>
-        Only internal classes can be disabled using this directive.
-        User-defined classes are unaffected.
+        يمكن تعطيل الفئات الداخلية فقط باستخدام هذا التوجيه.
+        لا تتأثر الفئات المعرفة من قبل المستخدم.
        </para>
        <simpara>
-        This directive must be set in &php.ini;.
-        It cannot be set in &httpd.conf;.
+        يجب تعيين هذا التوجيه في &php.ini;.
+        لا يمكن تعيينه في &httpd.conf;.
        </simpara>
       </listitem>
      </varlistentry>
@@ -252,20 +250,22 @@
       </term>
       <listitem>
        <simpara>
-        When set to <literal>1</literal>, assertion code will be generated and
-        executed (development mode). When set to <literal>0</literal>,
-        assertion code will be generated but it will be skipped (not executed)
-        at runtime. When set to <literal>-1</literal>, assertion code will not
-        be generated, making the assertions zero-cost (production mode). 
+        عند التعيين على <literal>1</literal>، سيتم إنشاء كود التأكيد
+        وتنفيذه (وضع التطوير). عند التعيين على <literal>0</literal>،
+        سيتم إنشاء كود التأكيد ولكنه سيتم تخطيه (لا يتم تنفيذه)
+        في وقت التشغيل. عند التعيين على <literal>-1</literal>، لن يتم إنشاء كود التأكيد،
+        مما يجعل التأكيدات بدون تكلفة (وضع الإنتاج).
        </simpara>
        <note>
         <para>
-         If a process is started in production mode, <link linkend="ini.zend.assertions">zend.assertions</link>
-         cannot be changed at runtime, since the code for assertions was not generated.
+         إذا بدأت عملية في وضع الإنتاج، فلا يمكن تغيير
+         <link linkend="ini.zend.assertions">zend.assertions</link>
+         في وقت التشغيل، نظرًا لعدم إنشاء كود التأكيدات.
         </para>
         <para>
-         If a process is started in development mode, <link linkend="ini.zend.assertions">zend.assertions</link>
-         cannot be set to <literal>-1</literal> at runtime.
+         إذا بدأت عملية في وضع التطوير، فلا يمكن تعيين
+         <link linkend="ini.zend.assertions">zend.assertions</link>
+         على <literal>-1</literal> في وقت التشغيل.
         </para>
        </note>
       </listitem>
@@ -278,8 +278,8 @@
       </term>
       <listitem>
        <simpara>
-        The maximum length of string function arguments in stringified stack traces.
-        Must range between <literal>"0"</literal> and <literal>"1000000"</literal>.
+        الحد الأقصى لطول وسيطات دالة السلسلة في تتبعات المكدس المحولة إلى سلسلة.
+        يجب أن يتراوح بين <literal>"0"</literal> و <literal>"1000000"</literal>.
        </simpara>
       </listitem>
      </varlistentry>
@@ -291,14 +291,14 @@
       </term>
       <listitem>
        <para>
-        When the timeout set in <link linkend="ini.max-execution-time">max_execution_time</link>
-        has been hit, the PHP runtime will tear down resources gracefully. If
-        something gets stuck while this happens, the hard timeout will tick
-        for the set amount of seconds. When the hard timeout is hit, PHP will
-        exit ungracefully. When set to 0, the hard timeout will never activate.
+        عند الوصول إلى المهلة المحددة في <link linkend="ini.max-execution-time">max_execution_time</link>،
+        سيقوم وقت تشغيل PHP بتفكيك الموارد بأمان. إذا
+        علق شيء ما أثناء حدوث ذلك، فسيتم تشغيل المهلة الصعبة
+        لعدد الثواني المحدد. عند الوصول إلى المهلة الصعبة، سيخرج PHP
+        بشكل غير آمن. عند التعيين على 0، لن يتم تنشيط المهلة الصعبة أبدًا.
        </para>
        <para>
-        When PHP stops from a hard timeout, it will look something like this:
+        عندما يتوقف PHP من مهلة صعبة، سيبدو شيئًا كهذا:
         <screen>
 <![CDATA[
 Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unknown on line 0
@@ -315,7 +315,7 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
       </term>
       <listitem>
        <para>
-        Excludes arguments from stack traces generated from exceptions.
+        يستبعد الوسيطات من تتبعات المكدس التي تم إنشاؤها من الاستثناءات.
        </para>
       </listitem>
      </varlistentry>
@@ -327,13 +327,13 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
       </term>
       <listitem>
        <para>
-        Enables parsing of source files in multibyte encodings. Enabling zend.multibyte 
-        is required to use character encodings like SJIS, BIG5, etc that contain special
-        characters in multibyte string data. ISO-8859-1 compatible encodings like UTF-8, 
-        EUC, etc do not require this option.
+        يمكّن تحليل ملفات المصدر في ترميزات متعددة البايتات. تمكين zend.multibyte
+        مطلوب لاستخدام ترميزات الأحرف مثل SJIS و BIG5 وغيرها التي تحتوي على أحرف خاصة
+        في بيانات السلسلة متعددة البايتات. لا تتطلب الترميزات المتوافقة مع ISO-8859-1 مثل UTF-8
+        و EUC وغيرها هذا الخيار.
        </para>
        <para>
-        Enabling zend.multibyte requires the mbstring extension to be available.
+        يتطلب تمكين zend.multibyte توفر امتداد mbstring.
        </para>
       </listitem>
      </varlistentry>
@@ -345,15 +345,15 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
       </term>
       <listitem>
        <para>
-        This value will be used unless a
-        <link linkend="control-structures.declare.encoding">declare(encoding=...)</link>
-        directive appears at the top of the script. When ISO-8859-1 incompatible encoding
-        is used, both zend.multibyte and zend.script_encoding must be used.
+        سيتم استخدام هذه القيمة ما لم
+        يظهر توجيه <link linkend="control-structures.declare.encoding">declare(encoding=...)</link>
+        في أعلى النص البرمجي. عند استخدام ترميز غير متوافق مع ISO-8859-1،
+        يجب استخدام كل من zend.multibyte و zend.script_encoding.
        </para>
        <para>
-        Literal strings will be transliterated from zend.script_encoding to
-        mbstring.internal_encoding, as if
-        <function>mb_convert_encoding</function> would have been called.
+        سيتم تحويل السلاسل الحرفية من zend.script_encoding إلى
+        mbstring.internal_encoding، كما لو
+        تم استدعاء <function>mb_convert_encoding</function>.
        </para>
       </listitem>
      </varlistentry>
@@ -365,11 +365,11 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
       </term>
       <listitem>
        <para>
-        Check for BOM (Byte Order Mark) and see if the file contains valid
-        multibyte characters.
-        This detection is performed before processing of
+        تحقق من BOM (علامة ترتيب البايت) ومعرفة ما إذا كان الملف يحتوي على أحرف
+        متعددة البايتات صالحة.
+        يتم إجراء هذا الكشف قبل معالجة
         <function>__halt_compiler</function>.
-        Available only in Zend Multibyte mode.
+        متاح فقط في وضع Zend Multibyte.
        </para>
       </listitem>
      </varlistentry>
@@ -381,7 +381,7 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
       </term>
       <listitem>
        <para>
-        To check for replaced signal handlers on shutdown.
+        للتحقق من معالجات الإشارات المستبدلة عند إيقاف التشغيل.
        </para>
       </listitem>
      </varlistentry>
@@ -393,9 +393,9 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
       </term>
       <listitem>
        <para>
-        This is an Apache1 mod_php-only directive that forces an Apache child to exit if a PHP execution timeout occurred.
-        Such a timeout causes an internal longjmp() call in Apache1 which can leave some extensions in an inconsistent
-        state. By terminating the process any outstanding locks or memory will be cleaned up.
+        هذا توجيه خاص بـ Apache1 mod_php فقط يفرض على عملية Apache الفرعية الخروج إذا حدثت مهلة تنفيذ PHP.
+        تتسبب هذه المهلة في استدعاء longjmp() داخلي في Apache1 والذي يمكن أن يترك بعض الامتدادات في حالة غير متسقة.
+        عن طريق إنهاء العملية، سيتم تنظيف أي أقفال أو ذاكرة معلقة.
        </para>
       </listitem>
      </varlistentry>
@@ -405,10 +405,10 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
   </section>
   
   <section xml:id="ini.sect.resource-limits">
-   <title>Resource Limits</title>
+   <title>حدود الموارد</title>
    <para>
     <table>
-     <title>Resource Limits</title>
+     <title>حدود الموارد</title>
      <tgroup cols="4">
       <thead>
        <row>
@@ -441,10 +441,10 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
       </term>
       <listitem>
        <para>
-        This sets the maximum amount of memory in bytes that a script
-        is allowed to allocate.  This helps prevent poorly written
-        scripts for eating up all available memory on a server. Note that
-        to have no memory limit, set this directive to <literal>-1</literal>.
+        يحدد هذا الحد الأقصى لمقدار الذاكرة بالبايت الذي
+        يسمح للنص البرمجي بتخصيصه. يساعد هذا في منع النصوص البرمجية
+        المكتوبة بشكل سيئ من استهلاك كل الذاكرة المتاحة على الخادم. لاحظ أنه
+        لعدم وجود حد للذاكرة، قم بتعيين هذا التوجيه على <literal>-1</literal>.
        </para>
        
        &ini.shorthandbytes;
@@ -454,15 +454,15 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
     </variablelist>
    </para>
    <para>
-    See also: <link linkend="ini.max-execution-time">max_execution_time</link>.
+    انظر أيضًا: <link linkend="ini.max-execution-time">max_execution_time</link>.
    </para>
   </section>
   
   <section xml:id="ini.sect.performance">
-   <title>Performance Tuning</title>
+   <title>ضبط الأداء</title>
    <para>
     <table>
-     <title>Performance Tuning</title>
+     <title>ضبط الأداء</title>
      <tgroup cols="4">
       <thead>
        <row>
@@ -477,7 +477,7 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
         <entry><link linkend="ini.realpath-cache-size">realpath_cache_size</link></entry>
         <entry>"4M"</entry>
         <entry><constant>INI_SYSTEM</constant></entry>
-        <entry>Prior to PHP 7.0.16 and 7.1.2, the default was <literal>"16K"</literal></entry>
+        <entry>قبل PHP 7.0.16 و 7.1.2، كان الإعداد الافتراضي <literal>"16K"</literal></entry>
        </row>
        <row>
         <entry><link linkend="ini.realpath-cache-ttl">realpath_cache_ttl</link></entry>
@@ -490,8 +490,8 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
     </table>
     <note>
      <para>
-      Using <link linkend="ini.open-basedir">open_basedir</link> will
-      <emphasis>disable</emphasis> the realpath cache.
+      سيؤدي استخدام <link linkend="ini.open-basedir">open_basedir</link> إلى
+      <emphasis>تعطيل</emphasis> ذاكرة التخزين المؤقت realpath.
      </para>
     </note>
    </para>
@@ -505,19 +505,19 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
       </term>
       <listitem>
        <para>
-        Determines the size of the realpath cache to be used by PHP. This
-        value should be increased on systems where PHP opens many files, to
-        reflect the quantity of the file operations performed.
+        يحدد حجم ذاكرة التخزين المؤقت realpath التي سيستخدمها PHP. يجب
+        زيادة هذه القيمة على الأنظمة التي يفتح فيها PHP العديد من الملفات،
+        لتعكس كمية عمليات الملفات التي يتم إجراؤها.
        </para>
        <para>
-        The size represents the total number of bytes in the path strings
-        stored, plus the size of the data associated with the cache entry. This
-        means that in order to store longer paths in the cache, the cache size
-        must be larger. This value does not directly control the number of
-        distinct paths that can be cached.
+        يمثل الحجم العدد الإجمالي للبايتات في سلاسل المسار
+        المخزنة، بالإضافة إلى حجم البيانات المرتبطة بإدخال ذاكرة التخزين المؤقت. هذا
+        يعني أنه من أجل تخزين مسارات أطول في ذاكرة التخزين المؤقت، يجب أن يكون حجم ذاكرة التخزين المؤقت
+        أكبر. لا تتحكم هذه القيمة بشكل مباشر في عدد
+        المسارات المميزة التي يمكن تخزينها مؤقتًا.
        </para>
        <para>
-        The size required for the cache entry data is system dependent.
+        يعتمد الحجم المطلوب لبيانات إدخال ذاكرة التخزين المؤقت على النظام.
        </para>
       </listitem>
      </varlistentry>
@@ -528,9 +528,9 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
       </term>
       <listitem>
        <para>
-        Duration of time (in seconds) for which to cache realpath information
-        for a given file or directory. For systems with rarely changing files,
-        consider increasing the value.
+        مدة الوقت (بالثواني) التي يتم فيها تخزين معلومات realpath مؤقتًا
+        لملف أو دليل معين. بالنسبة للأنظمة ذات الملفات التي نادرًا ما تتغير،
+        فكر في زيادة القيمة.
        </para>
       </listitem>
      </varlistentry>
@@ -539,10 +539,10 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
   </section>
   
   <section xml:id="ini.sect.data-handling">
-   <title>Data Handling</title>
+   <title>معالجة البيانات</title>
    <para>
     <table>
-     <title>Data Handling Configuration Options</title>
+     <title>خيارات تكوين معالجة البيانات</title>
      <tgroup cols="4">
       <thead>
        <row>
@@ -659,7 +659,7 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
       </term>
       <listitem>
        <para>
-        The separator used in PHP generated URLs to separate arguments.
+        الفاصل المستخدم في عناوين URL التي تم إنشاؤها بواسطة PHP لفصل الوسيطات.
        </para>
       </listitem>
      </varlistentry>
@@ -671,11 +671,11 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
       </term>
       <listitem>
        <para>
-        List of separator(s) used by PHP to parse input URLs into variables.
+        قائمة الفواصل المستخدمة بواسطة PHP لتحليل عناوين URL المدخلة إلى متغيرات.
        </para>
        <note>
         <para>
-         Every character in this directive is considered as separator!
+         يعتبر كل حرف في هذا التوجيه فاصلًا!
         </para>
        </note>
       </listitem>
@@ -688,31 +688,30 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
       </term>
       <listitem>
        <para>
-        Sets the order of the EGPCS (<literal>E</literal>nvironment,
-        <literal>G</literal>et, <literal>P</literal>ost,
-        <literal>C</literal>ookie, and <literal>S</literal>erver) variable
-        parsing. For example, if variables_order
-        is set to <literal>"SP"</literal> then PHP will create the
-        &link.superglobals; <varname>$_SERVER</varname> and
-        <varname>$_POST</varname>, but not create
-        <varname>$_ENV</varname>, <varname>$_GET</varname>, and
-        <varname>$_COOKIE</varname>.  Setting to "" means no
-        &link.superglobals; will be set.
+        يضبط ترتيب تحليل متغيرات EGPCS (<literal>E</literal>nvironment،
+        <literal>G</literal>et، <literal>P</literal>ost،
+        <literal>C</literal>ookie، و <literal>S</literal>erver). على سبيل المثال، إذا كان variables_order
+        معينًا على <literal>"SP"</literal>، فسيقوم PHP بإنشاء
+        &link.superglobals; <varname>$_SERVER</varname> و
+        <varname>$_POST</varname>، ولكن لن ينشئ
+        <varname>$_ENV</varname> و <varname>$_GET</varname> و
+        <varname>$_COOKIE</varname>. يعني التعيين على "" أنه لن يتم تعيين
+        &link.superglobals;
        </para>
        <warning>
         <para>
-         In both the CGI and FastCGI SAPIs,
-         <varname>$_SERVER</varname> is
-         also populated by values from the environment; <literal>S</literal>
-         is always equivalent to <literal>ES</literal> regardless of the
-         placement of <literal>E</literal> elsewhere in this directive.
+         في كل من CGI و FastCGI SAPIs،
+         يتم أيضًا ملء <varname>$_SERVER</varname>
+         بالقيم من البيئة؛ <literal>S</literal>
+         دائمًا ما يعادل <literal>ES</literal> بغض النظر عن
+         موضع <literal>E</literal> في مكان آخر في هذا التوجيه.
         </para>
        </warning>
        <note>
         <para>
-         The content and order of
-         <varname>$_REQUEST</varname> is also
-         affected by this directive.
+         يتأثر أيضًا محتوى وترتيب
+         <varname>$_REQUEST</varname>
+         بهذا التوجيه.
         </para>
        </note>
       </listitem>
@@ -725,18 +724,18 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
       </term>
       <listitem>
        <para>
-        This directive describes the order in which PHP registers GET, POST
-        and Cookie variables into the _REQUEST array. Registration is done
-        from left to right, newer values override older values.
+        يصف هذا التوجيه الترتيب الذي يسجل به PHP متغيرات GET و POST
+        و Cookie في مصفوفة _REQUEST. يتم التسجيل
+        من اليسار إلى اليمين، وتحل القيم الأحدث محل القيم الأقدم.
        </para>
        <para>
-        If this directive is not set, <link
-        linkend="ini.variables-order">variables_order</link> is used for
-        <varname>$_REQUEST</varname> contents.
+        إذا لم يتم تعيين هذا التوجيه، يتم استخدام <link
+        linkend="ini.variables-order">variables_order</link> لمحتويات
+        <varname>$_REQUEST</varname>.
        </para>
        <para>
-        Note that the default distribution <filename>php.ini</filename> files does not contain 
-        the <literal>'C'</literal> for cookies, due to security concerns.
+        لاحظ أن ملفات <filename>php.ini</filename> الافتراضية للتوزيع لا تحتوي على
+        <literal>'C'</literal> لملفات تعريف الارتباط، بسبب مخاوف أمنية.
        </para>
       </listitem>
      </varlistentry>
@@ -748,17 +747,17 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
       </term>
       <listitem>
        <para>
-        When enabled, the SERVER, REQUEST, and ENV variables are created when they're
-        first used (Just In Time) instead of when the script starts. If these
-        variables are not used within a script, having this directive on will
-        result in a performance gain.
+        عند التمكين، يتم إنشاء متغيرات SERVER و REQUEST و ENV عند
+        استخدامها لأول مرة (في الوقت المناسب) بدلاً من بدء النص البرمجي. إذا لم يتم
+        استخدام هذه المتغيرات داخل نص برمجي، فسيؤدي تشغيل هذا التوجيه إلى
+        تحسين الأداء.
        </para>
        <warning>
         <para>
-         Usage of SERVER, REQUEST, and ENV variables is checked during the compile time
-         so using them through e.g. <link
-         linkend="language.variables.variable">variable variables</link> will
-         not cause their initialization.
+         يتم فحص استخدام متغيرات SERVER و REQUEST و ENV أثناء وقت التجميع
+         لذلك لن يؤدي استخدامها من خلال، على سبيل المثال، <link
+         linkend="language.variables.variable">متغيرات متغيرة</link> إلى
+         تهيئتها.
         </para>
        </warning>
       </listitem>
@@ -771,11 +770,11 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
       </term>
       <listitem>
        <simpara>
-        Tells PHP whether to declare the argv &amp; argc variables
-        (that would contain the GET information).
+        يخبر PHP ما إذا كان يجب الإعلان عن متغيرات argv &amp; argc
+        (التي ستحتوي على معلومات GET).
        </simpara>
        <simpara>
-        See also <link linkend="features.commandline">command line</link>.
+        انظر أيضًا <link linkend="features.commandline">سطر الأوامر</link>.
        </simpara>
       </listitem>
      </varlistentry>
@@ -787,12 +786,13 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
       </term>
       <listitem>
        <simpara>
-        Disabling this option causes <varname>$_POST</varname> and
-        <varname>$_FILES</varname> <emphasis>not</emphasis> to be populated.
-        The only way to read postdata will then be through the
-        <link linkend="wrappers.php">php://input</link> stream wrapper.
-        This can be useful to proxy requests or to process
-        the POST data in a memory efficient fashion.
+        يؤدي تعطيل هذا الخيار إلى عدم ملء
+        <varname>$_POST</varname> و
+        <varname>$_FILES</varname>.
+        الطريقة الوحيدة لقراءة بيانات النشر ستكون بعد ذلك من خلال
+        غلاف دفق <link linkend="wrappers.php">php://input</link>.
+        يمكن أن يكون هذا مفيدًا لطلبات الوكيل أو لمعالجة
+        بيانات POST بطريقة فعالة من حيث الذاكرة.
        </simpara>
       </listitem>
      </varlistentry>
@@ -804,41 +804,41 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
       </term>
       <listitem>
        <simpara>
-        Sets max size of post data allowed. This setting also affects
-        file upload. To upload large files, this value must be larger
-        than <link linkend="ini.upload-max-filesize">upload_max_filesize</link>.
+        يضبط الحد الأقصى لحجم بيانات النشر المسموح بها. يؤثر هذا الإعداد أيضًا
+        على تحميل الملفات. لتحميل ملفات كبيرة، يجب أن تكون هذه القيمة أكبر
+        من <link linkend="ini.upload-max-filesize">upload_max_filesize</link>.
        </simpara>
        <simpara>
-        Generally speaking,
-        <link linkend="ini.memory-limit">memory_limit</link> should be
-        larger than <parameter>post_max_size</parameter>.
+        بشكل عام،
+        يجب أن يكون <link linkend="ini.memory-limit">memory_limit</link>
+        أكبر من <parameter>post_max_size</parameter>.
        </simpara>
        
        &ini.shorthandbytes;
        
        <simpara>
-        If the size of post data is greater than post_max_size, the
-        <varname>$_POST</varname> and <varname>$_FILES</varname>
-        <link linkend="language.variables.superglobals">superglobals</link>
-        are empty. This can be tracked in various ways, e.g. by passing the
-        <varname>$_GET</varname> variable to the script processing the data,
-        i.e. <literal>&lt;form action="edit.php?processed=1"&gt;</literal>,
-        and then checking if <varname>$_GET['processed']</varname> is set.
+        إذا كان حجم بيانات النشر أكبر من post_max_size، فإن
+        <varname>$_POST</varname> و <varname>$_FILES</varname>
+        <link linkend="language.variables.superglobals">المتغيرات فائقة العمومية</link>
+        تكون فارغة. يمكن تتبع ذلك بطرق مختلفة، على سبيل المثال، عن طريق تمرير
+        متغير <varname>$_GET</varname> إلى النص البرمجي الذي يعالج البيانات،
+        أي <literal>&lt;form action="edit.php?processed=1"&gt;</literal>،
+        ثم التحقق مما إذا تم تعيين <varname>$_GET['processed']</varname>.
        </simpara>
        <para>
         <note>
          <para>
-          PHP allows shortcuts for byte values, including K (kilo), M (mega) 
-          and G (giga). PHP will do the conversions automatically if you 
-          use any of these. Be careful not to exceed the 32 bit signed integer 
-          limit (if you're using 32bit versions) as it will cause your script 
-          to fail.
+          يسمح PHP باختصارات لقيم البايت، بما في ذلك K (كيلو) و M (ميجا)
+          و G (جيجا). سيقوم PHP بالتحويلات تلقائيًا إذا
+          استخدمت أيًا من هذه. كن حذرًا من عدم تجاوز حد العدد الصحيح
+          الموقع 32 بت (إذا كنت تستخدم إصدارات 32 بت) حيث سيؤدي ذلك إلى
+          فشل النص البرمجي الخاص بك.
          </para>
         </note>
        </para>
        <para>
         <table>
-         <title>Changelog for <literal>post_max_size</literal></title>
+         <title>سجل التغييرات لـ <literal>post_max_size</literal></title>
          <tgroup cols="2">
           <thead>
            <row>
@@ -850,14 +850,14 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
            <row>
             <entry>5.3.4</entry>
             <entry>
-             <parameter>post_max_size</parameter> = 0 will not disable the limit when the content
-             type is application/x-www-form-urlencoded or is not registered with PHP.
+             لن يؤدي <parameter>post_max_size</parameter> = 0 إلى تعطيل الحد عندما يكون نوع المحتوى
+             application/x-www-form-urlencoded أو غير مسجل في PHP.
             </entry>
            </row>
            <row>
             <entry>5.3.2 , 5.2.12</entry>
             <entry>
-             Allow unlimited post size by setting <parameter>post_max_size</parameter> to 0.
+             السماح بحجم نشر غير محدود عن طريق تعيين <parameter>post_max_size</parameter> على 0.
             </entry>
            </row>
           </tbody>
@@ -874,13 +874,13 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
       </term>
       <listitem>
        <para>
-        Specifies the name of a file that is automatically parsed
-        before the main file.  The file is included as if it was
-        called with the <function>require</function> function, so
-        <link linkend="ini.include-path">include_path</link> is used.</para>
+        يحدد اسم ملف يتم تحليله تلقائيًا
+        قبل الملف الرئيسي. يتم تضمين الملف كما لو تم
+        استدعاؤه باستخدام دالة <function>require</function>، لذلك
+        يتم استخدام <link linkend="ini.include-path">include_path</link>.</para>
        <para>
-        The special value <literal>none</literal>
-        disables auto-prepending.
+        القيمة الخاصة <literal>none</literal>
+        تعطل الإضافة المسبقة التلقائية.
        </para>
       </listitem>
      </varlistentry>
@@ -892,17 +892,17 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
       </term>
       <listitem>
        <para>
-        Specifies the name of a file that is automatically parsed
-        after the main file.  The file is included as if it was
-        called with the <function>require</function> function, so
-        <link linkend="ini.include-path">include_path</link> is used.</para>
+        يحدد اسم ملف يتم تحليله تلقائيًا
+        بعد الملف الرئيسي. يتم تضمين الملف كما لو تم
+        استدعاؤه باستخدام دالة <function>require</function>، لذلك
+        يتم استخدام <link linkend="ini.include-path">include_path</link>.</para>
        <para>
-        The special value <literal>none</literal>
-        disables auto-appending.
+        القيمة الخاصة <literal>none</literal>
+        تعطل الإضافة اللاحقة التلقائية.
         <note>
          <simpara>
-          If the script is terminated with <function>exit</function>,
-          auto-append will <emphasis>not</emphasis> occur.</simpara>
+          إذا تم إنهاء النص البرمجي باستخدام <function>exit</function>،
+          فلن تحدث الإضافة اللاحقة التلقائية <emphasis>لا</emphasis>.</simpara>
         </note>
        </para>
       </listitem>
@@ -915,11 +915,11 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
       </term>
       <listitem>
        <para>
-        By default, PHP will output a media type using the Content-Type header.
-        To disable this, simply set it to be empty.
+        بشكل افتراضي، سيخرج PHP نوع وسائط باستخدام رأس Content-Type.
+        لتعطيل هذا، ما عليك سوى تعيينه ليكون فارغًا.
        </para>
        <para>
-        PHP's built-in default media type is set to text/html.
+        نوع الوسائط الافتراضي المدمج في PHP معين على text/html.
        </para>
       </listitem>
      </varlistentry>
@@ -931,33 +931,31 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
       </term>
       <listitem>
        <para>
-        "UTF-8" is the default value and its value is used
-        as the default character encoding for
-        <function>htmlentities</function>,
-        <function>html_entity_decode</function> and
-        <function>htmlspecialchars</function> if the
-        <parameter>encoding</parameter> parameter is omitted. The value of
-        <parameter>default_charset</parameter> will also be used to set the
-        default character set for <link linkend="book.iconv">iconv</link>
-        functions if the
-        <link linkend="ini.iconv.input-encoding"><parameter>iconv.input_encoding</parameter></link>,
-        <link linkend="ini.iconv.output-encoding"><parameter>iconv.output_encoding</parameter></link> and
-        <link linkend="ini.iconv.internal-encoding"><parameter>iconv.internal_encoding</parameter></link>
-        configuration options are unset, and for
-        <link linkend="book.mbstring">mbstring</link> functions if the
-        <link linkend="ini.mbstring.http-input"><parameter>mbstring.http_input</parameter></link>
+        "UTF-8" هي القيمة الافتراضية وتستخدم قيمتها
+        كترميز الأحرف الافتراضي لـ
+        <function>htmlentities</function> و
+        <function>html_entity_decode</function> و
+        <function>htmlspecialchars</function> إذا تم حذف
+        معلمة <parameter>encoding</parameter>. سيتم استخدام قيمة
+        <parameter>default_charset</parameter> أيضًا لتعيين
+        مجموعة الأحرف الافتراضية لدوال <link linkend="book.iconv">iconv</link>
+        إذا لم يتم تعيين
+        خيارات تكوين <link linkend="ini.iconv.input-encoding"><parameter>iconv.input_encoding</parameter></link>
+        و <link linkend="ini.iconv.output-encoding"><parameter>iconv.output_encoding</parameter></link> و
+        <link linkend="ini.iconv.internal-encoding"><parameter>iconv.internal_encoding</parameter></link>،
+        ولدوال
+        <link linkend="book.mbstring">mbstring</link> إذا لم يتم تعيين
+        خيار تكوين <link linkend="ini.mbstring.http-input"><parameter>mbstring.http_input</parameter></link>
         <link linkend="ini.mbstring.http-output"><parameter>mbstring.http_output</parameter></link>
-        <link linkend="ini.mbstring.internal-encoding"><parameter>mbstring.internal_encoding</parameter></link>
-        configuration option is unset.
+        <link linkend="ini.mbstring.internal-encoding"><parameter>mbstring.internal_encoding</parameter></link>.
        </para>
        <para>
-        All versions of PHP will use this value as the charset within the
-        default Content-Type header sent by PHP if the header isn't overridden
-        by a call to <function>header</function>.
+        ستستخدم جميع إصدارات PHP هذه القيمة كمجموعة أحرف داخل
+        رأس Content-Type الافتراضي الذي يرسله PHP إذا لم يتم تجاوز الرأس
+        بواسطة استدعاء لـ <function>header</function>.
        </para>
        <para>
-        Setting <parameter>default_charset</parameter> to an empty value is
-        not recommended.
+        لا يوصى بتعيين <parameter>default_charset</parameter> على قيمة فارغة.
        </para>
       </listitem>
      </varlistentry>
@@ -969,8 +967,8 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
       </term>
       <listitem>
        <para>
-        This setting is used for multibyte modules
-        such as mbstring and iconv. Default is empty.
+        يستخدم هذا الإعداد للوحدات متعددة البايتات
+        مثل mbstring و iconv. الافتراضي فارغ.
        </para>
       </listitem>
      </varlistentry>
@@ -982,8 +980,8 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
       </term>
       <listitem>
        <para>
-        This setting is used for multibyte modules
-        such as mbstring and iconv. Default is empty.
+        يستخدم هذا الإعداد للوحدات متعددة البايتات
+        مثل mbstring و iconv. الافتراضي فارغ.
        </para>
       </listitem>
      </varlistentry>
@@ -995,9 +993,9 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
       </term>
       <listitem>
        <para>
-        This setting is used for multibyte modules
-        such as mbstring and iconv. Default is empty. If empty,
-        <link linkend="ini.default-charset">default_charset</link> is used.
+        يستخدم هذا الإعداد للوحدات متعددة البايتات
+        مثل mbstring و iconv. الافتراضي فارغ. إذا كان فارغًا،
+        يتم استخدام <link linkend="ini.default-charset">default_charset</link>.
        </para>
       </listitem>
      </varlistentry>
@@ -1007,10 +1005,10 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
   </section>
   
   <section xml:id="ini.sect.path-directory">
-   <title>Paths and Directories</title>
+   <title>المسارات والأدلة</title>
    <para>
     <table>
-     <title>Paths and Directories Configuration Options</title>
+     <title>خيارات تكوين المسارات والأدلة</title>
      <tgroup cols="4">
       <thead>
        <row>
@@ -1145,27 +1143,27 @@ Fatal error: Maximum execution time of 30+2 seconds exceeded (terminated) in Unk
       </term>
       <listitem>
        <para>
-        Specifies a list of directories where the
-        <function>require</function>, <function>include</function>,
-        <function>fopen</function>, <function>file</function>,
-        <function>readfile</function> and <function>file_get_contents</function>
-        functions look for files.  The format is like the system's
-        <envar>PATH</envar> environment variable: a list of directories
-        separated with a colon in Unix or semicolon in Windows.
+        يحدد قائمة الأدلة حيث تبحث دوال
+        <function>require</function> و <function>include</function> و
+        <function>fopen</function> و <function>file</function> و
+        <function>readfile</function> و <function>file_get_contents</function>
+        عن الملفات. التنسيق يشبه متغير بيئة
+        <envar>PATH</envar> الخاص بالنظام: قائمة من الأدلة
+        مفصولة بنقطتين في Unix أو فاصلة منقوطة في Windows.
        </para>
        <para>
-        PHP considers each entry in the include path separately when looking for
-        files to include. It will check the first path, and if it doesn't find
-        it, check the next path, until it either locates the included file or
-        returns with an
+        يعتبر PHP كل إدخال في مسار التضمين بشكل منفصل عند البحث عن
+        ملفات لتضمينها. سيتحقق من المسار الأول، وإذا لم يجده،
+        فسيتحقق من المسار التالي، حتى يحدد موقع الملف المضمن أو
+        يعود بـ
         <constant>E_WARNING</constant>
-        or an <constant>E_ERROR</constant>. 
-        You may modify or set your include path at runtime using
+        أو <constant>E_ERROR</constant>.
+        يمكنك تعديل أو تعيين مسار التضمين الخاص بك في وقت التشغيل باستخدام
         <function>set_include_path</function>.
        </para>
        <para>
         <example>
-         <title>Unix include_path</title>
+         <title>مسار تضمين Unix</title>
          <programlisting role="php.ini">
 <![CDATA[
 include_path=".:/php/includes"
@@ -1175,7 +1173,7 @@ include_path=".:/php/includes"
        </para>
        <para>
         <example>
-         <title>Windows include_path</title>
+         <title>مسار تضمين Windows</title>
          <programlisting role="php.ini">
 <![CDATA[
 include_path=".;c:\php\includes"
@@ -1184,26 +1182,26 @@ include_path=".;c:\php\includes"
         </example>
        </para>
        <para>
-        Using a <literal>.</literal> in the include path allows for
-        relative includes as it means the current directory.  However,
-        it is more efficient to explicitly use <literal>include
-        './file'</literal> than having PHP always check the current
-        directory for every include.
+        يسمح استخدام <literal>.</literal> في مسار التضمين
+        بتضمينات نسبية لأنه يعني الدليل الحالي. ومع ذلك،
+        من الأكثر كفاءة استخدام <literal>include
+        './file'</literal> بشكل صريح بدلاً من جعل PHP يتحقق دائمًا من الدليل الحالي
+        لكل تضمين.
        </para>
        <note>
         <para>
-         <literal>ENV</literal> variables are also accessible in .ini files.
-         As such it is possible to reference the home directory using
-         <literal>${LOGIN}</literal> and <literal>${USER}</literal>.
+         يمكن الوصول إلى متغيرات <literal>ENV</literal> أيضًا في ملفات .ini.
+         على هذا النحو، من الممكن الإشارة إلى الدليل الرئيسي باستخدام
+         <literal>${LOGIN}</literal> و <literal>${USER}</literal>.
         </para>
         <para>
-         Environment variables may vary between Server APIs as those environments
-         may be different.
+         قد تختلف متغيرات البيئة بين واجهات برمجة تطبيقات الخادم حيث قد تكون هذه البيئات
+         مختلفة.
         </para>       
        </note>
        <para>
         <example>
-         <title>Unix include_path using ${USER} env variable</title>
+         <title>مسار تضمين Unix باستخدام متغير البيئة ${USER}</title>
          <programlisting role="php.ini">
 <![CDATA[
 include_path = ".:${USER}/pear/php"
@@ -1221,76 +1219,75 @@ include_path = ".:${USER}/pear/php"
       </term>
       <listitem>
        <para>
-        Limit the files that can be accessed by PHP to the specified
-        directory-tree, including the file itself.
+        تقييد الملفات التي يمكن الوصول إليها بواسطة PHP إلى
+        شجرة الدليل المحددة، بما في ذلك الملف نفسه.
        </para>
        <para>
-        When a script tries to access the filesystem, for example using 
-        <function>include</function>, or <function>fopen</function>, the location of the file 
-        is checked.
-        When the file is outside the specified directory-tree, PHP will refuse to access it. 
-        All symbolic links are resolved, so it's not possible to avoid this restriction
-        with a symlink. If the file doesn't exist then the symlink couldn't be
-        resolved and the filename is compared to (a resolved) <option>open_basedir</option>.
+        عندما يحاول نص برمجي الوصول إلى نظام الملفات، على سبيل المثال باستخدام
+        <function>include</function> أو <function>fopen</function>، يتم التحقق من موقع الملف.
+        عندما يكون الملف خارج شجرة الدليل المحددة، سيرفض PHP الوصول إليه.
+        يتم حل جميع الروابط الرمزية، لذلك لا يمكن تجنب هذا القيد
+        باستخدام رابط رمزي. إذا لم يكن الملف موجودًا، فلا يمكن حل الرابط الرمزي
+        ويتم مقارنة اسم الملف بـ (محلول) <option>open_basedir</option>.
        </para>
        <para>
-        <option>open_basedir</option> can affect more than just filesystem functions; for example 
-        if <literal>MySQL</literal> is configured to use <literal>mysqlnd</literal> drivers,
-        <literal>LOAD DATA INFILE</literal> will be affected by <option>open_basedir</option>.
-        Much of the extended functionality of PHP uses <literal>open_basedir</literal> in this way.
+        يمكن أن يؤثر <option>open_basedir</option> على أكثر من مجرد دوال نظام الملفات؛ على سبيل المثال
+        إذا تم تكوين <literal>MySQL</literal> لاستخدام برامج تشغيل <literal>mysqlnd</literal>،
+        فسيتأثر <literal>LOAD DATA INFILE</literal> بـ <option>open_basedir</option>.
+        يستخدم الكثير من وظائف PHP الموسعة <literal>open_basedir</literal> بهذه الطريقة.
        </para>
        <para>
-        The special value <systemitem class="filesystem">.</systemitem>
-        indicates that the working directory of the script will be used as the
-        base-directory. This is, however, a little dangerous as the working directory
-        of the script can easily be changed with <function>chdir</function>.
+        تشير القيمة الخاصة <systemitem class="filesystem">.</systemitem>
+        إلى أنه سيتم استخدام دليل عمل النص البرمجي كدليل
+        أساسي. هذا، مع ذلك، خطير بعض الشيء حيث يمكن تغيير دليل عمل
+        النص البرمجي بسهولة باستخدام <function>chdir</function>.
        </para>
        <para>
-        In <filename>httpd.conf</filename>, <option>open_basedir</option> can be turned off
-        (e.g. for some virtual hosts)
-        <link linkend="configuration.changes.apache">the same way</link> as
-        any other configuration directive with "<literal>php_admin_value open_basedir
+        في <filename>httpd.conf</filename>، يمكن إيقاف تشغيل <option>open_basedir</option>
+        (على سبيل المثال، لبعض المضيفين الظاهريين)
+        <link linkend="configuration.changes.apache">بنفس الطريقة</link> مثل
+        أي توجيه تكوين آخر باستخدام "<literal>php_admin_value open_basedir
         none</literal>".
        </para>
        <para>
-        Under Windows, separate the directories with a semicolon. On all
-        other systems, separate the directories with a colon. As an Apache
-        module, <option>open_basedir</option> paths from parent directories are now
-        automatically inherited.
+        تحت Windows، افصل الأدلة بفاصلة منقوطة. على جميع
+        الأنظمة الأخرى، افصل الأدلة بنقطتين. كوحدة Apache،
+        يتم الآن وراثة مسارات <option>open_basedir</option> من الأدلة الأصل
+        تلقائيًا.
        </para>
        <para>
-        The restriction specified with <option>open_basedir</option> is a
-        directory name, not a prefix.
+        التقييد المحدد بـ <option>open_basedir</option> هو
+        اسم دليل، وليس بادئة.
        </para>
        <para>
-        The default is to allow all files to be opened.
+        الافتراضي هو السماح بفتح جميع الملفات.
        </para>
        <note>
         <simpara>
-         open_basedir can be tightened at run-time. This means
-         that if open_basedir is set to <literal>/www/</literal> in &php.ini;
-         a script can tighten the configuration to
-         <literal>/www/tmp/</literal> at run-time with
-         <function>ini_set</function>. When listing several directories, you
-         can use the <constant>PATH_SEPARATOR</constant> constant as a separator
-         regardless of the operating system.
+         يمكن تشديد open_basedir في وقت التشغيل. هذا يعني
+         أنه إذا تم تعيين open_basedir على <literal>/www/</literal> في &php.ini;
+         يمكن للنص البرمجي تشديد التكوين إلى
+         <literal>/www/tmp/</literal> في وقت التشغيل باستخدام
+         <function>ini_set</function>. عند سرد العديد من الأدلة، يمكنك
+         استخدام ثابت <constant>PATH_SEPARATOR</constant> كفاصل
+         بغض النظر عن نظام التشغيل.
         </simpara>
         <simpara>
-         As of PHP 8.3.0, <option>open_basedir</option> no longer accepts a
-         paths containing the parent directory (<literal>..</literal>) when
-         set at runtime using <function>ini_set</function>.
+         اعتبارًا من PHP 8.3.0، لم يعد <option>open_basedir</option> يقبل
+         مسارات تحتوي على الدليل الأصل (<literal>..</literal>) عند
+         التعيين في وقت التشغيل باستخدام <function>ini_set</function>.
         </simpara>
        </note>
        <note>
         <para>
-         Using open_basedir will set <link linkend="ini.realpath-cache-size">realpath_cache_size</link>
-         to <literal>0</literal> and thus <emphasis>disable</emphasis> the realpath cache.
+         سيؤدي استخدام open_basedir إلى تعيين <link linkend="ini.realpath-cache-size">realpath_cache_size</link>
+         على <literal>0</literal> وبالتالي <emphasis>تعطيل</emphasis> ذاكرة التخزين المؤقت realpath.
         </para>
        </note>
        <caution>
         <para>
-         <literal>open_basedir</literal> is just an extra safety net, that is in no way
-         comprehensive, and can therefore not be relied upon when security is needed.
+         <literal>open_basedir</literal> هو مجرد شبكة أمان إضافية، وهي ليست شاملة
+         بأي حال من الأحوال، وبالتالي لا يمكن الاعتماد عليها عند الحاجة إلى الأمان.
         </para>
        </caution>
       </listitem>
@@ -1303,13 +1300,13 @@ include_path = ".:${USER}/pear/php"
       </term>
       <listitem>
        <para>
-        PHP's "root directory" on the server. Only used if
-        non-empty.
-        If PHP was not compiled with FORCE_REDIRECT, you <emphasis>should
-        </emphasis> set doc_root if you are running PHP as a CGI under any web
-        server (other than IIS). The alternative is to use the
-        <link linkend="ini.cgi.force-redirect">
-         cgi.force_redirect</link> configuration below.
+        "الدليل الجذر" لـ PHP على الخادم. يستخدم فقط إذا
+        لم يكن فارغًا.
+        إذا لم يتم تجميع PHP باستخدام FORCE_REDIRECT، فيجب عليك
+        <emphasis>تعيين</emphasis> doc_root إذا كنت تقوم بتشغيل PHP كـ CGI تحت أي خادم ويب
+        (بخلاف IIS). البديل هو استخدام
+        تكوين <link linkend="ini.cgi.force-redirect">
+         cgi.force_redirect</link> أدناه.
        </para>
       </listitem>
      </varlistentry>
@@ -1343,8 +1340,8 @@ include_path = ".:${USER}/pear/php"
       </term>
       <listitem>
        <para>
-        The base name of the directory used on a user's home directory for PHP
-        files, for example <filename class="directory">public_html
+        الاسم الأساسي للدليل المستخدم في الدليل الرئيسي للمستخدم لملفات PHP،
+        على سبيل المثال <filename class="directory">public_html
         </filename>.
        </para>
       </listitem>
@@ -1357,9 +1354,9 @@ include_path = ".:${USER}/pear/php"
       </term>
       <listitem>
        <para>
-        In what directory PHP should look for dynamically loadable
-        extensions. It is recommended to specify an absolute path. See also: <link linkend="ini.enable-dl">enable_dl</link>,
-        and <function>dl</function>.
+        في أي دليل يجب أن تبحث PHP عن الامتدادات القابلة للتحميل ديناميكيًا.
+        يوصى بتحديد مسار مطلق. انظر أيضًا: <link linkend="ini.enable-dl">enable_dl</link>،
+        و <function>dl</function>.
        </para>
       </listitem>
      </varlistentry>
@@ -1371,7 +1368,7 @@ include_path = ".:${USER}/pear/php"
       </term>
       <listitem>
        <para>
-        Which dynamically loadable extensions to load when PHP starts up.
+        ما هي الامتدادات القابلة للتحميل ديناميكيًا التي يجب تحميلها عند بدء تشغيل PHP.
        </para>
       </listitem>
      </varlistentry>
@@ -1383,8 +1380,8 @@ include_path = ".:${USER}/pear/php"
       </term>
       <listitem>
        <para>
-        Name of dynamically loadable Zend extension (for example
-        XDebug) to load when PHP starts up.
+        اسم امتداد Zend القابل للتحميل ديناميكيًا (على سبيل المثال
+        XDebug) ليتم تحميله عند بدء تشغيل PHP.
        </para>
       </listitem>
      </varlistentry>
@@ -1396,12 +1393,12 @@ include_path = ".:${USER}/pear/php"
       </term>
       <listitem>
        <para>
-        Controls whether <acronym>CGI</acronym> PHP checks for line starting
-        with <literal>#!</literal> (shebang) at the top of the running script.
-        This line might be needed if the script support running both as
-        stand-alone script and via PHP <acronym>CGI</acronym>. PHP in
-        <acronym>CGI</acronym> mode skips this line and ignores its content if
-        this directive is turned on.
+        يتحكم في ما إذا كان <acronym>CGI</acronym> PHP يتحقق من وجود سطر يبدأ
+        بـ <literal>#!</literal> (shebang) في أعلى النص البرمجي قيد التشغيل.
+        قد يكون هذا السطر ضروريًا إذا كان النص البرمجي يدعم التشغيل كنص برمجي
+        مستقل وعبر <acronym>CGI</acronym> PHP. يتخطى PHP في
+        وضع <acronym>CGI</acronym> هذا السطر ويتجاهل محتواه إذا
+        تم تشغيل هذا التوجيه.
        </para>
       </listitem>
      </varlistentry>
@@ -1413,8 +1410,8 @@ include_path = ".:${USER}/pear/php"
       </term>
       <listitem>
        <para>
-        If this is enabled, the PHP CGI binary can safely be placed outside of
-        the web tree and people will not be able to circumvent .htaccess security.
+        إذا تم تمكين هذا، فيمكن وضع ثنائي PHP CGI بأمان خارج
+        شجرة الويب ولن يتمكن الأشخاص من التحايل على أمان .htaccess.
        </para>
       </listitem>
      </varlistentry>
@@ -1426,17 +1423,17 @@ include_path = ".:${USER}/pear/php"
       </term>
       <listitem>
        <para>
-        Provides <emphasis>real</emphasis> <literal>PATH_INFO</literal>/
-        <literal>PATH_TRANSLATED</literal> support for <acronym>CGI</acronym>.
-        PHP's previous behaviour was to set <literal>PATH_TRANSLATED</literal>
-        to <literal>SCRIPT_FILENAME</literal>, and to not grok what <literal>
-        PATH_INFO</literal> is. For more information on
-        <literal>PATH_INFO</literal>, see the <acronym>CGI</acronym> specs.
-        Setting this to <literal>1</literal> will cause PHP
-        <acronym>CGI</acronym> to fix its paths to conform to the spec. A
-        setting of zero causes PHP to behave as before. It is turned on by
-        default. You should fix your scripts to use
-        <literal>SCRIPT_FILENAME</literal> rather than
+        يوفر دعم <emphasis>حقيقي</emphasis> لـ <literal>PATH_INFO</literal>/
+        <literal>PATH_TRANSLATED</literal> لـ <acronym>CGI</acronym>.
+        كان سلوك PHP السابق هو تعيين <literal>PATH_TRANSLATED</literal>
+        على <literal>SCRIPT_FILENAME</literal>، وعدم فهم ما هو <literal>
+        PATH_INFO</literal>. لمزيد من المعلومات حول
+        <literal>PATH_INFO</literal>، راجع مواصفات <acronym>CGI</acronym>.
+        سيؤدي تعيين هذا إلى <literal>1</literal> إلى جعل PHP
+        <acronym>CGI</acronym> يصلح مساراته لتتوافق مع المواصفات.
+        يؤدي تعيين الصفر إلى تصرف PHP كما كان من قبل. يتم تشغيله بشكل
+        افتراضي. يجب عليك إصلاح نصوصك البرمجية لاستخدام
+        <literal>SCRIPT_FILENAME</literal> بدلاً من
         <literal>PATH_TRANSLATED</literal>.
        </para>
       </listitem>
@@ -1449,15 +1446,14 @@ include_path = ".:${USER}/pear/php"
       </term>
       <listitem>
        <para>
-        cgi.force_redirect is necessary to provide security running PHP as a
-        <acronym>CGI</acronym> under most web servers. Left undefined, PHP
-        turns this on by default. You can turn it off <emphasis>at your own
-        risk</emphasis>.
+        cgi.force_redirect ضروري لتوفير الأمان عند تشغيل PHP كـ
+        <acronym>CGI</acronym> تحت معظم خوادم الويب. إذا ترك غير محدد، يقوم PHP
+        بتشغيل هذا بشكل افتراضي. يمكنك إيقاف تشغيله <emphasis>على مسؤوليتك الخاصة</emphasis>.
        </para>
        <note>
         <para>
-         Windows Users: When using IIS this option <emphasis>must</emphasis>
-         be turned off. For OmniHTTPD or Xitami the same applies.
+         مستخدمو Windows: عند استخدام IIS، يجب <emphasis>إيقاف تشغيل</emphasis>
+         هذا الخيار. بالنسبة لـ OmniHTTPD أو Xitami، ينطبق نفس الشيء.
         </para>
        </note>
       </listitem>
@@ -1470,8 +1466,8 @@ include_path = ".:${USER}/pear/php"
       </term>
       <listitem>
        <para>
-        If cgi.nph is enabled it will force cgi to always sent Status: 200 with
-        every request.
+        إذا تم تمكين cgi.nph، فسيفرض على cgi إرسال Status: 200 دائمًا مع
+        كل طلب.
         </para>
       </listitem>
      </varlistentry>
@@ -1483,15 +1479,15 @@ include_path = ".:${USER}/pear/php"
       </term>
       <listitem>
        <para>
-        If cgi.force_redirect is turned on, and you are not running under
-        Apache or Netscape (iPlanet) web servers, you <emphasis>may</emphasis>
-        need to set an environment variable name that PHP will look for to
-        know it is OK to continue execution.
+        إذا تم تشغيل cgi.force_redirect، وكنت لا تعمل تحت
+        خوادم ويب Apache أو Netscape (iPlanet)، فقد <emphasis>تحتاج</emphasis>
+        إلى تعيين اسم متغير بيئة سيبحث عنه PHP
+        لمعرفة أنه من المقبول متابعة التنفيذ.
        </para>
        <note>
         <para>
-         Setting this variable <emphasis>may</emphasis> cause security issues,
-         <emphasis>know what you are doing first</emphasis>.
+         قد يتسبب تعيين هذا المتغير <emphasis>في</emphasis> حدوث مشكلات أمنية،
+         <emphasis>اعرف ما تفعله أولاً</emphasis>.
         </para>
        </note>
       </listitem>
@@ -1504,20 +1500,19 @@ include_path = ".:${USER}/pear/php"
       </term>
       <listitem>
       <para>
-        Tells PHP what type of headers to use when sending HTTP response
-        code. If it is disabled, PHP sends a <link xlink:href="&url.rfc;3875">RFC 3875</link>
-        "Status:" header that is supported by Apache and other web servers. When this option
-        is enabled, PHP will send <link xlink:href="&url.rfc;2616">RFC 2616</link> compliant
-        headers.
+        يخبر PHP بنوع الرؤوس التي يجب استخدامها عند إرسال رمز استجابة HTTP.
+        إذا تم تعطيله، يرسل PHP رأس
+        "Status:" <link xlink:href="&url.rfc;3875">RFC 3875</link> الذي يدعمه Apache وخوادم الويب الأخرى. عند تمكين هذا الخيار،
+        سيرسل PHP رؤوسًا متوافقة مع <link xlink:href="&url.rfc;2616">RFC 2616</link>.
        </para>
        <para>
-        If this option is enabled, and you are running PHP in a CGI environment (e.g. PHP-FPM)
-        you should not use standard RFC 2616 style HTTP status response headers, you should
-        instead use their RFC 3875 equivalent e.g. instead of header("HTTP/1.0 404 Not found");
-        you should use header("Status: 404 Not Found");
+        إذا تم تمكين هذا الخيار، وكنت تقوم بتشغيل PHP في بيئة CGI (على سبيل المثال PHP-FPM)
+        فلا يجب عليك استخدام رؤوس استجابة حالة HTTP القياسية بنمط RFC 2616، يجب عليك
+        بدلاً من ذلك استخدام ما يعادلها في RFC 3875 على سبيل المثال بدلاً من header("HTTP/1.0 404 Not found");
+        يجب عليك استخدام header("Status: 404 Not Found");
        </para>
        <para>
-        Leave it disabled unless you know what you're doing.
+        اتركه معطلاً ما لم تكن تعرف ما تفعله.
        </para>
       </listitem>
      </varlistentry>
@@ -1529,11 +1524,11 @@ include_path = ".:${USER}/pear/php"
       </term>
       <listitem>
        <para>
-        FastCGI under IIS (on WINNT based OS) supports the ability to impersonate
-        security tokens of the calling client. This allows IIS to define the
-        security context that the request runs under. mod_fastcgi under Apache
-        does not currently support this feature (03/17/2002)
-        Enable if running under IIS. Default is disabled.
+        يدعم FastCGI تحت IIS (على نظام التشغيل المستند إلى WINNT) القدرة على انتحال
+        رموز الأمان الخاصة بالعميل المتصل. يسمح هذا لـ IIS بتحديد
+        سياق الأمان الذي يتم تشغيل الطلب ضمنه. لا يدعم mod_fastcgi تحت Apache
+        حاليًا هذه الميزة (17/03/2002)
+        قم بالتمكين إذا كنت تعمل تحت IIS. الافتراضي معطل.
        </para>
       </listitem>
      </varlistentry>
@@ -1545,8 +1540,8 @@ include_path = ".:${USER}/pear/php"
       </term>
       <listitem>
        <para>
-        Turns on SAPI logging when using FastCGI. Default is 
-        to enable logging.
+        يقوم بتشغيل تسجيل SAPI عند استخدام FastCGI. الافتراضي هو
+        تمكين التسجيل.
        </para>
       </listitem>
      </varlistentry>
@@ -1556,10 +1551,10 @@ include_path = ".:${USER}/pear/php"
   </section>
   
   <section xml:id="ini.sect.file-uploads">
-   <title>File Uploads</title>
+   <title>تحميلات الملفات</title>
    <para>
     <table>
-     <title>File Uploads Configuration Options</title>
+     <title>خيارات تكوين تحميلات الملفات</title>
      <tgroup cols="4">
       <thead>
        <row>
@@ -1622,11 +1617,11 @@ include_path = ".:${USER}/pear/php"
       </term>
       <listitem>
        <para>
-        Whether or not to allow HTTP
-        <link linkend="features.file-upload">file uploads</link>. See also the
-        <link linkend="ini.upload-max-filesize">upload_max_filesize</link>,
-        <link linkend="ini.upload-tmp-dir">upload_tmp_dir</link>, and
-        <link linkend="ini.post-max-size">post_max_size</link> directives.
+        ما إذا كان سيتم السماح بتحميلات ملفات HTTP
+        <link linkend="features.file-upload"></link> أم لا. انظر أيضًا توجيهات
+        <link linkend="ini.upload-max-filesize">upload_max_filesize</link> و
+        <link linkend="ini.upload-tmp-dir">upload_tmp_dir</link> و
+        <link linkend="ini.post-max-size">post_max_size</link>.
        </para>
       </listitem>
      </varlistentry>
@@ -1638,16 +1633,16 @@ include_path = ".:${USER}/pear/php"
       </term>
       <listitem>
        <para>
-        The temporary directory used for storing files when doing
-        file upload. Must be writable by whatever user PHP
-        is running as. If not specified PHP will use the system's default.
+        الدليل المؤقت المستخدم لتخزين الملفات عند القيام
+        بتحميل الملفات. يجب أن يكون قابلاً للكتابة بواسطة أي مستخدم يقوم PHP
+        بتشغيله. إذا لم يتم تحديده، فسيستخدم PHP الافتراضي للنظام.
        </para>
        <para>
-        If the directory specified here is not writable, PHP falls back to 
-        the system default temporary directory. If 
-        <link linkend="ini.open-basedir">open_basedir</link> is on, then 
-        the system default directory must be allowed for an upload to 
-        succeed.
+        إذا كان الدليل المحدد هنا غير قابل للكتابة، فإن PHP يعود إلى
+        الدليل المؤقت الافتراضي للنظام. إذا كان
+        <link linkend="ini.open-basedir">open_basedir</link> قيد التشغيل، فيجب
+        السماح بالدليل الافتراضي للنظام حتى
+        ينجح التحميل.
        </para>
       </listitem>
      </varlistentry>
@@ -1659,10 +1654,10 @@ include_path = ".:${USER}/pear/php"
       </term>
       <listitem>
        <para>
-        The maximum size of an uploaded file.
+        الحد الأقصى لحجم الملف الذي تم تحميله.
        </para>
        <para>
-        <link linkend="ini.post-max-size">post_max_size</link> must be larger than this value.
+        يجب أن يكون <link linkend="ini.post-max-size">post_max_size</link> أكبر من هذه القيمة.
        </para>
        
        &ini.shorthandbytes;
@@ -1677,9 +1672,9 @@ include_path = ".:${USER}/pear/php"
       </term>
       <listitem>
        <para>
-        The maximum number of files allowed to be uploaded simultaneously.
-        Upload fields left blank on submission do not
-        count towards this limit.
+        الحد الأقصى لعدد الملفات المسموح بتحميلها في وقت واحد.
+        لا يتم احتساب حقول التحميل التي تركت فارغة عند الإرسال
+        ضمن هذا الحد.
        </para>
       </listitem>
      </varlistentry>
@@ -1688,10 +1683,10 @@ include_path = ".:${USER}/pear/php"
   </section>
   
   <section xml:id="ini.sect.sql-general">
-   <title>General SQL</title>
+   <title>SQL عام</title>
    <para>
     <table>
-     <title>General SQL Configuration Options</title>
+     <title>خيارات تكوين SQL العامة</title>
      <tgroup cols="4">
       <thead>
        <row>
@@ -1706,7 +1701,7 @@ include_path = ".:${USER}/pear/php"
         <entry><link linkend="ini.sql.safe-mode">sql.safe_mode</link></entry>
         <entry>"0"</entry>
         <entry><constant>INI_SYSTEM</constant></entry>
-        <entry>Removed as of PHP 7.2.0</entry>
+        <entry>تمت الإزالة اعتبارًا من PHP 7.2.0</entry>
        </row>
       </tbody>
      </tgroup>
@@ -1724,14 +1719,14 @@ include_path = ".:${USER}/pear/php"
       </term>
       <listitem>
        <para>
-        If turned on, database connection functions that specify default values
-        will use those values in place of any user-supplied arguments. For details
-        on the default values, see the documentation for the relevant connection
-        functions.
+        إذا تم تشغيله، فإن دوال اتصال قاعدة البيانات التي تحدد القيم الافتراضية
+        ستستخدم تلك القيم بدلاً من أي وسيطات مقدمة من المستخدم. للحصول على تفاصيل
+        حول القيم الافتراضية، راجع وثائق دوال الاتصال
+        ذات الصلة.
        </para>
        <warning>
         <simpara>
-         This feature has been <emphasis>REMOVED</emphasis> as of PHP 7.2.0.
+         تمت <emphasis>إزالة</emphasis> هذه الميزة اعتبارًا من PHP 7.2.0.
         </simpara>
        </warning>
       </listitem>
@@ -1741,10 +1736,10 @@ include_path = ".:${USER}/pear/php"
   </section>
   
   <section xml:id="ini.sect.windows">
-   <title>Windows Specific</title>
+   <title>خاص بـ Windows</title>
    <para>
     <table>
-     <title>Windows Specific Configuration Options</title>
+     <title>خيارات تكوين خاصة بـ Windows</title>
      <tgroup cols="4">
       <thead>
        <row>
@@ -1777,7 +1772,7 @@ include_path = ".:${USER}/pear/php"
       </term>
       <listitem>
        <para>
-        This directive shows the Windows CRT warnings when enabled.
+        يعرض هذا التوجيه تحذيرات Windows CRT عند التمكين.
        </para>
       </listitem>
      </varlistentry>

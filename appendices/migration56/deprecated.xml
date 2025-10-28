@@ -2,20 +2,17 @@
 <!-- $Revision$ -->
 
 <sect1 xml:id="migration56.deprecated">
- <title>Deprecated features in PHP 5.6.x</title>
+ <title>الميزات المهملة في PHP 5.6.x</title>
 
  <sect2 xml:id="migration56.deprecated.incompatible-context">
-  <title>Calls from incompatible context</title>
+  <title>الاستدعاءات من سياق غير متوافق</title>
 
   <para>
-   Methods called from an incompatible context are now deprecated, and will
-   generate <constant>E_DEPRECATED</constant> errors when invoked instead of
-   <constant>E_STRICT</constant>. Support for these calls will be removed in
-   a future version of PHP.
+   أصبحت الدوال التي يتم استدعاؤها من سياق غير متوافق الآن مهملة، وستُنشئ أخطاء <constant>E_DEPRECATED</constant> عند استدعائها بدلاً من <constant>E_STRICT</constant>. ستتم إزالة دعم هذه الاستدعاءات في إصدار مستقبلي من PHP.
   </para>
 
   <para>
-   An example of such a call is:
+   مثال على هذا الاستدعاء هو:
   </para>
 
   <informalexample>
@@ -45,32 +42,30 @@ B
  </sect2>
 
  <sect2 xml:id="migration56.deprecated.raw-post-data">
-  <title><varname>$HTTP_RAW_POST_DATA</varname> and <literal>always_populate_raw_post_data</literal></title>
+  <title><varname>$HTTP_RAW_POST_DATA</varname> و <literal>always_populate_raw_post_data</literal></title>
 
   <para>
-   <literal>always_populate_raw_post_data</literal>
-   will now generate an <constant>E_DEPRECATED</constant> error when
-   <varname>$HTTP_RAW_POST_DATA</varname> is populated.
-   New code should use
+   سيُنشئ <literal>always_populate_raw_post_data</literal> الآن خطأ <constant>E_DEPRECATED</constant> عند ملء <varname>$HTTP_RAW_POST_DATA</varname>.
+   يجب أن تستخدم الشيفرة الجديدة
    <link linkend="wrappers.php.input"><literal>php://input</literal></link>
-   instead of <varname>$HTTP_RAW_POST_DATA</varname>, which will be removed
-   in a future release. You can opt in for the new behaviour (in which
-   <varname>$HTTP_RAW_POST_DATA</varname> is never defined hence no
-   <constant>E_DEPRECATED</constant> error will be generated) by setting
+   بدلاً من <varname>$HTTP_RAW_POST_DATA</varname>، والذي ستتم إزالته
+   في إصدار مستقبلي. يمكنك الاشتراك في السلوك الجديد (حيث
+   لا يتم تعريف <varname>$HTTP_RAW_POST_DATA</varname> أبدًا وبالتالي لن يتم إنشاء
+   خطأ <constant>E_DEPRECATED</constant>) عن طريق تعيين
    <literal>always_populate_raw_post_data</literal>
-   to <literal>-1</literal>.
+   إلى <literal>-1</literal>.
   </para>
  </sect2>
 
  <sect2 xml:id="migration56.deprecated.iconv-mbstring-encoding">
-  <title><link linkend="book.iconv">iconv</link> and <link linkend="book.mbstring">mbstring</link> encoding settings</title>
+  <title>إعدادات ترميز <link linkend="book.iconv">iconv</link> و <link linkend="book.mbstring">mbstring</link></title>
 
   <para>
-   The <link linkend="book.iconv">iconv</link> and
-   <link linkend="book.mbstring">mbstring</link> configuration options related
-   to encoding have been deprecated in favour of
+   تم إهمال خيارات تكوين <link linkend="book.iconv">iconv</link> و
+   <link linkend="book.mbstring">mbstring</link> المتعلقة
+   بالترميز لصالح
    <link linkend="ini.default-charset"><parameter>default_charset</parameter></link>.
-   The deprecated options are:
+   الخيارات المهملة هي:
   </para>
 
   <itemizedlist>

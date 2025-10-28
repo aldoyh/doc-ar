@@ -2,47 +2,47 @@
 <!-- $Revision$ -->
 
 <sect2 xml:id="migration70.incompatible.error-handling">
- <title>Changes to error and exception handling</title>
+ <title>تغييرات في معالجة الأخطاء والاستثناءات</title>
 
  <para>
-  Many fatal and recoverable fatal errors have been converted to exceptions in
-  PHP 7. These error exceptions inherit from the <classname>Error</classname>
-  class, which itself implements the <classname>Throwable</classname>
-  interface (the new base interface all exceptions inherit).
+  تم تحويل العديد من الأخطاء القاتلة والأخطاء القاتلة القابلة للاسترداد إلى استثناءات في
+  PHP 7. ترث استثناءات الأخطاء هذه من الصنف <classname>Error</classname>
+  ، والذي بدوره يطبق الواجهة <classname>Throwable</classname>
+  (الواجهة الأساسية الجديدة التي ترثها جميع الاستثناءات).
  </para>
 
  <para>
-  This means that custom error handlers may no longer be triggered because
-  exceptions may be thrown instead (causing new fatal errors for uncaught
-  <classname>Error</classname> exceptions).
+  هذا يعني أن معالجات الأخطاء المخصصة قد لا يتم تشغيلها بعد الآن لأنه
+  قد يتم طرح استثناءات بدلاً من ذلك (مما يتسبب في أخطاء قاتلة جديدة لاستثناءات
+  <classname>Error</classname> غير الملتقطة).
  </para>
 
  <para>
-  A fuller description of how errors operate in PHP 7 can be found
-  <link linkend="language.errors.php7">on the PHP 7 errors page</link>. This
-  migration guide will merely enumerate the changes that affect backward
-  compatibility.
+  يمكن العثور على وصف أكمل لكيفية عمل الأخطاء في PHP 7
+  <link linkend="language.errors.php7">على صفحة أخطاء PHP 7</link>. سيقوم
+  دليل الترحيل هذا فقط بسرد التغييرات التي تؤثر على
+  التوافق مع الإصدارات السابقة.
  </para>
 
  <sect3 xml:id="migration70.incompatible.error-handling.set-exception-handler">
   <title>
-   <function>set_exception_handler</function> is no longer guaranteed to
-   receive <classname>Exception</classname> objects
+   لم تعد الدالة <function>set_exception_handler</function> تضمن استقبال
+   كائنات <classname>Exception</classname>
   </title>
 
   <para>
-   Code that implements an exception handler registered with
-   <function>set_exception_handler</function> using a type declaration of
-   <classname>Exception</classname> will cause a fatal error when an
-   <classname>Error</classname> object is thrown.
+   الشيفرة التي تنفذ معالج استثناءات مسجلًا باستخدام
+   <function>set_exception_handler</function> باستخدام تعريف نوع
+   <classname>Exception</classname> ستتسبب في خطأ فادح عند طرح
+   كائن <classname>Error</classname>.
   </para>
 
   <para>
-   If the handler needs to work on both PHP 5 and 7, you should remove the
-   type declaration from the handler, while code that is being migrated to
-   work on PHP 7 exclusively can simply replace the
-   <classname>Exception</classname> type declaration with
-   <classname>Throwable</classname> instead.
+   إذا كان المعالج بحاجة إلى العمل على كل من PHP 5 و 7، فيجب عليك إزالة
+   تعريف النوع من المعالج، بينما يمكن للشيفرة التي يتم ترحيلها
+   للعمل على PHP 7 حصريًا استبدال
+   تعريف النوع <classname>Exception</classname> بـ
+   <classname>Throwable</classname> بدلاً من ذلك.
   </para>
 
   <informalexample>
@@ -65,79 +65,79 @@ function handler(Throwable $e) { /* ... */ }
  </sect3>
 
  <sect3 xml:id="migration70.incompatible.error-handling.constructors">
-  <title>Internal constructors always throw exceptions on failure</title>
+  <title>المنشئات الداخلية تطرح دائمًا استثناءات عند الفشل</title>
 
   <para>
-   Previously, some internal classes would return &null; or an unusable object
-   when the constructor failed. All internal classes will now throw an
-   <classname>Exception</classname> in this case in the same way that user
-   classes already had to.
+   سابقًا، كانت بعض الأصناف الداخلية تُرجع &null; أو كائنًا غير قابل للاستخدام
+   عندما يفشل المنشئ. ستطرح جميع الأصناف الداخلية الآن استثناءً
+   <classname>Exception</classname> في هذه الحالة بنفس الطريقة التي كان على
+   أصناف المستخدم أن تفعلها بالفعل.
   </para>
  </sect3>
 
  <sect3 xml:id="migration70.incompatible.error-handling.parse">
-  <title>Parse errors throw <classname>ParseError</classname></title>
+  <title>أخطاء التحليل تطرح <classname>ParseError</classname></title>
 
   <para>
-   Parser errors now throw a <classname>ParseError</classname> object. Error
-   handling for <function>eval</function> should now include a &catch; block
-   that can handle this error.
+   تطرح أخطاء المحلل الآن كائن <classname>ParseError</classname>. يجب أن تتضمن معالجة الأخطاء
+   لـ <function>eval</function> الآن كتلة &catch;
+   يمكنها التعامل مع هذا الخطأ.
   </para>
  </sect3>
 
  <sect3 xml:id="migration70.incompatible.error-handling.strict">
-  <title>E_STRICT notices severity changes</title>
+  <title>تغييرات في خطورة إشعارات E_STRICT</title>
 
   <para>
-   All of the <constant>E_STRICT</constant> notices have been reclassified to
-   other levels. <constant>E_STRICT</constant> constant is retained, so calls like
-   <literal>error_reporting(E_ALL|E_STRICT)</literal> will not cause an error.
+   تمت إعادة تصنيف جميع إشعارات <constant>E_STRICT</constant> إلى
+   مستويات أخرى. تم الاحتفاظ بالثابت <constant>E_STRICT</constant>، لذا فإن استدعاءات مثل
+   <literal>error_reporting(E_ALL|E_STRICT)</literal> لن تسبب خطأ.
   </para>
   <para>
    <table>
-    <title><constant>E_STRICT</constant> notices severity changes</title>
+    <title>تغييرات في خطورة إشعارات <constant>E_STRICT</constant></title>
      <tgroup cols="2">
       <thead>
        <row>
-        <entry>Situation</entry>
-        <entry>New level/behaviour</entry>
+        <entry>الحالة</entry>
+        <entry>المستوى/السلوك الجديد</entry>
        </row>
       </thead>
       <tbody>
        <row>
-        <entry>Indexing by a resource</entry>
+        <entry>الفهرسة بواسطة مورد</entry>
         <entry><constant>E_NOTICE</constant></entry>
        </row>
        <row>
-        <entry>Abstract static methods</entry>
-        <entry>Notice removed, triggers no error</entry>
+        <entry>الدوال الساكنة المجردة</entry>
+        <entry>تمت إزالة الإشعار، لا يسبب أي خطأ</entry>
        </row>
        <row>
-        <entry>"Redefining" a constructor</entry>
-        <entry>Notice removed, triggers no error</entry>
+        <entry>"إعادة تعريف" منشئ</entry>
+        <entry>تمت إزالة الإشعار، لا يسبب أي خطأ</entry>
        </row>
        <row>
-        <entry>Signature mismatch during inheritance</entry>
+        <entry>عدم تطابق التوقيع أثناء الوراثة</entry>
         <entry><constant>E_WARNING</constant></entry>
        </row>
        <row>
-        <entry>Same (compatible) property in two used traits</entry>
-        <entry>Notice removed, triggers no error</entry>
+        <entry>نفس الخاصية (متوافقة) في سمتين مستخدمتين</entry>
+        <entry>تمت إزالة الإشعار، لا يسبب أي خطأ</entry>
        </row>
        <row>
-        <entry>Accessing static property non-statically</entry>
+        <entry>الوصول إلى خاصية ساكنة بشكل غير ساكن</entry>
         <entry><constant>E_NOTICE</constant></entry>
        </row>
        <row>
-        <entry>Only variables should be assigned by reference</entry>
+        <entry>يجب تعيين المتغيرات فقط بالمرجعية</entry>
         <entry><constant>E_NOTICE</constant></entry>
        </row>
        <row>
-        <entry>Only variables should be passed by reference</entry>
+        <entry>يجب تمرير المتغيرات فقط بالمرجعية</entry>
         <entry><constant>E_NOTICE</constant></entry>
        </row>
        <row>
-        <entry>Calling non-static methods statically</entry>
+        <entry>استدعاء دوال غير ساكنة بشكل ساكن</entry>
         <entry><constant>E_DEPRECATED</constant></entry>
        </row>
       </tbody>

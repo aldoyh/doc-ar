@@ -2,10 +2,10 @@
 <!-- $Revision$ -->
 
 <sect1 xml:id="migration70.changed-functions">
- <title>Changed functions</title>
+ <title>الدوال المتغيرة</title>
 
  <sect2 xml:id="migration70.changed-functions.core">
-  <title>PHP Core</title>
+  <title>نواة PHP</title>
   <!-- 
    Let's assume that functions from extensions bundled by default with PHP are 'core functions',
    like in PHP 5.6.x migration guide.
@@ -14,66 +14,66 @@
   <itemizedlist>
   <listitem>
     <simpara>
-     <function>debug_zval_dump</function> now prints "int" instead of "long",
-     and "float" instead of "double"
+     تطبع الدالة <function>debug_zval_dump</function> الآن "int" بدلاً من "long"،
+     و "float" بدلاً من "double".
     </simpara>
    </listitem>
    <listitem>
     <simpara>
-     <function>dirname</function> now optionally takes a second parameter,
-     <parameter>depth</parameter>, to get the name of the directory
-     <parameter>depth</parameter> levels up from the current directory.
+     تأخذ الدالة <function>dirname</function> الآن بشكل اختياري معاملًا ثانيًا،
+     <parameter>depth</parameter>، للحصول على اسم المجلد
+     <parameter>depth</parameter> مستويات لأعلى من المجلد الحالي.
     </simpara>
    </listitem>
    <listitem>
     <simpara>
-     <function>getrusage</function> is now supported on Windows.
+     أصبحت الدالة <function>getrusage</function> مدعومة الآن على Windows.
     </simpara>
    </listitem>
    <listitem>
     <simpara>
-     <function>mktime</function> and <function>gmmktime</function> functions
-     no longer accept <parameter>is_dst</parameter> parameter.
+     لم تعد الدالتان <function>mktime</function> و <function>gmmktime</function>
+     تقبلان المعامل <parameter>is_dst</parameter>.
     </simpara>
    </listitem>
    <listitem>
     <simpara>
-     <function>preg_replace</function> function no longer supports
-     "\e" (<constant>PREG_REPLACE_EVAL</constant>). <function>preg_replace_callback</function>
-     should be used instead.
+     لم تعد الدالة <function>preg_replace</function> تدعم
+     "\e" (<constant>PREG_REPLACE_EVAL</constant>). يجب استخدام <function>preg_replace_callback</function>
+     بدلاً من ذلك.
     </simpara>
    </listitem>
    <listitem>
     <simpara>
-     <function>setlocale</function> function no longer accepts <parameter>category</parameter>
-     passed as string. <constant>LC_<replaceable>*</replaceable></constant> constants must be used instead.
+     لم تعد الدالة <function>setlocale</function> تقبل <parameter>category</parameter>
+     التي تم تمريرها كسلسلة نصية. يجب استخدام ثوابت <constant>LC_<replaceable>*</replaceable></constant> بدلاً من ذلك.
     </simpara>
    </listitem>
    <listitem>
     <simpara>
-     <function>exec</function>, <function>system</function> and <function>passthru</function>
-     functions have NULL byte protection now.
+     أصبحت الدوال <function>exec</function> و <function>system</function> و <function>passthru</function>
+     محمية الآن من بايت NULL.
     </simpara>
    </listitem>
    <listitem>
     <simpara>
-     <function>shmop_open</function> now returns a resource instead of an int,
-     which has to be passed to <function>shmop_size</function>,
-     <function>shmop_write</function>, <function>shmop_read</function>,
-     <function>shmop_close</function> and <function>shmop_delete</function>.
+     تُرجع الدالة <function>shmop_open</function> الآن موردًا بدلاً من عدد صحيح،
+     والذي يجب تمريره إلى <function>shmop_size</function> و
+     <function>shmop_write</function> و <function>shmop_read</function> و
+     <function>shmop_close</function> و <function>shmop_delete</function>.
     </simpara>
    </listitem>
    <listitem>
     <simpara>
-     <function>substr</function> and <function>iconv_substr</function> now return an empty string,
-     if string is equal to start characters long.
+     تُرجع الدالتان <function>substr</function> و <function>iconv_substr</function> الآن سلسلة نصية فارغة،
+     إذا كانت السلسلة النصية مساوية لطول أحرف البداية.
     </simpara>
    </listitem>
    <listitem>
     <simpara>
-     <function>xml_parser_free</function> is no longer sufficient to free the
-     parser resource, if it references an object and this object references that
-     parser resource. In this case it is necessary to additionally unset the $parser.
+     لم تعد الدالة <function>xml_parser_free</function> كافية لتحرير
+     مورد المحلل، إذا كان يشير إلى كائن وكان هذا الكائن يشير إلى
+     مورد المحلل هذا. في هذه الحالة، من الضروري بالإضافة إلى ذلك إلغاء تعيين $parser.
     </simpara>
    </listitem>
   </itemizedlist>

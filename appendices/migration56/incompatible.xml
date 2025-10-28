@@ -2,19 +2,16 @@
 <!-- $Revision$ -->
 
 <sect1 xml:id="migration56.incompatible">
- <title>Backward incompatible changes</title>
+ <title>تغييرات غير متوافقة مع الإصدارات السابقة</title>
  <simpara>
-  Although most existing PHP 5 code should work without changes, please take
-  note of some backward incompatible changes:
+  على الرغم من أن معظم شيفرة PHP 5 الحالية يجب أن تعمل دون تغييرات، يرجى ملاحظة بعض التغييرات غير المتوافقة مع الإصدارات السابقة:
  </simpara>
 
  <sect2 xml:id="migration56.incompatible.array-keys">
-  <title>Array keys won't be overwritten when defining an array as a property of a class via an array literal</title>
+  <title>لن يتم الكتابة فوق مفاتيح المصفوفة عند تعريف مصفوفة كخاصية لصنف عبر مصفوفة حرفية</title>
 
   <para>
-   Previously, arrays declared as class properties which mixed explicit and
-   implicit keys could have array elements silently overwritten if an explicit
-   key was the same as a sequential implicit key. For example:
+   سابقًا، كان من الممكن الكتابة فوق عناصر المصفوفة بصمت في المصفوفات المعرَّفة كخصائص للصنف والتي تخلط بين المفاتيح الصريحة والضمنية إذا كان المفتاح الصريح هو نفسه المفتاح الضمني التسلسلي. على سبيل المثال:
   </para>
 
   <informalexample>
@@ -63,60 +60,44 @@ array(3) {
  </sect2>
 
  <sect2 xml:id="migration56.incompatible.json-decode">
-  <title><function>json_decode</function> strictness</title>
+  <title>صرامة <function>json_decode</function></title>
 
   <para>
-   <function>json_decode</function> now rejects non-lowercase variants of the
-   JSON literals <literal>true</literal>, <literal>false</literal> and
-   <literal>null</literal> at all times, as per the JSON specification, and
-   sets <function>json_last_error</function> accordingly. Previously, inputs
-   to <function>json_decode</function> that consisted solely of one of these
-   values in upper or mixed case were accepted.
+   ترفض الدالة <function>json_decode</function> الآن المتغيرات غير المكتوبة بأحرف صغيرة من قيم JSON الحرفية <literal>true</literal> و <literal>false</literal> و <literal>null</literal> في جميع الأوقات، وفقًا لمواصفات JSON، وتعيّن <function>json_last_error</function> وفقًا لذلك. سابقًا، كانت المدخلات إلى <function>json_decode</function> التي تتكون فقط من إحدى هذه القيم بأحرف كبيرة أو مختلطة مقبولة.
   </para>
 
   <para>
-   This change will only affect cases where invalid JSON was being passed to
-   <function>json_decode</function>: valid JSON input is unaffected and will
-   continue to be parsed normally.
+   سيؤثر هذا التغيير فقط على الحالات التي تم فيها تمرير JSON غير صالح إلى <function>json_decode</function>: لن يتأثر إدخال JSON الصالح وسيستمر تحليله بشكل طبيعي.
   </para>
  </sect2>
 
  <sect2 xml:id="migration56.incompatible.peer-verification">
-  <title>Stream wrappers now verify peer certificates and host names by default when using SSL/TLS</title>
+  <title>تتحقق أغلفة الدفق الآن من شهادات النظير وأسماء المضيف افتراضيًا عند استخدام SSL/TLS</title>
 
   &migration56.openssl.peer-verification;
  </sect2>
 
  <sect2 xml:id="migration56.incompatible.gmp">
-  <title><link linkend="book.gmp">GMP</link> resources are now objects</title>
+  <title>أصبحت موارد <link linkend="book.gmp">GMP</link> الآن كائنات</title>
 
   <para>
-   <link linkend="book.gmp">GMP</link> resources are now objects. The
-   functional API implemented in the GMP extension has not changed, and code
-   should run unmodified unless it checks explicitly for a resource using
-   <function>is_resource</function> or similar.
+   أصبحت موارد <link linkend="book.gmp">GMP</link> الآن كائنات. لم تتغير واجهة برمجة التطبيقات الوظيفية المطبقة في إضافة GMP، ويجب أن تعمل الشيفرة دون تعديل ما لم تتحقق صراحة من وجود مورد باستخدام <function>is_resource</function> أو ما شابه.
   </para>
  </sect2>
 
  <sect2 xml:id="migration56.incompatible.mcrypt">
-  <title><link linkend="book.mcrypt">Mcrypt</link> functions now require valid keys and IVs</title>
+  <title>تتطلب دوال <link linkend="book.mcrypt">Mcrypt</link> الآن مفاتيح ومتجهات ابتدائية صالحة</title>
 
   <para>
-   <function>mcrypt_encrypt</function>, <function>mcrypt_decrypt</function>,
-   <function>mcrypt_cbc</function>, <function>mcrypt_cfb</function>,
-   <function>mcrypt_ecb</function>, <function>mcrypt_generic</function> and
-   <function>mcrypt_ofb</function> will no longer accept keys or IVs with
-   incorrect sizes, and block cipher modes that require IVs will now fail if
-   an IV isn't provided.
+   لن تقبل الدوال <function>mcrypt_encrypt</function> و <function>mcrypt_decrypt</function> و <function>mcrypt_cbc</function> و <function>mcrypt_cfb</function> و <function>mcrypt_ecb</function> و <function>mcrypt_generic</function> و <function>mcrypt_ofb</function> بعد الآن مفاتيح أو متجهات ابتدائية بأحجام غير صحيحة، وستفشل أوضاع التشفير الكتلي التي تتطلب متجهات ابتدائية الآن إذا لم يتم توفير متجه ابتدائي.
   </para>
  </sect2>
  
  <sect2 xml:id="migration56.incompatible.curl">
-  <title><link linkend="book.curl">cURL</link> file uploads</title>
+  <title>تحميلات ملفات <link linkend="book.curl">cURL</link></title>
 
   <para>
-   Uploads using the @file syntax now require CURLOPT_SAFE_UPLOAD to be set to
-   &false;. <classname>CURLFile</classname> should be used instead.
+   تتطلب عمليات التحميل التي تستخدم الصيغة @file الآن تعيين CURLOPT_SAFE_UPLOAD إلى &false;. يجب استخدام <classname>CURLFile</classname> بدلاً من ذلك.
   </para>
  </sect2>
 </sect1>

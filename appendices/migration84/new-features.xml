@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <sect1 xml:id="migration84.new-features">
- <title>New Features</title>
+ <title>ميزات جديدة</title>
 
  <!-- TODO: Core features for 8.4 -->
  <sect2 xml:id="migration84.new-features.core">
-  <title>PHP Core</title>
+  <title>نواة PHP</title>
 
   <!-- RFC: https://wiki.php.net/rfc/property-hooks -->
   <sect3 xml:id="migration84.new-features.core.property-hooks">
-   <title>Property Hooks</title>
+   <title>خطافات الخصائص (Property Hooks)</title>
 
    <simpara>
-    Object properties may now have additional logic associated with their
-    <literal>get</literal> and <literal>set</literal> operations.
-    Depending on the usage, that may or may not make the property virtual,
-    that is, it has no backing value at all.
+    يمكن الآن أن يكون لخصائص الكائن منطق إضافي مرتبط بعمليات
+    <literal>get</literal> و <literal>set</literal> الخاصة بها.
+    اعتمادًا على الاستخدام، قد يجعل ذلك الخاصية افتراضية أو لا،
+    أي أنها لا تحتوي على قيمة داعمة على الإطلاق.
    </simpara>
 
    <informalexample>
@@ -59,11 +59,11 @@ print $p->fullName; // Prints "Peter Peterson"
 
   <!-- RFC: https://wiki.php.net/rfc/asymmetric-visibility-v2 -->
   <sect3 xml:id="migration84.new-features.core.asymmetric-property-visibility">
-   <title>Asymmetric Property Visibility</title>
+   <title>رؤية الخصائص غير المتماثلة</title>
 
    <simpara>
-    Object properties may now have their <literal>set</literal> visibility
-    controlled separately from the <literal>get</literal> visibility.
+    يمكن الآن التحكم في رؤية <literal>set</literal> لخصائص الكائن
+    بشكل منفصل عن رؤية <literal>get</literal>.
    </simpara>
    <informalexample>
     <programlisting role="php">
@@ -87,11 +87,11 @@ class Example
 
   <!-- RFC: https://wiki.php.net/rfc/lazy-objects -->
   <sect3 xml:id="migration84.new-features.core.lazy-objects">
-   <title>Lazy Objects</title>
+   <title>الكائنات الكسولة (Lazy Objects)</title>
    <simpara>
-    It is now possible to create objects whose initialization is deferred until
-    they are accessed. Libraries and frameworks can leverage these lazy objects
-    to defer fetching data or dependencies required for initialization.
+    أصبح من الممكن الآن إنشاء كائنات يتم تأجيل تهيئتها حتى
+    يتم الوصول إليها. يمكن للمكتبات وأطر العمل الاستفادة من هذه الكائنات الكسولة
+    لتأجيل جلب البيانات أو التبعيات المطلوبة للتهيئة.
    </simpara>
    <informalexample>
     <programlisting role="php">
@@ -122,76 +122,69 @@ $object = $reflector->newLazyGhost($initializer);
 
   <!-- RFC: https://wiki.php.net/rfc/deprecated_attribute -->
   <sect3 xml:id="migration84.new-features.core.deprecated-attribute">
-   <title><code>#[\Deprecated]</code> attribute</title>
+   <title>سمة <code>#[\Deprecated]</code></title>
 
    <simpara>
-    The new <classname>Deprecated</classname> attribute can be used to mark functions, methods,
-    and class constants as deprecated. The behavior of functionality deprecated with this
-    attribute matches the behavior of the existing deprecation mechanism for functionality
-    provided by PHP itself. The only exception is that the emitted error code is
-    <constant>E_USER_DEPRECATED</constant> instead of <constant>E_DEPRECATED</constant>.
+    يمكن استخدام السمة الجديدة <classname>Deprecated</classname> لتمييز الدوال والدوال العضوية
+    وثوابت الأصناف على أنها مهملة. يتطابق سلوك الوظائف المهملة بهذه
+    السمة مع سلوك آلية الإهمال الحالية للوظائف
+    التي توفرها PHP نفسها. الاستثناء الوحيد هو أن رمز الخطأ المنبعث هو
+    <constant>E_USER_DEPRECATED</constant> بدلاً من <constant>E_DEPRECATED</constant>.
    </simpara>
 
    <simpara>
-    Existing deprecations in functionality provided by PHP itself have been updated to use
-    the attribute, improving the emitted error messages by including a short explanation.
+    تم تحديث الإهمالات الحالية في الوظائف التي توفرها PHP نفسها لاستخدام
+    السمة، مما يحسن رسائل الخطأ المنبعثة من خلال تضمين شرح قصير.
    </simpara>
   </sect3>
 
   <!-- RFC: https://wiki.php.net/rfc/rfc1867-non-post -->
   <sect3 xml:id="migration84.new-features.core.rfc1867">
-   <title>Parsing RFC1867 (multipart) requests in non-POST HTTP requests</title>
+   <title>تحليل طلبات RFC1867 (multipart) في طلبات HTTP غير POST</title>
 
-   <!-- TODO: expand? -->
    <simpara>
-    Added <function>request_parse_body</function> function that allows parsing
-    RFC1867 (multipart) requests in non-POST HTTP requests.
+    تمت إضافة دالة <function>request_parse_body</function> التي تسمح بتحليل
+    طلبات RFC1867 (multipart) في طلبات HTTP غير POST.
    </simpara>
   </sect3>
 
   <!-- RFC: https://wiki.php.net/rfc/new_without_parentheses -->
   <sect3 xml:id="migration84.new-features.core.new-chaining">
-   <title>Chaining &new; expressions without parentheses</title>
+   <title>تسلسل تعبيرات &new; بدون أقواس</title>
 
-   <!-- TODO: expand and examples? -->
    <simpara>
-    New expressions with constructor arguments are now dereferencable, meaning
-    they allow chaining method calls, property accesses, etc. without enclosing
-    the expression in parentheses.
+    أصبحت الآن التعبيرات الجديدة مع وسائط المُنشئ قابلة للإلغاء، مما
+    يعني أنها تسمح بتسلسل استدعاءات الدوال والوصول إلى الخصائص وما إلى ذلك دون إحاطة
+    التعبير بأقواس.
    </simpara>
   </sect3>
 
   <sect3 xml:id="migration84.new-features.core.debug-weakref">
-   <title>Improved Debugging Info for <classname>WeakReference</classname></title>
+   <title>معلومات تصحيح أخطاء محسنة لـ <classname>WeakReference</classname></title>
 
-   <!-- TODO: expand and examples? -->
    <simpara>
-    Getting the debug info for <classname>WeakReference</classname> will now
-    also output the object it references, or &null; if the reference is no
-    longer valid.
+    سيؤدي الآن الحصول على معلومات تصحيح الأخطاء لـ <classname>WeakReference</classname>
+    إلى إخراج الكائن الذي يشير إليه أيضًا، أو &null; إذا لم يعد المرجع
+    صالحًا.
    </simpara>
   </sect3>
 
   <sect3 xml:id="migration84.new-features.core.debug-closure">
-   <title>Improved Debugging Info for <classname>Closure</classname></title>
+   <title>معلومات تصحيح أخطاء محسنة لـ <classname>Closure</classname></title>
 
-   <!-- TODO: expand and examples? -->
    <simpara>
-    The output of <methodname>Closure::__debugInfo</methodname> now includes
-    the name, file, and line of the <classname>Closure</classname>.
+    يتضمن الآن إخراج <methodname>Closure::__debugInfo</methodname>
+    اسم وملف وسطر <classname>Closure</classname>.
    </simpara>
   </sect3>
 
-  <!-- Is this really a feature? Should this be moved to other changes? -->
   <sect3 xml:id="migration84.new-features.core.multiple-namespaces-symbols">
-   <title>Defining Identical Symbols in Different Namespace Blocks</title>
+   <title>تعريف رموز متطابقة في كتل مساحات أسماء مختلفة</title>
 
-   <!-- TODO: expand and examples? -->
    <simpara>
-    Exiting a namespace now clears seen symbols.
-    This allows using a symbol in a namespace block, even if a previous
-    namespace block declared a symbol with the same name.
-    <!-- See Zend/tests/use_function/ns_end_resets_seen_symbols_1.phpt. -->
+    يؤدي الآن الخروج من مساحة اسم إلى مسح الرموز المرئية.
+    يسمح هذا باستخدام رمز في كتلة مساحة اسم، حتى لو أعلنت
+    كتلة مساحة اسم سابقة عن رمز بنفس الاسم.
    </simpara>
   </sect3>
 
@@ -201,40 +194,40 @@ $object = $reflector->newLazyGhost($initializer);
   <title>cURL</title>
 
   <simpara>
-   <function>curl_version</function> returns an additional
-   <literal>feature_list</literal> value, which is an associative array
-   of all known cURL features, and whether they are supported (&true;)
-   or not (&false;).
+   تُرجع <function>curl_version</function> قيمة إضافية
+   <literal>feature_list</literal>، وهي مصفوفة ترابطية
+   لجميع ميزات cURL المعروفة، وما إذا كانت مدعومة (&true;)
+   أم لا (&false;).
   </simpara>
 
   <simpara>
-   Added <constant>CURL_HTTP_VERSION_3</constant> and
-   <constant>CURL_HTTP_VERSION_3ONLY</constant> constants (available
-   since libcurl 7.66 and 7.88) as available options for
+   تمت إضافة الثابتين <constant>CURL_HTTP_VERSION_3</constant> و
+   <constant>CURL_HTTP_VERSION_3ONLY</constant> (متاحان
+   منذ libcurl 7.66 و 7.88) كخيارات متاحة لـ
    <constant>CURLOPT_HTTP_VERSION</constant>.
   </simpara>
 
   <simpara>
-   Added <constant>CURLOPT_PREREQFUNCTION</constant> as a cURL option that
-   accepts a <type>callable</type> to be called after the connection is made,
-   but before the request is sent.
-   This callable must return either <constant>CURL_PREREQFUNC_OK</constant> or
-   <constant>CURL_PREREQFUNC_ABORT</constant> to allow or abort the request.
+   تمت إضافة <constant>CURLOPT_PREREQFUNCTION</constant> كخيار cURL
+   يقبل <type>callable</type> ليتم استدعاؤه بعد إجراء الاتصال،
+   ولكن قبل إرسال الطلب.
+   يجب أن يُرجع هذا القابل للاستدعاء إما <constant>CURL_PREREQFUNC_OK</constant> أو
+   <constant>CURL_PREREQFUNC_ABORT</constant> للسماح بالطلب أو إحباطه.
   </simpara>
 
   <simpara>
-   Added <constant>CURLOPT_SERVER_RESPONSE_TIMEOUT</constant>,
-   which was formerly known as <constant>CURLOPT_FTP_RESPONSE_TIMEOUT</constant>.
-   Both constants hold the same value.
+   تمت إضافة <constant>CURLOPT_SERVER_RESPONSE_TIMEOUT</constant>،
+   والذي كان يُعرف سابقًا باسم <constant>CURLOPT_FTP_RESPONSE_TIMEOUT</constant>.
+   يحمل كلا الثابتين نفس القيمة.
   </simpara>
 
   <para>
-   Added <constant>CURLOPT_DEBUGFUNCTION</constant> as a cURL option that
-   accepts a <type>callable</type> that gets called during the request lifetime
-   with the <classname>CurlHandle</classname> object,
-   an integer containing the debug message type, and a string containing the
-   debug message.
-   The debug message type is one of the following constants:
+   تمت إضافة <constant>CURLOPT_DEBUGFUNCTION</constant> كخيار cURL
+   يقبل <type>callable</type> يتم استدعاؤه أثناء عمر الطلب
+   مع كائن <classname>CurlHandle</classname>،
+   وعدد صحيح يحتوي على نوع رسالة تصحيح الأخطاء، وسلسلة تحتوي على
+   رسالة تصحيح الأخطاء.
+   نوع رسالة تصحيح الأخطاء هو أحد الثوابت التالية:
    <simplelist>
     <member><constant>CURLINFO_TEXT</constant></member>
     <member><constant>CURLINFO_HEADER_IN</constant></member>
@@ -244,39 +237,37 @@ $object = $reflector->newLazyGhost($initializer);
     <member><constant>CURLINFO_SSL_DATA_IN</constant></member>
     <member><constant>CURLINFO_SSL_DATA_OUT</constant></member>
    </simplelist>
-   Once this option is set, <constant>CURLINFO_HEADER_OUT</constant>
-   must not be set because it uses the same libcurl functionality.
+   بمجرد تعيين هذا الخيار، يجب عدم تعيين <constant>CURLINFO_HEADER_OUT</constant>
+   لأنه يستخدم نفس وظيفة libcurl.
   </para>
 
   <simpara>
-   The <function>curl_getinfo</function> now returns an additional
-   <literal>posttransfer_time_us</literal> key, containing the number of
-   microseconds from the start until the last byte is sent.
-   When a redirect is followed, the time from each request is added together.
-   This value can also be retrieved by passing
-   <constant>CURLINFO_POSTTRANSFER_TIME_T</constant> to the
-   <function>curl_getinfo</function> <parameter>option</parameter> parameter.
-   This requires libcurl 8.10.0 or later.
+   تُرجع الآن <function>curl_getinfo</function> مفتاحًا إضافيًا
+   <literal>posttransfer_time_us</literal>، يحتوي على عدد
+   الميكروثانية من البداية حتى إرسال آخر بايت.
+   عند اتباع إعادة توجيه، يتم إضافة الوقت من كل طلب معًا.
+   يمكن أيضًا استرداد هذه القيمة عن طريق تمرير
+   <constant>CURLINFO_POSTTRANSFER_TIME_T</constant> إلى
+   معامل <parameter>option</parameter> للدالة <function>curl_getinfo</function>.
+   يتطلب هذا libcurl 8.10.0 أو أحدث.
   </simpara>
  </sect2>
 
  <sect2 xml:id="migration84.new-features.dom">
   <title>DOM</title>
 
-  <!-- RFC: https://wiki.php.net/rfc/domdocument_html5_parser -->
-  <!-- RFC: https://wiki.php.net/rfc/opt_in_dom_spec_compliance -->
   <simpara>
-   Added the <package>Dom</package> namespace with new classes as counterparts
-   to the existing DOM classes (e.g. <classname>Dom\Node</classname> is the new
-   <classname>DOMNode</classname>).
-   These classes are compatible with HTML 5 and are WHATWG spec-compliant;
-   solving long-standing bugs in the DOM extension.
-   The old DOM classes remain available for backwards compatibility.
+   تمت إضافة مساحة الاسم <package>Dom</package> مع أصناف جديدة كنظائر
+   لأصناف DOM الحالية (على سبيل المثال <classname>Dom\Node</classname> هي
+   <classname>DOMNode</classname> الجديدة).
+   هذه الأصناف متوافقة مع HTML 5 ومتوافقة مع مواصفات WHATWG؛
+   مما يحل الأخطاء طويلة الأمد في إضافة DOM.
+   تظل أصناف DOM القديمة متاحة للتوافق مع الإصدارات السابقة.
   </simpara>
 
   <para>
-   Added the <methodname>DOMNode::compareDocumentPosition</methodname>
-   with its associated constants:
+   تمت إضافة <methodname>DOMNode::compareDocumentPosition</methodname>
+   مع ثوابتها المرتبطة:
    <simplelist>
     <member><constant>DOMNode::DOCUMENT_POSITION_DISCONNECTED</constant></member>
     <member><constant>DOMNode::DOCUMENT_POSITION_PRECEDING</constant></member>
@@ -287,14 +278,13 @@ $object = $reflector->newLazyGhost($initializer);
    </simplelist>
   </para>
 
-  <!-- RFC: https://wiki.php.net/rfc/improve_callbacks_dom_and_xsl -->
   <simpara>
-   It is now possible to pass any callable to
+   أصبح من الممكن الآن تمرير أي قابل للاستدعاء إلى
    <methodname>DOMXPath::registerPhpFunctions</methodname>.
 
-   Furthermore, with <methodname>DOMXPath::registerPhpFunctionNs</methodname>,
-   callbacks can now be registered that will use native function call syntax
-   rather than using <code>php:function('name')</code>.
+   علاوة على ذلك، مع <methodname>DOMXPath::registerPhpFunctionNs</methodname>،
+   يمكن الآن تسجيل ردود النداء التي ستستخدم بناء جملة استدعاء الدالة الأصلية
+   بدلاً من استخدام <code>php:function('name')</code>.
   </simpara>
  </sect2>
 
@@ -302,9 +292,8 @@ $object = $reflector->newLazyGhost($initializer);
   <title>Intl</title>
 
   <simpara>
-   Added the <constant>NumberFormatter::ROUND_HALFODD</constant> to
-   complement the existing <constant>NumberFormatter::ROUND_HALFEVEN</constant>
-   functionality.
+   تمت إضافة <constant>NumberFormatter::ROUND_HALFODD</constant>
+   لتكملة وظيفة <constant>NumberFormatter::ROUND_HALFEVEN</constant> الحالية.
   </simpara>
  </sect2>
 
@@ -312,17 +301,17 @@ $object = $reflector->newLazyGhost($initializer);
   <title>OpenSSL</title>
 
   <simpara>
-   Added support for Curve25519 + Curve448 based keys.
-   Specifically x25519, ed25519, x448 and ed448 fields are supported in
-   <function>openssl_pkey_new</function>,
-   <function>openssl_pkey_get_details</function>,
-   <function>openssl_sign</function>, and
-   <function>openssl_verify</function> were extended to support those keys.
+   تمت إضافة دعم للمفاتيح المستندة إلى Curve25519 + Curve448.
+   على وجه التحديد، يتم دعم حقول x25519 و ed25519 و x448 و ed448 في
+   <function>openssl_pkey_new</function> و
+   <function>openssl_pkey_get_details</function> و
+   <function>openssl_sign</function> و
+   <function>openssl_verify</function> تم تمديدها لدعم هذه المفاتيح.
   </simpara>
 
   <simpara>
-   Implement PASSWORD_ARGON2 password hashing.
-   Requires OpenSSL 3.2 and NTS build.
+   تنفيذ تجزئة كلمة مرور PASSWORD_ARGON2.
+   يتطلب OpenSSL 3.2 وبناء NTS.
   </simpara>
  </sect2>
 
@@ -330,48 +319,46 @@ $object = $reflector->newLazyGhost($initializer);
   <title>PCRE</title>
 
   <simpara>
-   The bundled pcre2lib has been updated to version 10.44.
-   As a consequence, LoongArch JIT support has been added, spaces
-   are now allowed between braces in Perl-compatible items, and
-   variable-length lookbehind assertions are now supported.
+   تم تحديث pcre2lib المضمن إلى الإصدار 10.44.
+   نتيجة لذلك، تمت إضافة دعم LoongArch JIT، ويُسمح الآن بالمسافات
+   بين الأقواس المعقوفة في العناصر المتوافقة مع Perl، ويتم الآن دعم
+   التأكيدات الخلفية متغيرة الطول.
   </simpara>
 
   <simpara>
-   With pcre2lib version 10.44, the maximum length of named capture groups
-   has changed from <literal>32</literal> to <literal>128</literal>.
+   مع إصدار pcre2lib 10.44، تغير الحد الأقصى لطول مجموعات الالتقاط المسماة
+   من <literal>32</literal> إلى <literal>128</literal>.
   </simpara>
 
   <simpara>
-   Added support for the <literal>r</literal> (PCRE2_EXTRA_CASELESS_RESTRICT)
-   modifier, as well as the <literal>(?r)</literal> mode modifier.
-   When enabled along with the case-insensitive modifier (<literal>i</literal>),
-   the expression locks out mixing of ASCII and non-ASCII characters.
+   تمت إضافة دعم لمعدل <literal>r</literal> (PCRE2_EXTRA_CASELESS_RESTRICT)
+   ، بالإضافة إلى معدل الوضع <literal>(?r)</literal>.
+   عند التمكين مع معدل عدم حساسية حالة الأحرف (<literal>i</literal>)،
+   يقفل التعبير خلط الأحرف ASCII وغير ASCII.
   </simpara>
  </sect2>
 
  <sect2 xml:id="migration84.new-features.pdo">
   <title>PDO</title>
 
-  <!-- RFC: https://wiki.php.net/rfc/pdo_driver_specific_subclasses -->
   <simpara>
-   Added support for driver-specific subclasses in order to better support
-   database-specific functionalities.
-   The new classes are instantiatable either via calling the
-   <methodname>PDO::connect</methodname> method or by instantiating one
-   of the driver-specific subclasses directly.
+   تمت إضافة دعم للأصناف الفرعية الخاصة بالمشغل من أجل دعم
+   الوظائف الخاصة بقاعدة البيانات بشكل أفضل.
+   يمكن إنشاء الأصناف الجديدة إما عن طريق استدعاء
+   دالة <methodname>PDO::connect</methodname> أو عن طريق إنشاء مثيل لأحد
+   الأصناف الفرعية الخاصة بالمشغل مباشرة.
   </simpara>
 
-  <!-- RFC: https://wiki.php.net/rfc/pdo_driver_specific_parsers -->
   <para>
-   Added support for driver specific SQL parsers.
-   When a driver-specific parser is not available, the default parser is used.
-   The default parser supports:
+   تمت إضافة دعم لمحللات SQL الخاصة بالمشغل.
+   عندما لا يكون محلل خاص بالمشغل متاحًا، يتم استخدام المحلل الافتراضي.
+   يدعم المحلل الافتراضي:
    <simplelist>
     <member>
-     single and double-quoted literals, with doubling as escaping mechanism
+     القيم الحرفية المقتبسة بعلامات اقتباس مفردة ومزدوجة، مع المضاعفة كآلية هروب
     </member>
     <member>
-     two-dashes and non-nested C-style comments
+     شرطتان وتعليقات نمط C غير المتداخلة
     </member>
    </simplelist>
   </para>
@@ -380,20 +367,17 @@ $object = $reflector->newLazyGhost($initializer);
  <sect2 xml:id="migration84.new-features.pdo-mysql">
   <title>PDO_MYSQL</title>
 
-  <!-- RFC: https://wiki.php.net/rfc/pdo_driver_specific_parsers -->
   <para>
-   Added a custom parser supporting:
+   تمت إضافة محلل مخصص يدعم:
    <simplelist>
     <member>
-     single and double-quoted literals, with doubling and backslash as escaping
-     mechanism
+     القيم الحرفية المقتبسة بعلامات اقتباس مفردة ومزدوجة، مع المضاعفة والشرطة المائلة الخلفية كآلية هروب
     </member>
     <member>
-     backtick literal identifiers and with doubling as escaping mechanism
+     معرفات حرفية بعلامة اقتباس خلفية ومع المضاعفة كآلية هروب
     </member>
     <member>
-     two dashes followed by at least 1 whitespace, non-nested C-style comments,
-     and hash-comments
+     شرطتان متبوعتان بمسافة بيضاء واحدة على الأقل، وتعليقات نمط C غير المتداخلة، وتعليقات التجزئة
     </member>
    </simplelist>
   </para>
@@ -402,25 +386,24 @@ $object = $reflector->newLazyGhost($initializer);
  <sect2 xml:id="migration84.new-features.pdo-pgsql">
   <title>PDO_PGSQL</title>
 
-  <!-- RFC: https://wiki.php.net/rfc/pdo_driver_specific_parsers -->
   <para>
-   Added a custom parser supporting:
+   تمت إضافة محلل مخصص يدعم:
    <simplelist>
     <member>
-     single and double-quoted literals, with doubling as escaping mechanism
+     القيم الحرفية المقتبسة بعلامات اقتباس مفردة ومزدوجة، مع المضاعفة كآلية هروب
     </member>
     <member>
-     C-style "escape" string literals (<literal>E'string'</literal>)
+     القيم الحرفية لسلسلة "الهروب" بنمط C (<literal>E'string'</literal>)
     </member>
     <member>
-     dollar-quoted string literals
+     القيم الحرفية للسلسلة المقتبسة بالدولار
     </member>
     <member>
-     two-dashes and C-style comments (non-nested)
+     شرطتان وتعليقات نمط C (غير متداخلة)
     </member>
     <member>
-     support for <literal>??</literal> as escape sequence for the
-     <literal>?</literal> operator
+     دعم <literal>??</literal> كتسلسل هروب للعامل
+     <literal>?</literal>
     </member>
    </simplelist>
   </para>
@@ -429,19 +412,18 @@ $object = $reflector->newLazyGhost($initializer);
  <sect2 xml:id="migration84.new-features.pdo-sqlite">
   <title>PDO_SQLITE</title>
 
-  <!-- RFC: https://wiki.php.net/rfc/pdo_driver_specific_parsers -->
   <para>
-   Added a custom parser supporting:
+   تمت إضافة محلل مخصص يدعم:
    <simplelist>
     <member>
-     single, double-quoted, and backtick literals, with doubling as
-     escaping mechanism
+     القيم الحرفية المقتبسة بعلامات اقتباس مفردة ومزدوجة وعلامات اقتباس خلفية، مع المضاعفة كآلية
+     هروب
     </member>
     <member>
-     square brackets quoting for identifiers
+     أقواس مربعة للاقتباس للمعرفات
     </member>
     <member>
-     two-dashes and C-style comments (non-nested)
+     شرطتان وتعليقات نمط C (غير متداخلة)
     </member>
    </simplelist>
   </para>
@@ -451,7 +433,7 @@ $object = $reflector->newLazyGhost($initializer);
   <title>Phar</title>
 
   <simpara>
-   Added support for the Unix timestamp extension for Zip archives.
+   تمت إضافة دعم لملحق الطابع الزمني Unix لأرشيفات Zip.
   </simpara>
  </sect2>
 
@@ -459,8 +441,8 @@ $object = $reflector->newLazyGhost($initializer);
   <title>Readline</title>
 
   <simpara>
-   Added ability to change the <literal>.php_history</literal> path through
-   the <envar>PHP_HISTFILE</envar> environment variable.
+   تمت إضافة القدرة على تغيير مسار <literal>.php_history</literal> من خلال
+   متغير البيئة <envar>PHP_HISTFILE</envar>.
   </simpara>
  </sect2>
 
@@ -468,20 +450,18 @@ $object = $reflector->newLazyGhost($initializer);
   <title>Reflection</title>
 
   <simpara>
-   <classname>ReflectionAttribute</classname> now contains a
-   <property>name</property> property to improve the debugging experience.
+   تحتوي <classname>ReflectionAttribute</classname> الآن على
+   خاصية <property>name</property> لتحسين تجربة تصحيح الأخطاء.
   </simpara>
 
   <simpara>
-   <methodname>ReflectionClassConstant::__toString</methodname> and
-   <methodname>ReflectionProperty::__toString</methodname> now returns the
-   attached doc comments.
+   تُرجع الآن <methodname>ReflectionClassConstant::__toString</methodname> و
+   <methodname>ReflectionProperty::__toString</methodname>
+   تعليقات المستند المرفقة.
   </simpara>
 
-  <!-- RFC: https://wiki.php.net/rfc/lazy-objects -->
   <para>
-   Multiple new methods and constants which are related to the lazy objects
-   feature have been added:
+   تمت إضافة العديد من الدوال والثوابت الجديدة المتعلقة بميزة الكائنات الكسولة:
 
    <simplelist>
     <member>
@@ -528,34 +508,32 @@ $object = $reflector->newLazyGhost($initializer);
   <title>SOAP</title>
 
   <simpara>
-   Added support for clark notation for namespaces in class map.
-   It is now possible to specify entries in a class map with clark notation
-   to resolve a type with a specific namespace to a specific class.
-   For example: <code>'{http://example.com}foo' => 'FooClass'</code>.
+   تمت إضافة دعم لترميز كلارك لمساحات الأسماء في خريطة الأصناف.
+   أصبح من الممكن الآن تحديد إدخالات في خريطة الأصناف بترميز كلارك
+   لحل نوع مع مساحة اسم معينة إلى صنف معين.
+   على سبيل المثال: <code>'{http://example.com}foo' => 'FooClass'</code>.
   </simpara>
 
   <simpara>
-   Instances of <interfacename>DateTimeInterface</interfacename> that are
-   passed to <literal>xsd:datetime</literal> or similar elements are now
-   serialized as such instead of being serialized as an empty string.
+   يتم الآن تسلسل مثيلات <interfacename>DateTimeInterface</interfacename> التي يتم
+   تمريرها إلى عناصر <literal>xsd:datetime</literal> أو ما شابهها على هذا النحو
+   بدلاً من تسلسلها كسلسلة فارغة.
   </simpara>
 
   <simpara>
-   Session persistence now works with a shared session module.
+   يعمل الآن استمرار الجلسة مع وحدة جلسة مشتركة.
   </simpara>
  </sect2>
 
  <sect2 xml:id="migration84.new-features.standard">
   <title>Standard</title>
 
-  <!-- RFC: https://wiki.php.net/rfc/correctly_name_the_rounding_mode_and_make_it_an_enum -->
   <simpara>
-   <!-- Should this use <enumname> -->
-   Added a new <classname>RoundingMode</classname> enum with clearer naming
-   and improved discoverability compared to the
-   <constant>PHP_ROUND_<replaceable>*</replaceable></constant> constants.
-   Moreover, four new rounding modes were added which are only available via
-   the new <classname>RoundingMode</classname> enum.
+   تمت إضافة تعداد جديد <classname>RoundingMode</classname> بأسماء أكثر وضوحًا
+   واكتشافًا محسنًا مقارنة بثوابت
+   <constant>PHP_ROUND_<replaceable>*</replaceable></constant>.
+   علاوة على ذلك، تمت إضافة أربعة أوضاع تقريب جديدة متاحة فقط عبر
+   التعداد الجديد <classname>RoundingMode</classname>.
   </simpara>
  </sect2>
 
@@ -563,21 +541,18 @@ $object = $reflector->newLazyGhost($initializer);
   <title>XSL</title>
 
   <simpara>
-   It is now possible to use parameters that contain both single and double
-   quotes.
+   أصبح من الممكن الآن استخدام معلمات تحتوي على علامات اقتباس مفردة ومزدوجة.
   </simpara>
 
-  <!-- RFC: https://wiki.php.net/rfc/improve_callbacks_dom_and_xsl -->
   <simpara>
-   It is now possible to pass any callable to
+   أصبح من الممكن الآن تمرير أي قابل للاستدعاء إلى
    <methodname>XSLTProcessor::registerPhpFunctions</methodname>.
-   <!-- TODO Mention XSLTProcessor::registerPHPFunctionNS ? -->
   </simpara>
 
   <simpara>
-   Added <property>XSLTProcessor::$maxTemplateDepth</property> and
+   تمت إضافة <property>XSLTProcessor::$maxTemplateDepth</property> و
    <property>XSLTProcessor::$maxTemplateVars</property>
-   to control the recursion depth of XSL template evaluation.
+   للتحكم في عمق العودية لتقييم قالب XSL.
   </simpara>
  </sect2>
 
@@ -585,8 +560,8 @@ $object = $reflector->newLazyGhost($initializer);
   <title>Zip</title>
 
   <simpara>
-   Added the <constant>ZipArchive::ER_TRUNCATED_ZIP</constant>
-   constant, which was added in libzip 1.11.
+   تمت إضافة الثابت <constant>ZipArchive::ER_TRUNCATED_ZIP</constant>
+   ، والذي تمت إضافته في libzip 1.11.
   </simpara>
  </sect2>
 

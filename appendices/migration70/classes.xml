@@ -2,7 +2,7 @@
 <!-- $Revision$ -->
 
 <sect1 xml:id="migration70.classes" xmlns:xlink="http://www.w3.org/1999/xlink">
- <title>New Classes and Interfaces</title>
+ <title>الأصناف والواجهات الجديدة</title>
 
  <sect2 xml:id="migration70.classes.intl">
   <title><link linkend="book.intl">Intl</link></title>
@@ -17,7 +17,7 @@
  </sect2>
 
  <sect2 xml:id="migration70.classes.reflection">
-  <title><link linkend="book.reflection">Reflection</link></title>
+  <title><link linkend="book.reflection">الانعكاس (Reflection)</link></title>
 
   <itemizedlist>
    <listitem>
@@ -36,7 +36,7 @@
  </sect2>
 
  <sect2 xml:id="migration70.classes.session">
-  <title><link linkend="book.session">Session Handling</link></title>
+  <title><link linkend="book.session">معالجة الجلسات</link></title>
 
   <itemizedlist>
    <listitem>
@@ -48,7 +48,7 @@
  </sect2>
 
  <sect2 xml:id="migration70.classes.exception-hierarchy">
-  <title>Exception Hierarchy</title>
+  <title>هرمية الاستثناءات</title>
 
   <itemizedlist>
    <listitem>

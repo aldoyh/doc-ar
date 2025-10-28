@@ -2,78 +2,55 @@
 <!-- $Revision$ -->
 
 <sect1 xml:id="migration56.openssl" xmlns:xlink="http://www.w3.org/1999/xlink">
- <title>OpenSSL changes in PHP 5.6.x</title>
+ <title>تغييرات OpenSSL في PHP 5.6.x</title>
 
  <sect2 xml:id="migration56.openssl.peer-verification">
-  <title>Stream wrappers now verify peer certificates and host names by default when using SSL/TLS</title>
+  <title>تتحقق أغلفة الدفق الآن من شهادات النظير وأسماء المضيف افتراضيًا عند استخدام SSL/TLS</title>
 
   &migration56.openssl.peer-verification;
  </sect2>
 
  <sect2 xml:id="migration56.openssl.fingerprint">
-  <title>Certificate fingerprints</title>
+  <title>بصمات الشهادات</title>
 
   <para>
-   Support has been added for extracting and verifying certificate
-   fingerprints. <function>openssl_x509_fingerprint</function> has been added
-   to extract a fingerprint from an X.509 certificate, and two
-   <link linkend="context.ssl">SSL stream context</link> options have been
-   added: <literal>capture_peer_cert</literal> to capture the peer's X.509
-   certificate, and <literal>peer_fingerprint</literal> to assert that the
-   peer's certificate should match the given fingerprint.
+   تمت إضافة دعم لاستخراج بصمات الشهادات والتحقق منها. تمت إضافة <function>openssl_x509_fingerprint</function> لاستخراج بصمة من شهادة X.509، وتمت إضافة خيارين من <link linkend="context.ssl">سياق دفق SSL</link>: <literal>capture_peer_cert</literal> لالتقاط شهادة X.509 الخاصة بالنظير، و <literal>peer_fingerprint</literal> للتأكيد على أن شهادة النظير يجب أن تتطابق مع البصمة المحددة.
   </para>
  </sect2>
 
  <sect2 xml:id="migration56.openssl.ciphers">
-  <title>Default ciphers updated</title>
+  <title>تم تحديث الشيفرات الافتراضية</title>
 
   <para>
-   The default ciphers used by PHP have been updated to a more secure list
-   based on the
-   <link xlink:href="&url.openssl.ciphers.mozilla;">Mozilla cipher recommendations</link>,
-   with two additional exclusions: anonymous Diffie-Hellman ciphers, and RC4.
+   تم تحديث الشيفرات الافتراضية التي تستخدمها PHP إلى قائمة أكثر أمانًا بناءً على <link xlink:href="&url.openssl.ciphers.mozilla;">توصيات تشفير موزيلا</link>، مع استثناءين إضافيين: شيفرات Diffie-Hellman المجهولة، و RC4.
   </para>
 
   <para>
-   This list can be accessed via the new
-   <constant>OPENSSL_DEFAULT_STREAM_CIPHERS</constant> constant, and can be
-   overridden (as in previous PHP versions) by setting the
-   <link linkend="context.ssl.ciphers"><parameter>ciphers</parameter></link>
-   context option.
+   يمكن الوصول إلى هذه القائمة عبر الثابت الجديد <constant>OPENSSL_DEFAULT_STREAM_CIPHERS</constant>، ويمكن تجاوزها (كما في إصدارات PHP السابقة) عن طريق تعيين خيار السياق <link linkend="context.ssl.ciphers"><parameter>ciphers</parameter></link>.
   </para>
  </sect2>
 
  <sect2 xml:id="migration56.openssl.tls-compression">
-  <title>Compression disabled by default</title>
+  <title>تم تعطيل الضغط افتراضيًا</title>
 
   <para>
-   SSL/TLS compression has been disabled by default to mitigate the CRIME
-   attack. PHP 5.4.13 added a
-   <link linkend="context.ssl.disable-compression"><parameter>disable_compression</parameter></link>
-   context option to allow compression to be disabled: this is now set to
-   &true; (that is, compression is disabled) by default.
+   تم تعطيل ضغط SSL/TLS افتراضيًا للتخفيف من هجوم CRIME. أضاف PHP 5.4.13 خيار سياق <link linkend="context.ssl.disable-compression"><parameter>disable_compression</parameter></link> للسماح بتعطيل الضغط: تم تعيينه الآن على &true; (أي أن الضغط معطل) افتراضيًا.
   </para>
  </sect2>
 
  <sect2 xml:id="migration56.openssl.honor-cipher-order">
-  <title>Allow servers to prefer their cipher order</title>
+  <title>السماح للخوادم بتفضيل ترتيب الشيفرات الخاصة بها</title>
 
   <para>
-   The <parameter>honor_cipher_order</parameter> SSL context option has been
-   added to allow encrypted stream servers to mitigate BEAST vulnerabilities
-   by preferring the server's ciphers to the client's.
+   تمت إضافة خيار سياق SSL <parameter>honor_cipher_order</parameter> للسماح لخوادم الدفق المشفرة بالتخفيف من ثغرات BEAST عن طريق تفضيل شيفرات الخادم على شيفرات العميل.
   </para>
  </sect2>
 
  <sect2 xml:id="migration56.openssl.metadata">
-  <title>Access the negotiated protocol and cipher</title>
+  <title>الوصول إلى البروتوكول والشيفرة المتفاوض عليهما</title>
 
   <para>
-   The protocol and cipher that were negotiated for an encrypted stream can
-   now be accessed via <function>stream_get_meta_data</function> or
-   <function>stream_context_get_options</function> when the
-   <parameter>capture_session_meta</parameter> SSL context option is set to
-   &true;.
+   يمكن الآن الوصول إلى البروتوكول والشيفرة اللذين تم التفاوض عليهما لدفق مشفر عبر <function>stream_get_meta_data</function> أو <function>stream_context_get_options</function> عند تعيين خيار سياق SSL <parameter>capture_session_meta</parameter> على &true;.
   </para>
 
   <informalexample>
@@ -109,15 +86,10 @@ array(4) {
  </sect2>
 
  <sect2 xml:id="migration56.openssl.forward-secrecy">
-  <title>New options for perfect forward secrecy in encrypted stream servers</title>
+  <title>خيارات جديدة للسرية الأمامية الكاملة في خوادم الدفق المشفرة</title>
 
   <para>
-   Encrypted client streams already support perfect forward secrecy, as it is
-   generally controlled by the server. PHP encrypted server streams using
-   certificates capable of perfect forward secrecy do not need to take any
-   additional action to enable PFS; however a number of new SSL context options
-   have been added to allow more control over PFS and deal with any
-   compatibility issues that may arise. 
+   تدعم تدفقات العميل المشفرة بالفعل السرية الأمامية الكاملة، حيث يتم التحكم فيها بشكل عام بواسطة الخادم. لا تحتاج خوادم PHP المشفرة التي تستخدم شهادات قادرة على السرية الأمامية الكاملة إلى اتخاذ أي إجراء إضافي لتمكين PFS؛ ومع ذلك، تمت إضافة عدد من خيارات سياق SSL الجديدة للسماح بمزيد من التحكم في PFS والتعامل مع أي مشكلات توافق قد تنشأ.
   </para>
 
   <variablelist>
@@ -125,8 +97,7 @@ array(4) {
     <term><parameter>ecdh_curve</parameter></term>
     <listitem>
      <para>
-      This option allows the selection of a specific curve for use with ECDH
-      ciphers. If not specified, <literal>prime256v1</literal> will be used.
+      يسمح هذا الخيار بتحديد منحنى معين للاستخدام مع شيفرات ECDH. إذا لم يتم تحديده، فسيتم استخدام <literal>prime256v1</literal>.
      </para>
     </listitem>
    </varlistentry>
@@ -134,8 +105,7 @@ array(4) {
     <term><parameter>dh_param</parameter></term>
     <listitem>
      <para>
-      A path to a file containing parametrs for Diffie-Hellman key exchange,
-      such as that created by the following command:
+      مسار إلى ملف يحتوي على معلمات لتبادل مفاتيح Diffie-Hellman، مثل الذي تم إنشاؤه بواسطة الأمر التالي:
      </para>
      <programlisting role="shell">
 <![CDATA[
@@ -148,8 +118,7 @@ openssl dhparam -out /path/to/my/certs/dh-2048.pem 2048
     <term><parameter>single_dh_use</parameter></term>
     <listitem>
      <para>
-      If set to &true;, a new key pair will be created when using
-      Diffie-Hellman parameters, thereby improving forward secrecy.
+      إذا تم التعيين على &true;، فسيتم إنشاء زوج مفاتيح جديد عند استخدام معلمات Diffie-Hellman، وبالتالي تحسين السرية الأمامية.
      </para>
     </listitem>
    </varlistentry>
@@ -157,8 +126,7 @@ openssl dhparam -out /path/to/my/certs/dh-2048.pem 2048
     <term><parameter>single_ecdh_use</parameter></term>
     <listitem>
      <para>
-      If set to &true;, a new key pair will always be generated when ECDH
-      cipher suites are negotiated. This improves forward secrecy.
+      إذا تم التعيين على &true;، فسيتم دائمًا إنشاء زوج مفاتيح جديد عند التفاوض على مجموعات شيفرات ECDH. هذا يحسن السرية الأمامية.
      </para>
     </listitem>
    </varlistentry>
@@ -166,40 +134,30 @@ openssl dhparam -out /path/to/my/certs/dh-2048.pem 2048
  </sect2>
 
  <sect2 xml:id="migration56.openssl.crypto-method">
-  <title>SSL/TLS version selection</title>
+  <title>تحديد إصدار SSL/TLS</title>
 
   <para>
-   It is now possible to select specific versions of SSL and TLS via the
-   <parameter>crypto_method</parameter> SSL context option or by specifying a
-   specific transport when creating a stream wrapper (for example, by calling
-   <function>stream_socket_client</function> or
-   <function>stream_socket_server</function>).
+   من الممكن الآن تحديد إصدارات معينة من SSL و TLS عبر خيار سياق SSL <parameter>crypto_method</parameter> أو عن طريق تحديد ناقل معين عند إنشاء غلاف دفق (على سبيل المثال، عن طريق استدعاء <function>stream_socket_client</function> أو <function>stream_socket_server</function>).
   </para>
 
   <para>
-   The <parameter>crypto_method</parameter> SSL context option accepts a
-   bitmask enumerating the protocols that are permitted, as does the
-   <parameter>crypto_type</parameter> of
-   <function>stream_socket_enable_crypto</function>.
-   <!-- TODO: link to full list, which is too big for this page but should be
-              in the crypto_method and stream_socket_enable_crypto()
-              documentation. -->
+   يقبل خيار سياق SSL <parameter>crypto_method</parameter> قناع بت يعدد البروتوكولات المسموح بها، كما يفعل <parameter>crypto_type</parameter> لـ <function>stream_socket_enable_crypto</function>.
   </para>
 
   <segmentedlist>
-   <title>Selected protocol versions and corresponding options</title>
-   <segtitle>Protocol(s)</segtitle>
-   <segtitle>Client flag</segtitle>
-   <segtitle>Server flag</segtitle>
-   <segtitle>Transport</segtitle>
+   <title>إصدارات البروتوكول المحددة والخيارات المقابلة</title>
+   <segtitle>البروتوكول (البروتوكولات)</segtitle>
+   <segtitle>علم العميل</segtitle>
+   <segtitle>علم الخادم</segtitle>
+   <segtitle>الناقل</segtitle>
    <seglistitem>
-    <seg>Any TLS or SSL version</seg>
+    <seg>أي إصدار TLS أو SSL</seg>
     <seg><constant>STREAM_CRYPTO_METHOD_ANY_CLIENT</constant></seg>
     <seg><constant>STREAM_CRYPTO_METHOD_ANY_SERVER</constant></seg>
     <seg><literal>ssl://</literal></seg>
    </seglistitem>
    <seglistitem>
-    <seg>Any TLS version</seg>
+    <seg>أي إصدار TLS</seg>
     <seg><constant>STREAM_CRYPTO_METHOD_TLS_CLIENT</constant></seg>
     <seg><constant>STREAM_CRYPTO_METHOD_TLS_SERVER</constant></seg>
     <seg><literal>tls://</literal></seg>
@@ -262,12 +220,10 @@ $sock = stream_socket_client('tlsv1.2://google.com:443/');
  </sect2>
 
  <sect2 xml:id="migration56.openssl.default-certificate-paths">
-  <title><function>openssl_get_cert_locations</function> added</title>
+  <title>تمت إضافة <function>openssl_get_cert_locations</function></title>
 
   <para>
-   The <function>openssl_get_cert_locations</function> function has been
-   added: it returns the default locations PHP will search when looking for
-   CA bundles.
+   تمت إضافة الدالة <function>openssl_get_cert_locations</function>: تُرجع المواقع الافتراضية التي ستبحث فيها PHP عند البحث عن حزم CA.
   </para>
 
   <informalexample>
@@ -305,16 +261,10 @@ array(8) {
  </sect2>
 
  <sect2 xml:id="migration56.openssl.spki">
-  <title>SPKI support</title>
+  <title>دعم SPKI</title>
 
   <para>
-   Support has been added for generating, extracting and verifying signed
-   public key and challenges (SPKAC). <function>openssl_spki_new</function>,
-   <function>openssl_spki_verify</function>,
-   <function>openssl_spki_export_challenge</function>, and
-   <function>openssl_spki_export</function> have been added to create, verify
-   export <acronym>PEM</acronym> public key and associated challenge from
-   SPKAC's generated from a <literal>KeyGen</literal> HTML5 element.
+   تمت إضافة دعم لإنشاء واستخراج والتحقق من المفتاح العام الموقع والتحديات (SPKAC). تمت إضافة <function>openssl_spki_new</function> و <function>openssl_spki_verify</function> و <function>openssl_spki_export_challenge</function> و <function>openssl_spki_export</function> لإنشاء والتحقق من تصدير المفتاح العام <acronym>PEM</acronym> والتحدي المرتبط به من SPKACs التي تم إنشاؤها من عنصر HTML5 <literal>KeyGen</literal>.
   </para>
 
   <variablelist>
@@ -322,8 +272,7 @@ array(8) {
     <term><parameter>openssl_spki_new</parameter></term>
     <listitem>
      <para>
-      Generates a new SPKAC using private key, challenge string and hashing
-      algorithm.
+      تنشئ SPKAC جديدًا باستخدام مفتاح خاص وسلسلة تحدي وخوارزمية تجزئة.
      </para>
 
      <informalexample>
@@ -351,7 +300,7 @@ SPKAC=MIIBXjCByDCBnzANBgkqhkiG9w0BAQEFAAOBjQAwgYkCgYEA3L0IfUijj7+A8CPC8EmhcdNoe5
     <term><parameter>openssl_spki_verify</parameter></term>
     <listitem>
      <para>
-      Verifies provided SPKAC.
+      تتحقق من SPKAC المقدم.
      </para>
 
      <informalexample>
@@ -374,7 +323,7 @@ var_dump(openssl_spki_verify($spkac));
     <term><parameter>openssl_spki_export_challenge</parameter></term>
     <listitem>
      <para>
-      Exports associated challenge from provided SPKAC.
+      تُصدّر التحدي المرتبط من SPKAC المقدم.
      </para>
 
      <informalexample>
@@ -404,7 +353,7 @@ challenge string
     <term><parameter>openssl_spki_export</parameter></term>
     <listitem>
      <para>
-      Exports the <acronym>PEM</acronym> formatted RSA public key from SPKAC.
+      تُصدّر المفتاح العام RSA المنسق <acronym>PEM</acronym> من SPKAC.
      </para>
 
      <informalexample>

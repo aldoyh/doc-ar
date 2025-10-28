@@ -2,24 +2,24 @@
 <!-- $Revision$ -->
 
  <section xml:id="ini.sections" xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink">
-  <title>List of &php.ini; sections</title>
+  <title>قائمة أقسام &php.ini;</title>
   <para>
-   This list includes the &php.ini; sections you can set to configure your
-   PHP setup on a per Host or Path basis. These sections are optional.
+   تتضمن هذه القائمة أقسام &php.ini; التي يمكنك تعيينها لتكوين
+   إعداد PHP الخاص بك على أساس كل مضيف أو مسار. هذه الأقسام اختيارية.
   </para>
   <para>
-   These sections don't directly affect PHP. They are used to group other
-   &php.ini; directives together and to get them to act upon a particular host
-   or on a particular path.
+   لا تؤثر هذه الأقسام بشكل مباشر على PHP. يتم استخدامها لتجميع توجيهات
+   &php.ini; الأخرى معًا وجعلها تعمل على مضيف معين
+   أو على مسار معين.
   </para>
   <para>
-   These sections are used only in CGI/FastCGI mode and they can not set
-   <link linkend="ini.extension">extension</link> and <link
-   linkend="ini.zend-extension">zend_extension</link> directives.
+   تُستخدم هذه الأقسام فقط في وضع CGI/FastCGI ولا يمكنها تعيين
+   توجيهات <link linkend="ini.extension">extension</link> و <link
+   linkend="ini.zend-extension">zend_extension</link>.
   </para>
   <para>
    <table>
-    <title>Sections</title>
+    <title>الأقسام</title>
     <tgroup cols="3">
      <thead>
       <row>
@@ -54,12 +54,12 @@
      </term>
      <listitem>
       <para>
-       This section allows you to define a set of &php.ini; directives that
-       will take effect on the named host.
+       يسمح لك هذا القسم بتعريف مجموعة من توجيهات &php.ini; التي
+       ستدخل حيز التنفيذ على المضيف المحدد.
       </para>
       <para>
        <example>
-        <title>Activate full on-screen error reporting for dev. domain</title>
+        <title>تنشيط الإبلاغ الكامل عن الأخطاء على الشاشة لنطاق التطوير</title>
         <programlisting role="php.ini">
 <![CDATA[
 [HOST=dev.site.com]
@@ -78,12 +78,12 @@ display_errors = On
      </term>
      <listitem>
       <para>
-       This section allows you to define a set of &php.ini; directives that
-       will take effect when a script runs from the named path.
+       يسمح لك هذا القسم بتعريف مجموعة من توجيهات &php.ini; التي
+       ستدخل حيز التنفيذ عند تشغيل نص برمجي من المسار المحدد.
       </para>
       <para>
        <example>
-        <title>Add security script for protected areas</title>
+        <title>إضافة نص برمجي أمني للمناطق المحمية</title>
         <programlisting role="php.ini">
 <![CDATA[
 [PATH=/home/site/public/secure]
